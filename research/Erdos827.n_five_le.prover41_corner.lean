@@ -1,9 +1,16 @@
+import FormalConjectures.ErdosProblems.«827»
+import Mathlib
+
+namespace OMA.Erdos827P27
+open Finset EuclideanGeometry
+def NoAP3 (X : Finset ℝ²) : Prop := ∀ x ∈ X, ∀ y ∈ X, ∀ z ∈ X, y + z = x + x → y = z
+end OMA.Erdos827P27
 
 
 /- ## Prover 41 addendum 2: two translation matchings force parallelogram corners -/
 namespace OMA.Erdos827P41
 open Finset EuclideanGeometry
-open OMA.Erdos827P27 OMA.Erdos827P32
+open OMA.Erdos827P27
 open Classical
 
 /-- Points of X having a ±u partner in X. -/
@@ -80,7 +87,6 @@ theorem not_both_partners {X : Finset ℝ²} (hX : NoAP3 X) {v w x a b : ℝ²}
     rwa [show a - b + a + b = a + a by abel, show b - a + a + b = b + b by abel] at e
   exact two_ne h4
 
-set_option maxHeartbeats 1000000 in
 /-- **Corner count.** For a set without 3-APs and non-parallel-sign-distinct v, w (v ≠ ±w):
 |D| - |corners| ≤ |X| - |D| where D = cov v ∩ cov w. With |cov u| = 2 t_u this gives
 |corners| ≥ 4 t_v + 4 t_w - 3|X|. -/

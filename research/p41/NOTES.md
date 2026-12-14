@@ -1,8 +1,7 @@
 # Prover 41: R1.H2, joint par/orth resources and two-matching rigidity
 
-STATUS: PARTIAL. R1.H2 is not closed. One sorry-free Lean addendum compiles. A new paper lemma (corner count) has a
-Lean draft that did not finish compiling in time (it hit the 600 s timeout; it is not checked and contains no sorry
-by design). There are also negative findings about joint counting.
+STATUS: PARTIAL. R1.H2 is not closed. Two sorry-free Lean files: prover41_joint.lean (orth/par side lemmas) and
+prover41_corner.lean (the two-matching corner count). There are also negative findings about joint counting.
 
 ## Lean: research/Erdos827.n_five_le.prover41_joint.lean (namespace OMA.Erdos827P41)
 This is prover 32's file verbatim plus a P41 addendum. lake env lean: rc 0 (p41/compile.log, 07:46 KST). It has no sorry,
@@ -15,7 +14,12 @@ and the axioms are propext, Classical.choice and Quot.sound.
 So, in the double count over unordered pairs of disjoint segments, parallelograms (2 parallel side-pairs each) and
 orthocentric sets (3 perpendicular pairs each) use disjoint resources, and each pair of segments belongs to at most one 4-set.
 
-## Paper lemma (corner count): Lean draft in p41/corner_count_draft.lean.txt, NOT verified
+## Corner count: research/Erdos827.n_five_le.prover41_corner.lean (VERIFIED in Lean)
+This is a standalone file that copies P27's NoAP3 definition verbatim. lake env lean: rc 0 in 100 s, with no errors and no sorry
+(p41/mini.log). Axioms: propext, Classical.choice, Quot.sound. Theorems: not_both_partners, corner_count
+(2|cov v ∩ cov w| ≤ |X| + |corners|), and corner_count' (2(|cov v| + |cov w|) ≤ 3|X| + |corners|), for NoAP3 X with v ≠ w and v ≠ -w.
+The earlier timeouts happened because the box was under heavy load (load average 59) and a test header was malformed. They were not proof problems.
+The step corners → t_{v±w} below is paper only.
 Setup: X has no 3-AP, v ≠ ±w, cov(u) = {x ∈ X : x ± u ∈ X} (|cov u| = 2 t_u), D = cov v ∩ cov w, and
 corner = x ∈ X with x+a, x+b, x+a+b ∈ X for some a = ±v, b = ±w.
 - not_both_partners: let x ∈ D be a non-corner with v-partner x+a and w-partner x+b. Then they are not both in D:
