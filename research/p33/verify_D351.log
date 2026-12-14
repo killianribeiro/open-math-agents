@@ -1,0 +1,6 @@
+  mp newton it 0 max res 5.5947e-15
+  mp newton it 1 max res 1.419e-22
+  mp newton it 2 max res 5.3386e-35
+  mp newton it 3 max res 1.004e-46
+/workspace/p33-erdos827/research/p33/rec33_D351.npy L 7371 EX 0 D 351 class sizes(>=2) [4, 4, 4, 4, 4, 4, 4, 4] ... max class spread 1.7e-45 min rel gap between distinct radii 6.78e-7 GP min|sin| 3.1e-5 min concyc 1.693e-5
+/workspace/p33-erdos827/research/p33/rec33_D351_mp40.txt mcf 12 top [(2310, 23, 11), (840, 17, 8), (1, 4, 1)] gp (np.float64(3.1002374440711326e-05), np.float64(7.288584704534095e-07))

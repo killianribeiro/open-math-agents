@@ -1,0 +1,9 @@
+seed 1 start D 332
+ no K3 at step 0
+ single step 0 (29, np.int64(8), np.int64(10)) D 333 L 6993 mcf 12 gp 3.19e-04 1.75e-06
+ single step 1 (26, np.int64(4), np.int64(11)) D 334 L 7014 mcf 12 gp 3.61e-04 9.14e-07
+ single step 2 (28, np.int64(15), np.int64(6)) D 335 L 7035 mcf 12 gp 3.60e-04 8.62e-07
+ single step 3 (23, np.int64(9), np.int64(12)) D 336 L 7056 mcf 12 gp 3.60e-04 8.65e-07
+ single step 4 (29, np.int64(3), np.int64(11)) D 337 L 7077 mcf 12 gp 3.41e-04 2.28e-07
+ single step 5 (30, np.int64(13), np.int64(11)) D 338 L 7098 mcf 12 gp 2.64e-04 6.00e-07
+ single step 6 (23, np.int64(11), np.int64(15)) D 339 L 7119 mcf 12 gp 3.09e-04 1.50e-06

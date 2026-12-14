@@ -85,7 +85,7 @@ if __name__ == '__main__':
             p2, err = solve(par.copy(), eqs + [c])
             if err > 1e-11: continue
             L2, EX2, D2, det2, g2, X2 = check(p2)
-            if D2 <= D or min(g2[0], g2[1]) < 1e-7: continue
+            if D2 <= D or not (min(g2[0], g2[1]) >= 1e-7): continue   # also rejects nan (coincident points)
             b2, con2 = mcf(X2)
             if b2 > 12: continue
             par, eqs, D, L, X = p2, eqs + [c], D2, L2, X2; acc = True

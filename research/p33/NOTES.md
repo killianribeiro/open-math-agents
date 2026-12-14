@@ -2,7 +2,7 @@
 
 STATUS: PARTIAL. Lean has the per-conic share bound and two new rigidity lemmas (pairing exclusivity and the
 orthocentric obstruction), all sorry-free. The global poor-case bound D_a <= 400 is NOT proved. The best poor-case D is
-now 346 (was 322), verified at 50 digits, mcf = 12. No false claim was found among the inputs; one statement is sharpened
+now **351** (was 322), verified at 50 digits, mcf = 12. It is also the best D found in any case (was 334). No false claim was found among the inputs; one statement is sharpened
 (item B below).
 
 ## Lean: research/Erdos827.n_five_le.prover33_share.lean (namespace OMA.Erdos827P33)
@@ -57,17 +57,20 @@ mcf = 12, EX = 0, classes all <= 4. It then greedily imposes extra mirror incide
 Levenberg–Marquardt on the template parameters. A step is accepted only if D increases, mcf <= 12 (p10/t.py), and the
 gp margins stay > 1e-7.
 - Template alone: D = 332 for every seed (two33/opt33 seeds 1-5), mcf 12, gp ~1e-4 / 1e-6.
-- seed 1: 341; seed 2: 340; **seed 3: 346** (14 incidences added); seed 4: 342+ (running); seed 5 (running).
-- **rec33_D346.npy** (inverted frame, as P17/P30) is the record. P30's verify30.py (mp dps 50, verify_D346.log): class
-  spread 1.5e-46, min rel gap between distinct radii 2.2e-8, GP min|sin| 3.7e-6, min concyc 3.6e-6, L = 7266, EX = 0,
-  **D = 346**. Coordinates: rec33_D346_mp40.txt. p31/mcf_mp.py on the 40-digit coordinates gives **mcf = 12** (top
-  conics (23 pts, 11 pairs), (17 pts, 8 pairs)), so the set is poor-valid. H3 holds there with lots of room:
-  EX + 21D = 7266 <= 13481, and G = 18·N19 + 21·D = 7266 <= 9701.
-- Previous poor-case records: 322 (P17/P31). All-case record: 334 (P17, not poor). **346 is now the overall D record
-  too.**
-- The greedy stalls after 9-14 accepted incidences (the remaining ~5 parameters are gauge, degenerate or hit the gp
-  threshold). Degree-of-freedom heuristics put this family at about 350-360. So D <= 400 in the poor case looks TRUE,
-  with a margin of about 40-50, but it is not proved.
+- seeds 1..10 (final D): 341, 340, 346, **349**, -, 347, **351**, 341, ... (s4/s5 first runs accepted a degenerate step,
+  gp = nan, with a fake D 355 / 352. Logs are kept as opt_s*_bug_nan.log, the check is fixed, and s4 was rerun.)
+- **rec33_D351.npy** (seed 7, 19 incidences added = exactly the 19 non-gauge template parameters): verify30.py (mp dps 50,
+  verify_D351.log) gives L = 7371, EX = 0, **D = 351**, class spread 1.7e-45, min rel gap between distinct radii 6.8e-7,
+  GP min|sin| 3.1e-5, min concyc 1.7e-5. mcf_mp.py on rec33_D351_mp40.txt gives **mcf = 12** (top conics (23 pts, 11 pairs)
+  and (17 pts, 8 pairs)).
+- rec33_D349.npy (seed 4): D = 349, gap 4.6e-6, GP 2.1e-6, concyc 1.8e-5, mcf = 12 (verify_D349.log).
+- rec33_D346.npy (seed 3): D = 346, gap 2.2e-8, GP 3.7e-6, concyc 3.6e-6, mcf = 12 (verify_D346.log).
+- In all of them H3 holds with lots of room (EX = 0, N19 = 0): EX + 21D = 7371 <= 13481, G = 7371 <= 9701.
+- The template family therefore tops out at 332 + 19 = 351 generically: one incidence per free parameter. A "third
+  conic" move (K3 = H_{xz} through a K1-pair {x,x'} and a K2-pair {z,z'}, needing x + z = h1 + h2, worth +4 for 3
+  conditions, opt33b.py) ALWAYS forced 4 concyclic points numerically (dbg5/dbg6: e.g. {a, x, σ1 q1, x'} and
+  {a, q1, x, z'} concyclic), so it is another obstruction (empirical, not proved).
+- Conclusion: D <= 400 in the poor case looks TRUE (best 351, margin 49), but it is not proved.
 
 ## Remaining gap
 H3 at a in the poor case with D_a >= 250 still needs 18·N19 + 21·D <= 9701. Not done:

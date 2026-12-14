@@ -11,4 +11,10 @@ seed 4 start D 332 L 6972 mcf 12 gp 9.24e-05 8.37e-07
  step 9 add (28, np.int64(11), np.int64(6)) D 342 L 7182 EX 0 mcf 12 gp 1.34e-04 2.83e-07 cls [4, 4, 4, 4, 4]
  step 10 add (23, np.int64(13), np.int64(3)) D 343 L 7203 EX 0 mcf 12 gp 1.34e-04 2.83e-07 cls [4, 4, 4, 4, 4]
  step 11 add (32, np.int64(20), np.int64(4)) D 344 L 7224 EX 0 mcf 12 gp 1.34e-04 2.85e-07 cls [4, 4, 4, 4, 4]
- step 12 add (15, np.int64(18), np.int64(8)) D 355 L 7455 EX 0 mcf 12 gp nan nan cls [8, 8, 8, 8, 8]
+ step 12 add (31, np.int64(11), np.int64(16)) D 345 L 7245 EX 0 mcf 12 gp 1.35e-04 2.87e-07 cls [4, 4, 4, 4, 4]
+ step 13 add (23, np.int64(9), np.int64(6)) D 346 L 7266 EX 0 mcf 12 gp 7.73e-05 2.72e-07 cls [4, 4, 4, 4, 4]
+ step 14 add (5, np.int64(34), np.int64(33)) D 347 L 7287 EX 0 mcf 12 gp 8.54e-05 2.72e-07 cls [4, 4, 4, 4, 4]
+ step 15 add (9, np.int64(33), np.int64(29)) D 348 L 7308 EX 0 mcf 12 gp 7.23e-05 2.72e-07 cls [4, 4, 4, 4, 4]
+ step 16 add (36, np.int64(13), np.int64(3)) D 349 L 7329 EX 0 mcf 12 gp 1.35e-05 2.70e-07 cls [4, 4, 4, 4, 4]
+ no accept at step 17
+FINAL seed 4 D 349 L 7329
