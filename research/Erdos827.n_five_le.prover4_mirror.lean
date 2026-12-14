@@ -97,7 +97,7 @@ theorem onCircle_mirror {b c x y : ℝ²} {r : ℝ} (hbc : b ≠ c)
     simp only [Finset.mem_insert, Finset.mem_singleton] at hp
     rcases hp with rfl | rfl | rfl | rfl <;> assumption
 
-/-! ## Numeric target for the geometric bound
+/- ## Numeric target for the geometric bound
 
 Write Def for the total edge deficiency of the leaf, N for the fan sum (class size minus 1),
 EX for the count sum (class size minus 12, truncated), D4 for the bad 4-sets, and M for the
@@ -120,5 +120,41 @@ theorem count_fan_contra (EX N Def : ℕ) (hcount : 23310 + 21 * Def ≤ EX)
 /-- Termwise ratio behind hratio: for a class of size k ≤ 36, 35 (k - 12) ≤ 24 (k - 1). -/
 theorem class_ratio (k : ℕ) (hk : k ≤ 36) : 35 * (k - 12) ≤ 24 * (k - 1) := by
   omega
+
+/- ## The rectangular-hyperbola link (exact polynomial identity)
+
+Put the midpoint of the apexes at the origin, so the apexes are x and -x. With
+R²(b,c,p) = |b-p|²|c-p|² / (4 (cross(c-b, p-b))²), the difference of cleared squared radii of
+bcx and bc(-x) factors EXACTLY as
+  (rectangular-conic determinant: b, c, x, -x on one conic A(X²-Y²)+2BXY = F centred at 0)
+  × (concyclicity determinant of x, -x, b, c).
+So equal radii on the shared edge bc with b, c, x, y not concyclic means: x and y are symmetric
+about the centre of a rectangular conic through b, c, x, y. Mirror pairs ARE centre-symmetric
+pairs on rectangular hyperbolas. -/
+
+/-- 3×3 determinant, written out. -/
+def d3 (a b c d e f g h i : ℝ) : ℝ := a * (e * i - f * h) - b * (d * i - f * g) + c * (d * h - e * g)
+
+/-- Rectangular-conic determinant: x, b, c (hence also -x, -b, -c) lie on one conic
+A(X²-Y²) + 2BXY = F centred at the origin iff this vanishes. -/
+def rectConic (b0 b1 c0 c1 x0 x1 : ℝ) : ℝ :=
+  d3 (x0 ^ 2 - x1 ^ 2) (2 * x0 * x1) 1 (b0 ^ 2 - b1 ^ 2) (2 * b0 * b1) 1
+    (c0 ^ 2 - c1 ^ 2) (2 * c0 * c1) 1
+
+/-- Concyclicity determinant of x, -x, b, c (the 4×4 determinant, row-reduced). -/
+def concyc (b0 b1 c0 c1 x0 x1 : ℝ) : ℝ :=
+  -2 * x0 * d3 (x0 ^ 2 + x1 ^ 2) (-x1) 1 (b0 ^ 2 + b1 ^ 2) b1 1 (c0 ^ 2 + c1 ^ 2) c1 1 +
+    2 * x1 * d3 (x0 ^ 2 + x1 ^ 2) (-x0) 1 (b0 ^ 2 + b1 ^ 2) b0 1 (c0 ^ 2 + c1 ^ 2) c0 1
+
+/-- Exact factorisation behind the mirror-pair/rectangular-hyperbola link: cleared
+R²(b,c,x) - R²(b,c,-x) = rectConic × concyc. -/
+theorem mirror_factor (b0 b1 c0 c1 x0 x1 : ℝ) :
+    ((b0 - x0) ^ 2 + (b1 - x1) ^ 2) * ((c0 - x0) ^ 2 + (c1 - x1) ^ 2) *
+        ((c0 - b0) * (-x1 - b1) - (c1 - b1) * (-x0 - b0)) ^ 2 -
+      ((b0 + x0) ^ 2 + (b1 + x1) ^ 2) * ((c0 + x0) ^ 2 + (c1 + x1) ^ 2) *
+        ((c0 - b0) * (x1 - b1) - (c1 - b1) * (x0 - b0)) ^ 2 =
+    rectConic b0 b1 c0 c1 x0 x1 * concyc b0 b1 c0 c1 x0 x1 := by
+  unfold rectConic concyc d3
+  ring
 
 end OMA.Erdos827Mirror
