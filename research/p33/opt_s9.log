@@ -13,3 +13,10 @@ seed 9 start D 332 L 6972 mcf 12 gp 2.07e-05 1.28e-06
  step 11 add (3, np.int64(35), np.int64(25)) D 344 L 7224 EX 0 mcf 12 gp 2.52e-05 1.57e-06 cls [4, 4, 4, 4, 4]
  step 12 add (25, np.int64(11), np.int64(21)) D 345 L 7245 EX 0 mcf 12 gp 2.28e-05 1.54e-06 cls [4, 4, 4, 4, 4]
  step 13 add (21, np.int64(35), np.int64(30)) D 346 L 7266 EX 0 mcf 12 gp 3.27e-05 2.03e-06 cls [4, 4, 4, 4, 4]
+ step 14 add (16, np.int64(5), np.int64(32)) D 347 L 7287 EX 0 mcf 12 gp 1.68e-05 5.64e-07 cls [4, 4, 4, 4, 4]
+ step 15 add (35, np.int64(10), np.int64(19)) D 348 L 7308 EX 0 mcf 12 gp 3.20e-05 2.05e-06 cls [4, 4, 4, 4, 4]
+ step 16 add (23, np.int64(5), np.int64(20)) D 349 L 7329 EX 0 mcf 12 gp 3.16e-05 1.87e-06 cls [4, 4, 4, 4, 4]
+ step 17 add (34, np.int64(17), np.int64(7)) D 350 L 7350 EX 0 mcf 12 gp 3.16e-05 1.87e-06 cls [4, 4, 4, 4, 4]
+ step 18 add (4, np.int64(24), np.int64(30)) D 351 L 7371 EX 0 mcf 12 gp 3.17e-05 1.98e-06 cls [4, 4, 4, 4, 4]
+ no accept at step 19
+FINAL seed 9 D 351 L 7371

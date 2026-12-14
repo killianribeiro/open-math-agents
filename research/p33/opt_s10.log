@@ -1,0 +1,12 @@
+seed 10 start D 332 L 6972 mcf 12 gp 8.75e-06 1.68e-07
+ step 0 add (23, np.int64(6), np.int64(7)) D 333 L 6993 EX 0 mcf 12 gp 8.55e-06 1.68e-07 cls [4, 4, 4, 4, 4]
+ step 1 add (26, np.int64(11), np.int64(3)) D 334 L 7014 EX 0 mcf 12 gp 1.81e-05 1.77e-07 cls [4, 4, 4, 4, 4]
+ step 2 add (19, np.int64(28), np.int64(25)) D 335 L 7035 EX 0 mcf 12 gp 1.79e-05 1.74e-07 cls [4, 4, 4, 4, 4]
+ step 3 add (31, np.int64(15), np.int64(20)) D 336 L 7056 EX 0 mcf 12 gp 1.79e-05 1.74e-07 cls [4, 4, 4, 4, 4]
+ step 4 add (26, np.int64(10), np.int64(6)) D 337 L 7077 EX 0 mcf 12 gp 2.09e-05 2.15e-07 cls [4, 4, 4, 4, 4]
+ step 5 add (17, np.int64(32), np.int64(6)) D 338 L 7098 EX 0 mcf 12 gp 2.09e-05 2.15e-07 cls [4, 4, 4, 4, 4]
+ step 6 add (24, np.int64(8), np.int64(4)) D 339 L 7119 EX 0 mcf 12 gp 2.10e-05 2.17e-07 cls [4, 4, 4, 4, 4]
+ step 7 add (22, np.int64(29), np.int64(34)) D 340 L 7140 EX 0 mcf 12 gp 2.10e-05 2.17e-07 cls [4, 4, 4, 4, 4]
+ step 8 add (26, np.int64(5), np.int64(8)) D 341 L 7161 EX 0 mcf 12 gp 9.02e-06 1.74e-07 cls [4, 4, 4, 4, 4]
+ step 9 add (24, np.int64(9), np.int64(5)) D 342 L 7182 EX 0 mcf 12 gp 1.34e-05 1.73e-07 cls [4, 4, 4, 4, 4]
+ step 10 add (34, np.int64(27), np.int64(9)) D 343 L 7203 EX 0 mcf 12 gp 8.28e-06 1.74e-07 cls [4, 4, 4, 4, 4]

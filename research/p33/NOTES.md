@@ -57,7 +57,7 @@ mcf = 12, EX = 0, classes all <= 4. It then greedily imposes extra mirror incide
 Levenberg–Marquardt on the template parameters. A step is accepted only if D increases, mcf <= 12 (p10/t.py), and the
 gp margins stay > 1e-7.
 - Template alone: D = 332 for every seed (two33/opt33 seeds 1-5), mcf 12, gp ~1e-4 / 1e-6.
-- seeds 1..10 (final D): 341, 340, 346, **349**, -, 347, **351**, 341, ... (s4/s5 first runs accepted a degenerate step,
+- seeds 1-9 (final D): 341, 340, 346, **349**, -, 347, **351**, 341, **351**. Seed 10 was stopped at 342. (s4/s5 first runs accepted a degenerate step,
   gp = nan, with a fake D 355 / 352. Logs are kept as opt_s*_bug_nan.log, the check is fixed, and s4 was rerun.)
 - **rec33_D351.npy** (seed 7, 19 incidences added = exactly the 19 non-gauge template parameters): verify30.py (mp dps 50,
   verify_D351.log) gives L = 7371, EX = 0, **D = 351**, class spread 1.7e-45, min rel gap between distinct radii 6.8e-7,
