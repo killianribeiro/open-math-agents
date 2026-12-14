@@ -1,0 +1,2 @@
+from_best_mid_2.npy mcf (max centre-free subset on a rectangular conic; poor case needs <=12): 13  fastM (mirror pairs M): 3190  gp (np.float64(2.3434321832677193e-05), np.float64(1.4488026541228394e-06))
+from_cs3450_0.npy mcf (max centre-free subset on a rectangular conic; poor case needs <=12): 13  fastM (mirror pairs M): 3021  gp (np.float64(0.0002202709571015982), np.float64(8.77292652647374e-07))

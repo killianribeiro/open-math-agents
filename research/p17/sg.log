@@ -1,0 +1,6 @@
+k=4: #subsets 201, max first-order concyclic defect over all (norm-1 nontrivial dirs, all 58905 quads): 3.24e+00 ; nullities [3, 4, 5, 9]
+k=5: #subsets 183, max first-order concyclic defect over all (norm-1 nontrivial dirs, all 58905 quads): 2.66e+00 ; nullities [3, 4, 5]
+k=6: #subsets 112, max first-order concyclic defect over all (norm-1 nontrivial dirs, all 58905 quads): 2.66e+00 ; nullities [3, 5]
+k=7: #subsets 44, max first-order concyclic defect over all (norm-1 nontrivial dirs, all 58905 quads): 2.66e+00 ; nullities [3, 5]
+k=8: #subsets 10, max first-order concyclic defect over all (norm-1 nontrivial dirs, all 58905 quads): 2.66e+00 ; nullities [3, 5]
+k=9: #subsets 1, max first-order concyclic defect over all (norm-1 nontrivial dirs, all 58905 quads): 2.66e+00 ; nullities [5]
