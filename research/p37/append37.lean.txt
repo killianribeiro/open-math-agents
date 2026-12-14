@@ -1,0 +1,193 @@
+
+/- # Prover 37: the class → E link in Lean (Goal A), and the remaining budget (Goal B)
+
+Cyc4 C a T: the triple T = {a,x,y} of class C is an edge of a 4-cycle x–y–x'–y'–x of the class graph
+(vertices X \ {a}, edges = triples of the class). F4 C a = number of such edges, E4c C a = 4|C| - 4 - 3 F4
+(= 4·(k - 1 - 3q), q = number of 4-cycle components, since each 4-cycle component has 4 edges), and
+E4 X a = Σ over radius classes with ≥ 13 triples of E4c. P36's E_c (components - 1 + degree-2 vertices
+outside 4-cycles) is ≥ E4c / 4 (it also counts non-4 cycles), so EX_le_27_E4 (EX ≤ 108 · (E4/4)) is the
+P36 link EX ≤ 108·E, for real classes, in a stronger form. -/
+
+namespace OMA.Erdos827P37
+open Erdos827 EuclideanGeometry Finset
+open scoped Classical
+
+/-- T is an edge of a 4-cycle of the class graph of C at a. -/
+def Cyc4 (C : Finset (Finset ℝ²)) (a : ℝ²) (T : Finset ℝ²) : Prop :=
+  ∃ x y x' y' : ℝ², T = {a, x, y} ∧ ({a, x', y} : Finset ℝ²) ∈ C ∧ ({a, x', y'} : Finset ℝ²) ∈ C ∧
+    ({a, x, y'} : Finset ℝ²) ∈ C ∧ x ≠ x' ∧ y ≠ y'
+
+/-- Number of 4-cycle edges of the class C. -/
+noncomputable def F4 (C : Finset (Finset ℝ²)) (a : ℝ²) : ℕ := (C.filter (Cyc4 C a)).card
+
+/-- Four times the per-class merge budget: 4|C| - 4 - 3·F4 (= 4(k - 1 - 3q)). -/
+noncomputable def E4c (C : Finset (Finset ℝ²)) (a : ℝ²) : ℕ := 4 * C.card - 4 - 3 * F4 C a
+
+/-- The radius classes at a. -/
+noncomputable def classes (X : Finset ℝ²) (a : ℝ²) : Finset (Finset (Finset ℝ²)) :=
+  ((X.powersetCard 3).filter (a ∈ ·)).image (cls X a)
+
+/-- Four times the total merge budget E over classes with ≥ 13 triples. -/
+noncomputable def E4 (X : Finset ℝ²) (a : ℝ²) : ℕ :=
+  ∑ C ∈ (classes X a).filter (fun C => 13 ≤ C.card), E4c C a
+
+theorem F4_le_card (C : Finset (Finset ℝ²)) (a : ℝ²) : F4 C a ≤ C.card := card_filter_le _ _
+
+/-- Dictionary with P36: a class with q four-cycle components (F4 = 4q) and e further edges has
+E4c = 4 (q + e - 1). -/
+theorem E4c_eq_of (C : Finset (Finset ℝ²)) (a : ℝ²) (q e : ℕ) (hF : F4 C a = 4 * q)
+    (hk : C.card = 4 * q + e) (h1 : 1 ≤ q + e) : E4c C a = 4 * (q + e - 1) := by
+  unfold E4c; rw [hF, hk]; omega
+
+/-- Per-class arithmetic: for 13 ≤ k ≤ 36 and F ≤ k, k(k-12) ≤ 27 (4k - 4 - 3F). (Roots of k² - 39k + 108: 3, 36.) -/
+theorem class_excess_le_27 (k F : ℕ) (hk : k ≤ 36) (hk13 : 13 ≤ k) (hF : F ≤ k) :
+    k * (k - 12) ≤ 27 * (4 * k - 4 - 3 * F) := by
+  interval_cases k <;> omega
+
+/-- Per class: k (k - 12)^+ ≤ 27 · E4c for every actual radius class at a (k = |cls X a T0| ≤ 36). -/
+theorem cls_excess_le_E4c (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (T0 : Finset ℝ²) (hT0 : T0.card = 3) (h13 : 13 ≤ (cls X a T0).card) :
+    (cls X a T0).card * ((cls X a T0).card - 12) ≤ 27 * E4c (cls X a T0) a :=
+  class_excess_le_27 _ _ (cls_card_le_36 X gp a ha hX T0 hT0) h13 (F4_le_card _ _)
+
+theorem fiber_sum (X : Finset ℝ²) (a : ℝ²) (C : Finset (Finset ℝ²))
+    (hC : C ∈ classes X a) :
+    ∑ T ∈ ((X.powersetCard 3).filter (a ∈ ·)).filter (fun T => cls X a T = C), ((cls X a T).card - 12)
+      = C.card * (C.card - 12) := by
+  obtain ⟨T0, hT0A, rfl⟩ := mem_image.mp hC
+  have hT03 := (mem_powersetCard.mp (mem_filter.mp hT0A).1).2
+  rcases (cls X a T0).eq_empty_or_nonempty with he | hne
+  · rw [he, card_empty, zero_mul]
+    exact sum_eq_zero (fun T hT => by simp [(mem_filter.mp hT).2])
+  · rw [sum_congr rfl (fun T hT => by rw [(mem_filter.mp hT).2]), sum_const, smul_eq_mul,
+      fiber_eq hT03 hne]
+
+/-- **EX_le_27_E4** (Goal A): EX X a ≤ 27 · E4 X a, i.e. EX ≤ 108 · E with E = E4/4 = Σ_{classes k ≥ 13} (k - 1 - 3q). -/
+theorem EX_le_27_E4 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) : EX X a ≤ 27 * E4 X a := by
+  have h1 : EX X a = ∑ C ∈ classes X a, C.card * (C.card - 12) := by
+    unfold EX
+    rw [← sum_fiberwise_of_maps_to (s := (X.powersetCard 3).filter (a ∈ ·)) (t := classes X a)
+      (g := fun T => cls X a T) (fun T hT => mem_image_of_mem _ hT)]
+    exact sum_congr rfl (fun C hC => fiber_sum X a C hC)
+  rw [h1, ← sum_filter_add_sum_filter_not (classes X a) (fun C => 13 ≤ C.card)]
+  have h2 : ∑ C ∈ (classes X a).filter (fun C => ¬ 13 ≤ C.card), C.card * (C.card - 12) = 0 :=
+    sum_eq_zero (fun C hC => by
+      have := (mem_filter.mp hC).2
+      rw [Nat.sub_eq_zero_of_le (by omega), mul_zero])
+  rw [h2, add_zero, E4, mul_sum]
+  refine sum_le_sum (fun C hC => ?_)
+  obtain ⟨hCc, h13⟩ := mem_filter.mp hC
+  obtain ⟨T0, hT0A, rfl⟩ := mem_image.mp hCc
+  exact cls_excess_le_E4c X hX gp a ha T0 (mem_powersetCard.mp (mem_filter.mp hT0A).1).2 h13
+
+/-- H3 at a from the purely combinatorial budget 27·E4 + 21·D ≤ 13481 (stated as 54·E4 + 21·S ≤ 26963). -/
+theorem H3_at_of_E4 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (h : 54 * E4 X a + 21 * S X a ≤ 26963) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  change 2 * EX X a + 21 * S X a ≤ 26963
+  have := EX_le_27_E4 X hX gp a ha
+  omega
+
+/-- P36's rank-budget reduction with the EX ≤ 108·E hypothesis now discharged (E ≥ E4/4 any natural). -/
+theorem H3_at_of_rank_budget' (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (E c : ℕ) (hE : E4 X a ≤ 4 * E) (hrank : E + c ≤ 90)
+    (hcost : S X a ≤ 14 * c) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 :=
+  OMA.Erdos827P36.H3_at_of_rank_budget X hX gp a ha E c
+    (le_trans (EX_le_27_E4 X hX gp a ha) (by omega)) hrank hcost
+
+/-! ## Geometry of the 4-cycle edges (uses NoFourConcyclic and P34's four_cycle_parallelogram_conic) -/
+
+lemma ne_of_card3 {a b c : ℝ²} (h : ({a, b, c} : Finset ℝ²).card = 3) : a ≠ b ∧ a ≠ c ∧ b ≠ c := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro rfl
+    rw [Finset.insert_eq_of_mem (show a ∈ ({a, c} : Finset ℝ²) by simp)] at h
+    have := Finset.card_le_two (a := a) (b := c); omega
+  · rintro rfl
+    rw [Finset.insert_eq_of_mem (show a ∈ ({b, a} : Finset ℝ²) by simp)] at h
+    have := Finset.card_le_two (a := b) (b := a); omega
+  · rintro rfl
+    rw [Finset.insert_eq_of_mem (Finset.mem_singleton_self b)] at h
+    have := Finset.card_le_two (a := a) (b := b); omega
+
+lemma no_four {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²)) {p q s t o : ℝ²} {r : ℝ}
+    (hp : p ∈ X) (hq : q ∈ X) (hs : s ∈ X) (ht : t ∈ X)
+    (hpq : p ≠ q) (hps : p ≠ s) (hpt : p ≠ t) (hqs : q ≠ s) (hqt : q ≠ t) (hst : s ≠ t)
+    (h1 : dist p o = r) (h2 : dist q o = r) (h3 : dist s o = r) (h4 : dist t o = r) : False := by
+  apply gp.2 (↑({p, q, s, t} : Finset ℝ²) : Set ℝ²)
+  · intro w hw
+    simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff] at hw
+    rcases hw with rfl | rfl | rfl | rfl <;> assumption
+  · rw [Set.ncard_coe_finset, card_insert_of_notMem (by simp [hpq, hps, hpt]),
+      card_insert_of_notMem (by simp [hqs, hqt]), card_pair hst]
+  · refine ⟨o, r, ?_⟩
+    intro w hw
+    simp only [coe_insert, coe_singleton, Set.mem_insert_iff, Set.mem_singleton_iff] at hw
+    rcases hw with rfl | rfl | rfl | rfl <;> assumption
+
+/-- **cyc4_parallelogram_conic**: every 4-cycle edge {a,x,y} of an actual radius class at a closes a
+parallelogram x + x' = y + y' with x, x', y, y', a on one rectangular conic on which {x,x'} and {y,y'} are
+centre-symmetric pairs. -/
+theorem cyc4_parallelogram_conic (X : Finset ℝ²) (gp : InGeneralPosition (X : Set ℝ²)) (a : ℝ²)
+    (T0 : Finset ℝ²) (hT0 : T0.card = 3) (T : Finset ℝ²) (hT : T ∈ cls X a T0)
+    (hc : Cyc4 (cls X a T0) a T) :
+    ∃ x y x' y' : ℝ², T = {a, x, y} ∧ x ≠ x' ∧ y ≠ y' ∧ x + x' = y + y' ∧
+    ∃ A B D E F : ℝ, (A ≠ 0 ∨ B ≠ 0) ∧
+      (∀ p ∈ ({a, x, x', y, y'} : Finset ℝ²),
+        A * (p 0 ^ 2 - p 1 ^ 2) + 2 * B * (p 0 * p 1) + D * p 0 + E * p 1 + F = 0) ∧
+      (A ^ 2 + B ^ 2) * (x 0 + x' 0) + (A * D + B * E) = 0 ∧
+      (A ^ 2 + B ^ 2) * (x 1 + x' 1) - (A * E - B * D) = 0 ∧
+      (A ^ 2 + B ^ 2) * (y 0 + y' 0) + (A * D + B * E) = 0 ∧
+      (A ^ 2 + B ^ 2) * (y 1 + y' 1) - (A * E - B * D) = 0 := by
+  obtain ⟨x, y, x', y', rfl, m2, m3, m4, hxx, hyy⟩ := hc
+  obtain ⟨p1, -, r, t1, o1⟩ := mem_filter.mp hT
+  obtain ⟨p2, -, r2, t2, o2⟩ := mem_filter.mp m2
+  obtain ⟨p3, -, r3, t3, o3⟩ := mem_filter.mp m3
+  obtain ⟨p4, -, r4, t4, o4⟩ := mem_filter.mp m4
+  have e2 := radius_unique hT0 t1 t2
+  have e3 := radius_unique hT0 t1 t3
+  have e4 := radius_unique hT0 t1 t4
+  subst e2; subst e3; subst e4
+  obtain ⟨s1, c1⟩ := mem_powersetCard.mp p1
+  obtain ⟨s2, c2⟩ := mem_powersetCard.mp p2
+  obtain ⟨s3, c3⟩ := mem_powersetCard.mp p3
+  obtain ⟨s4, c4⟩ := mem_powersetCard.mp p4
+  obtain ⟨hax, hay, hxy⟩ := ne_of_card3 c1
+  obtain ⟨hax', -, hx'y⟩ := ne_of_card3 c2
+  obtain ⟨-, hay', hx'y'⟩ := ne_of_card3 c3
+  obtain ⟨-, -, hxy'⟩ := ne_of_card3 c4
+  have aX : a ∈ X := s1 (by simp)
+  have xX : x ∈ X := s1 (by simp)
+  have yX : y ∈ X := s1 (by simp)
+  have x'X : x' ∈ X := s2 (by simp)
+  have y'X : y' ∈ X := s3 (by simp)
+  have q1 : OnCircleOfRadius {a, y, x} r := by rw [Finset.pair_comm]; exact o1
+  have q2 : OnCircleOfRadius {a, y, x'} r := by rw [Finset.pair_comm]; exact o2
+  have q3 : OnCircleOfRadius {a, y', x'} r := by rw [Finset.pair_comm]; exact o3
+  have q4 : OnCircleOfRadius {a, y', x} r := by rw [Finset.pair_comm]; exact o4
+  refine ⟨x, y, x', y', rfl, hxx, hyy, ?_⟩
+  exact OMA.Erdos827P36.Br.four_cycle_parallelogram_conic hay hay' hax hax' q1 q2 q3 q4
+    (fun ⟨o, h1, h2, h3, h4⟩ => no_four gp aX yX xX x'X hay hax hax' (Ne.symm hxy) (Ne.symm hx'y) hxx h1 h2 h3 h4)
+    (fun ⟨o, h1, h2, h3, h4⟩ => no_four gp aX x'X yX y'X hax' hay hay' hx'y hx'y' hyy h1 h2 h3 h4)
+    (fun ⟨o, h1, h2, h3, h4⟩ => no_four gp aX y'X x'X xX hay' hax' hax (Ne.symm hx'y') (Ne.symm hxy') (Ne.symm hxx) h1 h2 h3 h4)
+    (fun ⟨o, h1, h2, h3, h4⟩ => no_four gp aX xX y'X yX hax hay' hay hxy' hxy (Ne.symm hyy) h1 h2 h3 h4)
+
+end OMA.Erdos827P37
+
+#print axioms OMA.Erdos827P37.class_excess_le_27
+#print axioms OMA.Erdos827P37.cls_excess_le_E4c
+#print axioms OMA.Erdos827P37.EX_le_27_E4
+#print axioms OMA.Erdos827P37.H3_at_of_E4
+#print axioms OMA.Erdos827P37.H3_at_of_rank_budget'
+#print axioms OMA.Erdos827P37.cyc4_parallelogram_conic
