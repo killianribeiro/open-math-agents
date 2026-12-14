@@ -405,3 +405,128 @@ end OMA.Erdos827P27
 #print axioms OMA.Erdos827P27.noAP3_of_noThreeOnLine
 #print axioms OMA.Erdos827P27.two_centres
 #print axioms OMA.Erdos827P27.two_centres_37
+
+
+/- ## Parallelograms via difference vectors -/
+
+namespace OMA.Erdos827P27
+open Finset EuclideanGeometry
+
+/-- Translation matching: if X has no three-term progression and v ≠ 0, the points b of X with
+b + v ∈ X number at most |X|/2 (R and R + v are disjoint subsets of X). -/
+theorem translate_matching {X : Finset ℝ²} (hX : NoAP3 X) {v : ℝ²} (hv : v ≠ 0) :
+    2 * (X.filter (fun b => b + v ∈ X)).card ≤ X.card := by
+  classical
+  set R := X.filter (fun b => b + v ∈ X) with hR
+  have hinj : Function.Injective (fun b : ℝ² => b + v) := add_left_injective v
+  have himg : (R.image (fun b => b + v)).card = R.card := card_image_of_injective _ hinj
+  have hdisj : Disjoint R (R.image (fun b => b + v)) := by
+    rw [disjoint_left]
+    intro y hy hy'
+    obtain ⟨b, hb, rfl⟩ := mem_image.mp hy'
+    rw [hR, mem_filter] at hb hy
+    have e := hX (b + v) hb.2 b hb.1 (b + v + v) hy.2 (by abel)
+    have : v + v = 0 := by
+      have := congrArg (fun z => z - b) e
+      simp only [add_sub_cancel_left, sub_self] at this
+      rw [add_assoc] at this
+      simpa [add_sub_cancel_left] using this.symm
+    have h2 : (2 : ℝ) • v = 0 := by rw [two_smul]; exact this
+    rcases smul_eq_zero.mp h2 with h | h
+    · norm_num at h
+    · exact hv h
+  have hsub : R ∪ R.image (fun b => b + v) ⊆ X := by
+    apply union_subset (filter_subset _ _)
+    intro y hy
+    obtain ⟨b, hb, rfl⟩ := mem_image.mp hy
+    exact (mem_filter.mp hb).2
+  have := card_le_card hsub
+  rw [card_union_of_disjoint hdisj, himg] at this
+  omega
+
+/-- Ordered nontrivial solutions of a + b = c + d in X (a ≠ c, a ≠ d). Each parallelogram of X
+gives exactly 8 of them, and in a set without three-term progressions every solution is a
+parallelogram. -/
+noncomputable def quads (X : Finset ℝ²) : Finset ((ℝ² × ℝ²) × (ℝ² × ℝ²)) := by
+  classical exact (((X ×ˢ X) ×ˢ (X ×ˢ X)).filter (fun q => q.1.1 + q.1.2 = q.2.1 + q.2.2 ∧ q.1.1 ≠ q.2.1 ∧ q.1.1 ≠ q.2.2))
+
+/-- **Parallelogram bound.** Without three-term progressions,
+#quads ≤ |X|(|X|-1)·(⌊|X|/2⌋ - 1); for |X| = 37 this is 22644, i.e. at most 2830 parallelograms. -/
+theorem quads_card_le {X : Finset ℝ²} (hX : NoAP3 X) :
+    (quads X).card ≤ (X.card / 2 - 1) * (X.card * X.card - X.card) := by
+  classical
+  have hmem : ∀ q, q ∈ quads X ↔ (q.1.1 ∈ X ∧ q.1.2 ∈ X) ∧ (q.2.1 ∈ X ∧ q.2.2 ∈ X) ∧
+      q.1.1 + q.1.2 = q.2.1 + q.2.2 ∧ q.1.1 ≠ q.2.1 ∧ q.1.1 ≠ q.2.2 := by
+    intro q; unfold quads; simp [and_assoc]
+  let f : (ℝ² × ℝ²) × (ℝ² × ℝ²) → ℝ² × ℝ² := fun q => (q.1.1, q.2.1)
+  have himg : (quads X).image f ⊆ X.offDiag := by
+    intro p hp
+    obtain ⟨q, hq, rfl⟩ := mem_image.mp hp
+    obtain ⟨⟨h1, -⟩, ⟨h3, -⟩, -, hne, -⟩ := (hmem q).mp hq
+    exact mem_offDiag.mpr ⟨h1, h3, hne⟩
+  have hfib : ∀ p ∈ (quads X).image f, ((quads X).filter (fun q => f q = p)).card ≤
+      X.card / 2 - 1 := by
+    intro p hp
+    obtain ⟨a, c⟩ := p
+    have hac := mem_offDiag.mp (himg hp)
+    obtain ⟨haX, hcX, hne⟩ := hac
+    have hv : a - c ≠ 0 := sub_ne_zero.mpr hne
+    set R := X.filter (fun b => b + (a - c) ∈ X) with hR
+    have hcR : c ∈ R := by rw [hR, mem_filter]; refine ⟨hcX, ?_⟩; simpa using haX
+    have hRb := translate_matching hX hv
+    have hRc : R.card = (X.filter (fun b => b + (a - c) ∈ X)).card := rfl
+    have hmaps : ∀ q ∈ (quads X).filter (fun q => f q = (a, c)), q.1.2 ∈ R.erase c := by
+      intro q hq
+      rw [mem_filter] at hq
+      obtain ⟨hq, hfq⟩ := hq
+      obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩, hs, hn1, hn2⟩ := (hmem q).mp hq
+      simp only [f, Prod.mk.injEq] at hfq
+      obtain ⟨rfl, rfl⟩ := hfq
+      have hd : q.1.2 + (q.1.1 - q.2.1) = q.2.2 := by
+        have e : q.1.2 + (q.1.1 - q.2.1) = q.1.1 + q.1.2 - q.2.1 := by abel
+        rw [e, hs]; abel
+      refine mem_erase.mpr ⟨?_, ?_⟩
+      · intro hb
+        apply hn2
+        rw [hb, add_comm] at hs
+        exact add_left_cancel hs
+      · rw [hR, mem_filter]; exact ⟨h2, by rw [hd]; exact h4⟩
+    have hinj : Set.InjOn (fun q : (ℝ² × ℝ²) × (ℝ² × ℝ²) => q.1.2)
+        ((quads X).filter (fun q => f q = (a, c)) : Set _) := by
+      intro q hq q' hq' he
+      simp only [coe_filter, Set.mem_ofPred_eq] at hq hq'
+      obtain ⟨hq, hfq⟩ := hq
+      obtain ⟨hq', hfq'⟩ := hq'
+      obtain ⟨-, -, hs, -, -⟩ := (hmem q).mp hq
+      obtain ⟨-, -, hs', -, -⟩ := (hmem q').mp hq'
+      simp only [f, Prod.mk.injEq] at hfq hfq'
+      simp only at he
+      have e1 : q.1.1 = q'.1.1 := by rw [hfq.1, hfq'.1]
+      have e3 : q.2.1 = q'.2.1 := by rw [hfq.2, hfq'.2]
+      have e4 : q.2.2 = q'.2.2 := by
+        have : q.2.1 + q.2.2 = q.2.1 + q'.2.2 := by rw [← hs, e1, he, hs', e3]
+        exact add_left_cancel this
+      obtain ⟨⟨x1, x2⟩, ⟨x3, x4⟩⟩ := q
+      obtain ⟨⟨y1, y2⟩, ⟨y3, y4⟩⟩ := q'
+      simp only at e1 e3 e4 he
+      rw [e1, e3, e4, he]
+    have := card_le_card_of_injOn (fun q : (ℝ² × ℝ²) × (ℝ² × ℝ²) => q.1.2) hmaps hinj
+    rw [card_erase_of_mem hcR] at this
+    omega
+  have h1 := card_le_mul_card_image (quads X) (X.card / 2 - 1) hfib
+  have h2 := card_le_card himg
+  rw [offDiag_card] at h2
+  calc (quads X).card ≤ (X.card / 2 - 1) * ((quads X).image f).card := h1
+    _ ≤ (X.card / 2 - 1) * (X.card * X.card - X.card) := Nat.mul_le_mul_left _ h2
+
+theorem quads_card_le_37 {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²)) (h37 : X.card = 37) :
+    (quads X).card ≤ 22644 := by
+  have := quads_card_le (noAP3_of_noThreeOnLine (noThreeOnLine_of_nonTrilinear gp.1))
+  rw [h37] at this
+  simpa using this
+
+end OMA.Erdos827P27
+
+#print axioms OMA.Erdos827P27.translate_matching
+#print axioms OMA.Erdos827P27.quads_card_le
+#print axioms OMA.Erdos827P27.quads_card_le_37
