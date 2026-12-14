@@ -30,6 +30,8 @@ SA (parsa.c / parsa2.c: hard no-3-collinear constraint, incremental Σ C(r_s,2))
 | {0,1,3}^5 | 837 |
 | {0,1,3}^4 | 324 |
 | mixed {0,1,2}^4 × {0,1,3} | 876 |
+| {0,1,2}^7 (4 seeds, 40M iters) | 837 |
+| {0,1,2,3}^4 (run I, 4 seeds) | 883 |
 Record: **883 parallelograms** (best883.txt, lattice points in {0,1,2}^5). It was projected to the plane with a random integer 2×5 matrix (best883_planar.json, best883_xy.json).
 verify_par.py (exact integers) finds 0 collinear triples, 0 concyclic 4-sets, 883 parallelograms by brute force, matching Σ C(r_s,2). Top r_s are 15, 8, 8, ...; top t_v are 16, 16, 15, 15, 15, 9, ...
 prover 27's verify_exact.py on best883_xy.json: 0 collinear triples, 0 concyclic 4-sets, 0 orthocentric, sum e(Q) = 1766 = 2·883 (e-hist {0: 65162, 2: 883}), max pairCount 28, Def' = 19112 ≥ 13321, and the set has rainbow 5-sets.
@@ -54,3 +56,5 @@ The truth is plausibly 883 or a little above.
 ## Remaining gap
 1. #par ≤ ~1000: needs an energy bound E(X) ≤ c·n^{2.6} for no-3-collinear X (open in general; Kane–Tao covers only subsets of the Boolean cube).
 2. Joint control of the one-pair term with par/orth (cs3450 has 3144 one-pair sets and 153 parallelograms; on best883, sum e(Q) = 1766 comes entirely from its parallelograms). Whether both can be large at once is untested.
+
+Note: an SA variant that penalised collinear triples (parsa3.c, not committed) found no feasible sets in small 3-D boxes. Those runs are inconclusive, not evidence.
