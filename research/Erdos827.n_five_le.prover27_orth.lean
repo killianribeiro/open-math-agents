@@ -276,3 +276,132 @@ end OMA.Erdos827P27
 #print axioms OMA.Erdos827P27.isOrth_perp
 #print axioms OMA.Erdos827P27.orth_pair_fibre
 #print axioms OMA.Erdos827P27.orth_card_le_of_gp
+
+
+/- ## Parallelograms: two point reflections -/
+
+namespace OMA.Erdos827P27
+open Finset EuclideanGeometry
+
+/-- No three-term progression: y + z = x + x forces y = z (x is never the midpoint of two
+distinct points of X). -/
+def NoAP3 (X : Finset ℝ²) : Prop := ∀ x ∈ X, ∀ y ∈ X, ∀ z ∈ X, y + z = x + x → y = z
+
+theorem noAP3_of_noThreeOnLine {X : Finset ℝ²} (hX : NoThreeOnLine X) : NoAP3 X := by
+  intro x hx y hy z hz h
+  by_contra hyz
+  have h0 : y 0 + z 0 = x 0 + x 0 := by
+    have := congrArg (fun v : ℝ² => v 0) h; simpa using this
+  have h1 : y 1 + z 1 = x 1 + x 1 := by
+    have := congrArg (fun v : ℝ² => v 1) h; simpa using this
+  have hyx : y ≠ x := by
+    rintro rfl; apply hyz; apply ext2 <;> linarith
+  have hzx : z ≠ x := by
+    rintro rfl; apply hyz; apply ext2 <;> linarith
+  have hnz : (-(y 1 - x 1)) ^ 2 + (y 0 - x 0) ^ 2 ≠ 0 := by
+    have := ne_sq_sum_ne_zero hyx
+    intro h'; apply this; nlinarith
+  have hle := hX (-(y 1 - x 1)) (y 0 - x 0) (-((-(y 1 - x 1)) * x 0 + (y 0 - x 0) * x 1)) hnz
+  have hsub : ({x, y, z} : Finset ℝ²) ⊆ X.filter (fun w : ℝ² => (-(y 1 - x 1)) * w 0 +
+      (y 0 - x 0) * w 1 + -((-(y 1 - x 1)) * x 0 + (y 0 - x 0) * x 1) = 0) := by
+    intro w hw
+    simp only [mem_insert, mem_singleton] at hw
+    rcases hw with rfl | rfl | rfl
+    · exact mem_filter.mpr ⟨hx, by ring⟩
+    · exact mem_filter.mpr ⟨hy, by ring⟩
+    · refine mem_filter.mpr ⟨hz, ?_⟩
+      have e0 : w 0 = x 0 + x 0 - y 0 := by linarith
+      have e1 : w 1 = x 1 + x 1 - y 1 := by linarith
+      rw [e0, e1]; ring
+  have h3 : ({x, y, z} : Finset ℝ²).card = 3 := by
+    rw [card_insert_of_notMem, card_pair hyz]; simp [hyx.symm, hzx.symm]
+  have := card_le_card hsub
+  omega
+
+/-- **Two centres.** Let X have no three-term progression and s ≠ t. With
+A s = {x ∈ X : s - x ∈ X} (the points paired by the reflection about s/2),
+2(|A s| + |A t|) ≤ 3|X|. -/
+theorem two_centres {X : Finset ℝ²} (hX : NoAP3 X) {s t : ℝ²} (hst : s ≠ t) :
+    2 * ((X.filter (fun x => s - x ∈ X)).card + (X.filter (fun x => t - x ∈ X)).card)
+      ≤ 3 * X.card := by
+  classical
+  set As := X.filter (fun x => s - x ∈ X) with hAs
+  set At := X.filter (fun x => t - x ∈ X) with hAt
+  set D2 := As ∩ At with hD2
+  set D1 := (As ∪ At) \ D2 with hD1
+  have mAs : ∀ x, x ∈ As ↔ x ∈ X ∧ s - x ∈ X := fun x => by rw [hAs, mem_filter]
+  have mAt : ∀ x, x ∈ At ↔ x ∈ X ∧ t - x ∈ X := fun x => by rw [hAt, mem_filter]
+  have key : ∀ x ∈ D2, s - x ∈ D1 ∨ t - x ∈ D1 := by
+    intro x hx
+    rw [hD2, mem_inter, mAs, mAt] at hx
+    obtain ⟨⟨hxX, hsx⟩, -, htx⟩ := hx
+    by_contra hno
+    push Not at hno
+    obtain ⟨n1, n2⟩ := hno
+    have hsA : s - x ∈ As := (mAs _).mpr ⟨hsx, by rw [sub_sub_cancel]; exact hxX⟩
+    have htA : t - x ∈ At := (mAt _).mpr ⟨htx, by rw [sub_sub_cancel]; exact hxX⟩
+    have hs2 : s - x ∈ D2 := by
+      by_contra h; exact n1 (mem_sdiff.mpr ⟨mem_union_left _ hsA, h⟩)
+    have ht2 : t - x ∈ D2 := by
+      by_contra h; exact n2 (mem_sdiff.mpr ⟨mem_union_right _ htA, h⟩)
+    rw [hD2, mem_inter, mAs, mAt] at hs2 ht2
+    have e := hX x hxX (t - (s - x)) hs2.2.2 (s - (t - x)) ht2.1.2 (by abel)
+    have : t - (s - x) - (s - (t - x)) = (2 : ℝ) • (t - s) := by rw [two_smul]; abel
+    rw [e, sub_self] at this
+    rcases smul_eq_zero.mp this.symm with h | h
+    · norm_num at h
+    · exact hst (sub_eq_zero.mp h).symm
+  have hinj : D2.card ≤ D1.card := by
+    apply card_le_card_of_injOn (fun x => if s - x ∈ D1 then s - x else t - x)
+    · intro x hx
+      have hx' : x ∈ D2 := hx
+      simp only [Finset.mem_coe]
+      split_ifs with h
+      · exact h
+      · exact (key x hx').resolve_left h
+    · intro x₁ hx₁ x₂ hx₂ heq
+      have hx₁' : x₁ ∈ D2 := hx₁
+      have hx₂' : x₂ ∈ D2 := hx₂
+      have bad : ∀ w y₁ y₂, w ∈ D1 → w = s - y₁ → w = t - y₂ → y₁ ∈ X → y₂ ∈ X → False := by
+        intro w y₁ y₂ hw e1 e2 hy1 hy2
+        rw [hD1, mem_sdiff] at hw
+        apply hw.2
+        have hwX : w ∈ X := by
+          rcases mem_union.mp hw.1 with h | h
+          · exact ((mAs w).mp h).1
+          · exact ((mAt w).mp h).1
+        rw [hD2, mem_inter, mAs, mAt]
+        refine ⟨⟨hwX, ?_⟩, hwX, ?_⟩
+        · rw [e1, sub_sub_cancel]; exact hy1
+        · rw [e2, sub_sub_cancel]; exact hy2
+      have X1 : x₁ ∈ X := ((mAs x₁).mp (mem_inter.mp hx₁').1).1
+      have X2 : x₂ ∈ X := ((mAs x₂).mp (mem_inter.mp hx₂').1).1
+      simp only at heq
+      split_ifs at heq with h1 h2 h2
+      · exact sub_right_injective heq
+      · exact (bad _ x₁ x₂ h1 rfl heq X1 X2).elim
+      · exact (bad _ x₂ x₁ h2 rfl heq.symm X2 X1).elim
+      · exact sub_right_injective heq
+  have hu := card_union_add_card_inter As At
+  have e2 : D2.card = (As ∩ At).card := rfl
+  have hd1 : D1.card + D2.card = (As ∪ At).card := by
+    have e1 : D1.card = (As ∪ At).card - (As ∩ At).card := card_sdiff_of_subset inter_subset_union
+    have := card_le_card (inter_subset_union : As ∩ At ⊆ As ∪ At)
+    omega
+  have hX' : (As ∪ At).card ≤ X.card :=
+    card_le_card (union_subset (filter_subset _ _) (filter_subset _ _))
+  omega
+
+/-- For 37 points in general position: two distinct centres carry at most 55 paired points in
+total (m_s + m_t ≤ 27 pairs), so at most one centre has ≥ 14 pairs. -/
+theorem two_centres_37 {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²)) (h37 : X.card = 37)
+    {s t : ℝ²} (hst : s ≠ t) :
+    (X.filter (fun x => s - x ∈ X)).card + (X.filter (fun x => t - x ∈ X)).card ≤ 55 := by
+  have := two_centres (noAP3_of_noThreeOnLine (noThreeOnLine_of_nonTrilinear gp.1)) hst
+  omega
+
+end OMA.Erdos827P27
+
+#print axioms OMA.Erdos827P27.noAP3_of_noThreeOnLine
+#print axioms OMA.Erdos827P27.two_centres
+#print axioms OMA.Erdos827P27.two_centres_37
