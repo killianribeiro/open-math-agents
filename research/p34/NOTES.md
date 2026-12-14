@@ -36,7 +36,7 @@ Hypotheses as P26/P28: X.card = 37, InGeneralPosition, a ∈ X (no poor hypothes
 | P30 rec_3x20_D322 | 322 | 480 | 60 | 60 | 3 | 7242 | 7962 | 7962 | **13 (not poor)** |
 (The 12 P30 poor_merge_* files: D 322, EX 0.) Thresholds: 13481 / 9701 / 13481. Best poor L = 8062 (margin 5419).
 
-Class structure (cyc34.py): in EVERY poor configuration checked, every class component on ≥ 3 vertices is either a
+Class structure (cyc34.py): in EVERY poor configuration checked, every component of every class of size ≥ 5 is either a
 4-cycle or a 2-edge path, and every 4-cycle is (numerically, residual ~1e-16) a pair of symmetric pairs on K1 or K2
 (the two rich conics). Class 30 of poor_3big = 4 K1-cycles + 3 K2-cycles + one 2-path.
 
