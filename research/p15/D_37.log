@@ -1,0 +1,6 @@
+k 13 T 110 res 2.8e-03 col 5.3e-20 cyc 0.0e+00 dmin 4.0e-10 3s
+k 13 T 111 res 3.9e-02 col 1.8e-09 cyc 5.1e-14 dmin 1.0e-04 4s
+k 13 T 111 res 1.5e-02 col 4.4e-20 cyc 1.3e-28 dmin 1.9e-10 3s
+k 14 T 116 res 7.8e-02 col 1.6e-07 cyc 1.7e-11 dmin 4.2e-04 3s
+k 14 T 116 res 3.7e-02 col 8.8e-14 cyc 2.4e-24 dmin 4.8e-07 3s
+k 14 T 116 res 5.5e-03 col 1.3e-18 cyc 2.4e-33 dmin 9.5e-11 3s

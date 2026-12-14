@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/p15-erdos827/research/p15/expH.py", line 15, in <module>
+    T=[tuple(sorted((0,int(o[i]),int(o[i+1])))) for i in range(c)]
+                                     ~^^^^^
+IndexError: list index out of range

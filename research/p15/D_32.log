@@ -1,0 +1,6 @@
+k 3 T 37 res 6.1e-15 col 1.2e-05 cyc 1.5e-07 dmin 1.0e-02 1s
+k 3 T 37 res 3.2e-14 col 1.6e-05 cyc 1.0e-06 dmin 2.1e-02 0s
+k 3 T 37 res 8.0e-14 col 4.6e-05 cyc 7.7e-07 dmin 7.8e-04 0s
+k 4 T 47 res 1.3e-14 col 4.6e-06 cyc 7.7e-08 dmin 9.6e-03 1s
+k 4 T 47 res 2.0e-15 col 1.8e-06 cyc 2.5e-07 dmin 4.6e-03 0s
+k 4 T 47 res 4.9e-15 col 5.1e-05 cyc 2.9e-07 dmin 6.0e-03 2s

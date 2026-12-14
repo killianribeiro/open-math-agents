@@ -1,0 +1,16 @@
+/workspace/p15-erdos827/research/p15/lib15.py:104: RuntimeWarning: divide by zero encountered in log
+  h=np.log(np.abs(cr)+1e-300)-(np.log(A)+np.log(B)+np.log(C))/3-np.log(smin)
+k 1 T 13 res 2.8e-02 bar 1.7e-04 col 1.6e-17 cyc 4.7e-32 dmin 6.1e-09 123s
+/workspace/p15-erdos827/research/p15/lib15.py:109: RuntimeWarning: divide by zero encountered in divide
+  ga=dca/crc-(2*(a-c)/B[:,None]+2*(a-b)/C[:,None])/3
+/workspace/p15-erdos827/research/p15/lib15.py:109: RuntimeWarning: invalid value encountered in divide
+  ga=dca/crc-(2*(a-c)/B[:,None]+2*(a-b)/C[:,None])/3
+/workspace/p15-erdos827/research/p15/lib15.py:110: RuntimeWarning: divide by zero encountered in divide
+  gb=dcb/crc-(2*(b-c)/A[:,None]+2*(b-a)/C[:,None])/3
+/workspace/p15-erdos827/research/p15/lib15.py:110: RuntimeWarning: invalid value encountered in divide
+  gb=dcb/crc-(2*(b-c)/A[:,None]+2*(b-a)/C[:,None])/3
+/workspace/p15-erdos827/research/p15/lib15.py:111: RuntimeWarning: divide by zero encountered in divide
+  gc=dcc/crc-(2*(c-b)/A[:,None]+2*(c-a)/B[:,None])/3
+/workspace/p15-erdos827/research/p15/lib15.py:111: RuntimeWarning: invalid value encountered in divide
+  gc=dcc/crc-(2*(c-b)/A[:,None]+2*(c-a)/B[:,None])/3
+k 1 T 13 res 1.0e-02 bar 7.4e-06 col 3.9e-17 cyc 3.0e-28 dmin 1.2e-07 38s

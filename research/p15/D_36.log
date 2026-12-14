@@ -1,0 +1,6 @@
+k 11 T 100 res 6.7e-02 col 1.2e-10 cyc 5.5e-14 dmin 2.0e-05 3s
+k 11 T 101 res 3.7e-02 col 7.2e-11 cyc 1.4e-17 dmin 4.6e-05 4s
+k 11 T 101 res 3.4e-05 col 9.0e-21 cyc 0.0e+00 dmin 8.9e-11 4s
+k 12 T 107 res 3.5e-02 col 2.0e-08 cyc 7.5e-13 dmin 2.9e-04 3s
+k 12 T 107 res 6.2e-02 col 1.6e-09 cyc 3.2e-17 dmin 1.3e-05 3s
+k 12 T 106 res 6.7e-06 col 1.5e-18 cyc 1.4e-31 dmin 8.7e-12 3s
