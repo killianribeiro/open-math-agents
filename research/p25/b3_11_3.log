@@ -1,0 +1,13 @@
+/workspace/w20-erdos827/research/p25/lib.py:20: RuntimeWarning: invalid value encountered in divide
+  q=d/ds**(2/3)
+/workspace/w20-erdos827/research/p25/lib.py:20: RuntimeWarning: divide by zero encountered in divide
+  q=d/ds**(2/3)
+/workspace/w20-erdos827/research/p25/lib.py:14: RuntimeWarning: invalid value encountered in divide
+  s=cr/np.maximum.reduce([na*nb,na*nc,nb*nc])
+11 [[0, 3, 6, 9, 1, 4, 7, 10, 2, 5, 8]] trials 11393 conv 11393 gp 0
+best eq [0.0, 0.0, 0.0]
+ conv mins 4.34e-10 minq 2.59e-10 radii [1.0, 1.0]
+ conv mins 2.37e-10 minq 1.61e-10 radii [1.0, 1.0]
+ conv mins 1.27e-10 minq 1.65e-10 radii [1.0, 1.0]
+ conv mins 9.27e-11 minq 1.56e-10 radii [1.0, 1.0]
+ conv mins 5.36e-11 minq 1.04e-11 radii [1.0, 1.0]

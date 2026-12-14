@@ -1,0 +1,4 @@
+/workspace/w20-erdos827/research/p25/lib.py:20: RuntimeWarning: divide by zero encountered in divide
+  q=d/ds**(2/3)
+/workspace/w20-erdos827/research/p25/lib.py:20: RuntimeWarning: invalid value encountered in divide
+  q=d/ds**(2/3)

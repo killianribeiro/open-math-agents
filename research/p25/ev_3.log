@@ -1,0 +1,5 @@
+10 [[0, 3, 6, 9, 2, 5, 8, 1, 4, 7]] trials 18 GP solutions 3
+ eq 1.424e-15 mins 1.00e-03 minq 1.00e-03 radii [1.0, 1.16314]
+ eq 1.987e-15 mins 1.00e-03 minq 1.00e-03 radii [1.0, 1.28052]
+ eq 2.360e-15 mins 1.00e-03 minq 1.31e-03 radii [1.0, 1.50769]
+ eq 1.137e-02 mins 9.97e-04 minq 1.48e-03 radii [1.0, 1.11015]
