@@ -19,6 +19,8 @@ def cont_merge(Y, oldc, x, y, I, J, steps=20, gpthr=1e-8):
             gres = np.log(rz[ex]/rz[ey]) - (1-tn)*g0
             grow = Jm[ex]/rz[ex] - Jm[ey]/rz[ey]
             R = np.r_[res, gres]; A2 = np.vstack([A, grow])
+            if MIRROR:
+                r3, A3 = MS.mres(Z, PRS); R = np.r_[R, r3]; A2 = np.vstack([A2, A3])
             if np.abs(R).max() < 1e-12: ok = True; break
             d = np.linalg.lstsq(A2, -R, rcond=1e-10)[0]
             Z = Z + d[0::2] + 1j*d[1::2]
@@ -65,9 +67,9 @@ def run(Yfile, seed, T, out, gpthr=1e-8, ntarget=3, goal=19):
             newm = [g for i, g in enumerate(merged) if i not in (a, b)] + [merged[a]+merged[b]]
             newc = [sum((cl[i] for i in g), []) for g in newm]
             Z, r = (MS.solve(Y, newc, PRS, I, J) if MIRROR else polish(Y, newc, I, J, iters=40))
-            if r >= 1e-12 and USE_CONT and not MIRROR:
+            if r >= 1e-12 and USE_CONT:
                 Z, r = cont_merge(Y, cur, a, b, I, J)
-                if r < 1e-12: Z, r = polish(Z, newc, I, J, iters=10)
+                if r < 1e-12: Z, r = (MS.solve(Z, newc, PRS, I, J, iters=10) if MIRROR else polish(Z, newc, I, J, iters=10))
             if r >= 1e-12: nres += 1
             if r < 1e-12:
                 gm = gp_margin(Z); bestgm = max(bestgm, min(gm))

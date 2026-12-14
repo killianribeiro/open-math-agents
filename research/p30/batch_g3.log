@@ -1,0 +1,7 @@
+seed 700 GAPW 25: mcf 12 158s merge +20 -> L=7446 EX=684 D=322 gp=(2.9e-05,2.8e-06) top [26, 20, 20, 4, 4, 4]
+seed 701 GAPW 75: mcf 12 147s merge +20 -> L=7094 EX=332 D=322 gp=(2.0e-05,4.6e-07) top [20, 18, 16, 4, 4, 4]
+seed 702 GAPW 125: mcf 12 128s merge +22 -> L=7250 EX=488 D=322 gp=(4.3e-06,5.4e-08) top [22, 20, 18, 4, 4, 4]
+seed 703 GAPW 50: mcf 12 188s merge +20 -> L=7498 EX=736 D=322 gp=(1.6e-05,1.1e-07) top [24, 24, 20, 4, 4, 4]
+seed 704 GAPW 100: mcf 12 202s merge +20 -> L=7302 EX=540 D=322 gp=(4.8e-06,4.6e-07) top [22, 20, 20, 4, 4, 4]
+seed 705 GAPW 25: mcf 12 156s merge +30 -> L=8062 EX=1300 D=322 gp=(1.4e-05,8.9e-08) top [30, 30, 22, 4, 4, 4]
+seed 706 GAPW 75: mcf 12 182s merge +24 -> L=7430 EX=668 D=322 gp=(6.3e-05,5.6e-07) top [24, 22, 20, 4, 4, 4]

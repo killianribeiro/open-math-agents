@@ -1,0 +1,5 @@
+seed 500 GAPW 25: mcf 12 122s merge +22 -> L=7362 EX=600 D=322 gp=(5.0e-05,2.9e-06) top [22, 22, 20, 4, 4, 4]
+seed 501 GAPW 75: mcf 12 114s merge +22 -> L=7302 EX=540 D=322 gp=(1.0e-04,1.8e-06) top [22, 20, 20, 4, 4, 4]
+seed 502 GAPW 125: mcf 12 174s merge +20 -> L=7190 EX=428 D=322 gp=(4.4e-05,8.8e-07) top [20, 20, 18, 5, 4, 4]
+seed 503 GAPW 50: mcf 12 113s merge +22 -> L=7250 EX=488 D=322 gp=(2.1e-05,4.0e-07) top [22, 20, 18, 4, 4, 4]
+seed 504 GAPW 100: mcf 12 111s merge +22 -> L=7302 EX=540 D=322 gp=(2.6e-05,5.1e-08) top [22, 20, 20, 4, 4, 4]
