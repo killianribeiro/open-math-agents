@@ -1,0 +1,6 @@
+third_s7_d50.npy double value (6833, 554, 299)  #nontrivial classes 76
+  independent equalities 66 of 246
+  mp newton it 0 max res 2.27e-13
+  mp newton it 1 max res 2.93e-26
+  mp(40): classes equal to 1e-30 in original frame: L=6833 EX=554 D=299  sizes>=13: [24, 19, 19]  min rel gap between distinct classes 2.32e-5
+  mp(40) general position: min normalised |sin| over triples 2.892e-5, min |Im cr|/|cr| over quadruples 9.396e-8

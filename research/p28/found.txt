@@ -1,0 +1,3 @@
+FOUND sw_s7_d50.log
+FOUND sw_s7_d56.log
+FOUND sw_s7_d62.log

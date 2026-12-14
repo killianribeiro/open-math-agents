@@ -1,0 +1,6 @@
+start L 7178 EX 416 D 322 sizes [24, 16, 16, 4, 4, 4]
+merge 1 -> sizes [24, 17, 16] actual top [24, 17, 16, 4] L 7199 D 322 gp 1.2185143420953158e-06 t 0
+merge 1 -> sizes [24, 17, 17] actual top [24, 17, 17, 4] L 7241 D 323 gp 9.317347246948247e-07 t 0
+merge 1 -> sizes [24, 18, 17] actual top [24, 18, 17, 4] L 7264 D 323 gp 2.534948646023391e-07 t 0
+stuck [18, 17]
+final top [24, 18, 17, 4] L 7264 EX 481 D 323 gp (np.float64(5.463651355476139e-05), np.float64(2.534948646023391e-07))

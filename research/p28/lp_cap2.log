@@ -1,0 +1,28 @@
+ B 4 Dcap 367 maxL 14079
+ B 4 Dcap 350 maxL 13722
+ B 4 Dcap 342 maxL 13554
+ B 4 Dcap 338 maxL 13470
+ B 4 Dcap 340 maxL 13512
+ B 4 Dcap 339 maxL 13491
+B 4 classes>=19: H3 closes iff D_a <= 338
+ B 3 Dcap 367 maxL 13431
+ B 3 Dcap 383 maxL 13767
+ B 3 Dcap 375 maxL 13599
+ B 3 Dcap 371 maxL 13515
+ B 3 Dcap 369 maxL 13473
+ B 3 Dcap 370 maxL 13494
+B 3 classes>=19: H3 closes iff D_a <= 369
+ B 5 Dcap 317 maxL 13677
+ B 5 Dcap 308 maxL 13488
+ B 5 Dcap 304 maxL 13404
+ B 5 Dcap 306 maxL 13446
+ B 5 Dcap 307 maxL 13467
+B 5 classes>=19: H3 closes iff D_a <= 307
+ B 2 Dcap 506 maxL 15702
+ B 2 Dcap 453 maxL 14589
+ B 2 Dcap 426 maxL 14022
+ B 2 Dcap 413 maxL 13749
+ B 2 Dcap 406 maxL 13602
+ B 2 Dcap 403 maxL 13539
+ B 2 Dcap 401 maxL 13497
+B 2 classes>=19: H3 closes iff D_a <= 400

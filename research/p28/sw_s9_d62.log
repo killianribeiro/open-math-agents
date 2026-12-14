@@ -1,0 +1,5 @@
+start L 7178 EX 416 D 322 sizes [24, 16, 16, 4, 4, 4]
+merge 1 -> sizes [24, 17, 16] actual top [24, 17, 16, 4] L 7199 D 322 gp 1.7785884072029385e-06 t 0
+merge 1 -> sizes [24, 17, 17] actual top [24, 17, 17, 4] L 7241 D 323 gp 2.2387034693596435e-06 t 2
+merge 1 -> sizes [24, 18, 17] actual top [24, 18, 17, 4] L 7264 D 323 gp 2.316518323209468e-06 t 2
+merge 1 -> sizes [24, 18, 18] actual top [24, 18, 18, 4] L 7308 D 324 gp 3.853133218855296e-06 t 2

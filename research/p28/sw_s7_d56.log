@@ -1,0 +1,8 @@
+start L 7178 EX 416 D 322 sizes [24, 16, 16, 4, 4, 4]
+merge 1 -> sizes [24, 17, 16] actual top [24, 17, 16, 4] L 6674 D 297 gp 4.063000228684018e-06 t 0
+merge 1 -> sizes [24, 17, 17] actual top [24, 17, 17, 4] L 6716 D 298 gp 8.349633007827803e-07 t 0
+merge 1 -> sizes [24, 18, 17] actual top [24, 18, 17, 4] L 6739 D 298 gp 3.965159704369831e-06 t 0
+merge 1 -> sizes [24, 18, 18] actual top [24, 18, 18, 4] L 6762 D 298 gp 1.6759933932103028e-06 t 12
+merge 1 -> sizes [24, 19, 18] actual top [24, 19, 18, 4] L 6787 D 298 gp 7.945196756948204e-07 t 12
+merge 1 -> sizes [24, 19, 19] actual top [24, 19, 19, 4] L 6833 D 299 gp 5.860692283266216e-07 t 48
+final top [24, 19, 19, 4] L 6833 EX 554 D 299 gp (np.float64(4.286374980831663e-05), np.float64(5.860692283266216e-07))

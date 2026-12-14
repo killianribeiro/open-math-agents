@@ -1,0 +1,41 @@
+/workspace/w20-erdos827/research/Erdos827.n_five_le.prover28_bigcap.lean:888:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/workspace/w20-erdos827/research/Erdos827.n_five_le.prover28_bigcap.lean:968:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/workspace/w20-erdos827/research/Erdos827.n_five_le.prover28_bigcap.lean:1063:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/workspace/w20-erdos827/research/Erdos827.n_five_le.prover28_bigcap.lean:1068:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/workspace/w20-erdos827/research/Erdos827.n_five_le.prover28_bigcap.lean:1073:17: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'OMA.Erdos827P28.EX_dl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.H3_at_of_S_le_498' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.EX_le_N19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.N19_le_36_B19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.H3_at_of_N19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.H3_at_of_B19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.Kap.radius_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.Kap.same_radius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.Kap.kap_inverted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P28.Kap.kap_eq_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m22.636s
+user	0m18.404s
+sys	0m3.306s

@@ -1,0 +1,5 @@
+start L 6833 EX 554 D 299 sizes [24, 19, 19, 4, 4, 4]
+merge 1 -> sizes [24, 19, 19, 5] actual top [24, 19, 19, 5] L 6098 D 264 gp 1.5451174952822338e-06 t 0
+merge 1 -> sizes [24, 19, 19, 6] actual top [24, 19, 19, 6] L 6098 D 264 gp 4.365894630583567e-07 t 0
+merge 1 -> sizes [24, 19, 19, 7] actual top [24, 19, 19, 7] L 6098 D 264 gp 2.951930370830275e-06 t 2
+merge 1 -> sizes [24, 19, 19, 8] actual top [24, 19, 19, 8] L 6119 D 265 gp 5.997115370453976e-07 t 2
