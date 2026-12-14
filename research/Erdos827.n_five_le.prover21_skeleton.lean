@@ -600,5 +600,193 @@ theorem H3_at_of_bad_excess_le (X : Finset ℝ²) (hX : X.card = 37) (gp : InGen
     exact sum_filter_add_sum_filter_not A _ _
   omega
 
-end OMA.Erdos827P21
+theorem cls_eq {X : Finset ℝ²} {a : ℝ²} {T V : Finset ℝ²} (hT : T.card = 3) (hV3 : V.card = 3)
+    (hV : V ∈ cls X a T) : cls X a V = cls X a T := by
+  obtain ⟨-, -, r1, h1, hv⟩ := mem_filter.mp hV
+  ext U
+  simp only [cls, mem_filter]
+  constructor
+  · rintro ⟨hU, haU, r, hr, hu⟩
+    have := radius_unique hV3 hv hr
+    subst this
+    exact ⟨hU, haU, r1, h1, hu⟩
+  · rintro ⟨hU, haU, r, hr, hu⟩
+    have := radius_unique hT h1 hr
+    subst this
+    exact ⟨hU, haU, r1, hv, hu⟩
 
+theorem fiber_eq {X : Finset ℝ²} {a : ℝ²} {T0 : Finset ℝ²} (hT0 : T0.card = 3)
+    (hne : (cls X a T0).Nonempty) :
+    ((X.powersetCard 3).filter (a ∈ ·)).filter (fun T => cls X a T = cls X a T0) = cls X a T0 := by
+  ext T
+  simp only [mem_filter]
+  constructor
+  · rintro ⟨⟨hT3, haT⟩, hTC⟩
+    obtain ⟨V, hV⟩ := hne
+    rw [← hTC] at hV
+    obtain ⟨-, -, r, h1, -⟩ := mem_filter.mp hV
+    have : T ∈ cls X a T := mem_filter.mpr ⟨hT3, haT, r, h1, h1⟩
+    rw [hTC] at this
+    exact this
+  · intro hT
+    obtain ⟨hT3, haT, -⟩ := mem_filter.mp hT
+    exact ⟨⟨hT3, haT⟩, cls_eq hT0 (mem_powersetCard.mp hT3).2 hT⟩
+
+theorem deg_le_two {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²)) {a y : ℝ²} {T0 : Finset ℝ²}
+    (hT0 : T0.card = 3) (hya : y ≠ a) :
+    ((cls X a T0).filter (y ∈ ·)).card ≤ 2 := by
+  by_contra hlt
+  push Not at hlt
+  obtain ⟨V1, h1, V2, h2, V3, h3, h12, h13, h23⟩ := Finset.two_lt_card.mp hlt
+  have hB2 : ({a, y} : Finset ℝ²).card = 2 := card_pair (Ne.symm hya)
+  obtain ⟨c1, y1⟩ := mem_filter.mp h1
+  obtain ⟨c2, y2⟩ := mem_filter.mp h2
+  obtain ⟨c3, y3⟩ := mem_filter.mp h3
+  obtain ⟨m1, a1, r1, t1, o1⟩ := mem_filter.mp c1
+  obtain ⟨m2, a2, r2, t2, o2⟩ := mem_filter.mp c2
+  obtain ⟨m3, a3, r3, t3, o3⟩ := mem_filter.mp c3
+  have e2 := radius_unique hT0 t1 t2
+  have e3 := radius_unique hT0 t1 t3
+  subst e2; subst e3
+  obtain ⟨v1X, v1c⟩ := mem_powersetCard.mp m1
+  obtain ⟨v2X, v2c⟩ := mem_powersetCard.mp m2
+  obtain ⟨v3X, v3c⟩ := mem_powersetCard.mp m3
+  have s1 := (pair_mem hya a1 y1 v1X).2
+  have s2 := (pair_mem hya a2 y2 v2X).2
+  have s3 := (pair_mem hya a3 y3 v3X).2
+  have hBX : ({a, y} : Finset ℝ²) ⊆ X := s1.trans v1X
+  obtain ⟨x, hx1, hxB, rfl⟩ := tri_eq v1c hB2 s1
+  obtain ⟨z, hz2, hzB, rfl⟩ := tri_eq v2c hB2 s2
+  obtain ⟨w, hw3, hwB, rfl⟩ := tri_eq v3c hB2 s3
+  exact three_insert_impossible gp.2 hBX hB2 (v1X hx1) (v2X hz2) (v3X hw3) hxB hzB hwB
+    (fun h => h12 (by rw [h])) (fun h => h13 (by rw [h])) (fun h => h23 (by rw [h])) o1 o2 o3
+
+theorem sum_deg_cls (X : Finset ℝ²) (a : ℝ²) (T0 : Finset ℝ²) :
+    ∑ y ∈ X.erase a, ((cls X a T0).filter (y ∈ ·)).card = 2 * (cls X a T0).card := by
+  set C := cls X a T0
+  have mem3 : ∀ V ∈ C, V ∈ X.powersetCard 3 ∧ a ∈ V := fun V hV =>
+    ⟨(mem_filter.mp hV).1, (mem_filter.mp hV).2.1⟩
+  simp_rw [card_eq_sum_ones, sum_filter]
+  rw [sum_comm, mul_sum]
+  refine sum_congr rfl (fun V hV => ?_)
+  obtain ⟨hV3, haV⟩ := mem3 V hV
+  rw [← sum_filter, sum_const, smul_eq_mul, mul_one]
+  have : (X.erase a).filter (· ∈ V) = V.erase a := by
+    ext z; simp only [mem_filter, mem_erase]
+    exact ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, (mem_powersetCard.mp hV3).1 h.2⟩, h.2⟩⟩
+  rw [this, card_erase_of_mem haV, (mem_powersetCard.mp hV3).2]
+  norm_num
+
+/-- In general position every radius class at a has at most 36 triples. -/
+theorem cls_card_le_36 (X : Finset ℝ²) (gp : InGeneralPosition (X : Set ℝ²)) (a : ℝ²) (ha : a ∈ X)
+    (hX : X.card = 37) (T0 : Finset ℝ²) (hT0 : T0.card = 3) : (cls X a T0).card ≤ 36 := by
+  have h := sum_deg_cls X a T0
+  have h2 : ∑ y ∈ X.erase a, ((cls X a T0).filter (y ∈ ·)).card ≤ ∑ y ∈ X.erase a, 2 :=
+    sum_le_sum (fun y hy => deg_le_two gp hT0 (mem_erase.mp hy).1)
+  rw [sum_const, card_erase_of_mem ha, hX, smul_eq_mul] at h2
+  omega
+
+/-- Class-local incidence bound: the members of one class C have ∑_{T∈C} nbr(T) ≥ 4|C| - 72. -/
+theorem cls_nbr_ge (X : Finset ℝ²) (hX : X.card = 37) (a : ℝ²) (ha : a ∈ X) (T0 : Finset ℝ²)
+    (hT0 : T0.card = 3) : 4 * (cls X a T0).card ≤ (∑ T ∈ cls X a T0, nbr X a T) + 72 := by
+  set C := cls X a T0 with hC
+  set d : ℝ² → ℕ := fun y => (C.filter (y ∈ ·)).card with hd
+  have mem3 : ∀ V ∈ C, V ∈ X.powersetCard 3 ∧ a ∈ V := fun V hV =>
+    ⟨(mem_filter.mp hV).1, (mem_filter.mp hV).2.1⟩
+  -- nbr(T) ≥ ∑_{y ∈ T \ a} (d y - 1)
+  have hloc : ∀ T ∈ C, ∑ y ∈ X.erase a, (if y ∈ T then d y - 1 else 0) ≤ nbr X a T := by
+    intro T hT
+    obtain ⟨hT3, haT⟩ := mem3 T hT
+    have hTX := (mem_powersetCard.mp hT3).1
+    rw [← sum_filter]
+    have : (X.erase a).filter (· ∈ T) = T.erase a := by
+      ext z; simp only [mem_filter, mem_erase]
+      exact ⟨fun h => ⟨h.1.1, h.2⟩, fun h => ⟨⟨h.1, hTX h.2⟩, h.2⟩⟩
+    rw [this]
+    unfold nbr
+    refine sum_le_sum (fun y hy => ?_)
+    obtain ⟨hya, hyT⟩ := mem_erase.mp hy
+    have hTd : T ∈ C.filter (y ∈ ·) := mem_filter.mpr ⟨hT, hyT⟩
+    rw [hd]
+    simp only
+    rw [← card_erase_of_mem hTd]
+    apply card_le_card
+    intro V hV
+    obtain ⟨hVT, hV'⟩ := mem_erase.mp hV
+    obtain ⟨hVC, hyV⟩ := mem_filter.mp hV'
+    obtain ⟨hV3, haV⟩ := mem3 V hVC
+    exact mem_filter.mpr ⟨hV3, (pair_mem hya haV hyV (mem_powersetCard.mp hV3).1).2, hVT,
+      cls_same (X := X) (a := a) hT0 hT hVC⟩
+  have hswap : ∑ T ∈ C, ∑ y ∈ X.erase a, (if y ∈ T then d y - 1 else 0) =
+      ∑ y ∈ X.erase a, d y * (d y - 1) := by
+    rw [sum_comm]
+    refine sum_congr rfl (fun y _ => ?_)
+    rw [← sum_filter, sum_const, smul_eq_mul]
+  have hpt : ∀ y ∈ X.erase a, 2 * d y ≤ d y * (d y - 1) + 2 := by
+    intro y _
+    generalize d y = e
+    rcases Nat.lt_or_ge e 3 with he | he
+    · interval_cases e <;> omega
+    · have : 3 * e ≤ e * e := Nat.mul_le_mul_right e he
+      have : e * (e - 1) = e * e - e := by rw [Nat.mul_sub, mul_one]
+      omega
+  have hsum := sum_le_sum hpt
+  rw [← mul_sum, sum_deg_cls X a T0, sum_add_distrib, sum_const, card_erase_of_mem ha, hX,
+    smul_eq_mul] at hsum
+  have := sum_le_sum hloc
+  rw [hswap] at this
+  have hcC : (cls X a T0).card = C.card := by rw [hC]
+  omega
+
+theorem arith_k (k s : ℕ) (hk : k ≤ 36) (hs : 4 * k ≤ s + 72) : k * (k - 12) ≤ 6 * k + 9 * s := by
+  rcases Nat.lt_or_ge k 12 with h | h
+  · rw [Nat.sub_eq_zero_of_le h.le]; omega
+  · obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le h
+    rw [Nat.add_sub_cancel_left]
+    nlinarith
+
+/-- EX_a ≤ 6·630 + 9·S_a in general position (Lagrangian bound: k(k-12)^+ ≤ 6k + 9(4k-72)^+ for k ≤ 36). -/
+theorem EX_le_S (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) : EX X a ≤ 3780 + 9 * S X a := by
+  set A := (X.powersetCard 3).filter (a ∈ ·) with hA
+  have key : ∑ T ∈ A, ((cls X a T).card - 12) ≤ ∑ T ∈ A, (6 + 9 * nbr X a T) := by
+    rw [← sum_fiberwise_of_maps_to (s := A) (t := A.image (cls X a)) (g := fun T => cls X a T)
+      (fun T hT => mem_image_of_mem _ hT),
+      ← sum_fiberwise_of_maps_to (s := A) (t := A.image (cls X a)) (g := fun T => cls X a T)
+      (fun T hT => mem_image_of_mem _ hT)]
+    refine sum_le_sum (fun C hC => ?_)
+    obtain ⟨T0, hT0A, rfl⟩ := mem_image.mp hC
+    have hT03 := (mem_powersetCard.mp (mem_filter.mp hT0A).1).2
+    rcases (cls X a T0).eq_empty_or_nonempty with he | hne
+    · calc _ = ∑ T ∈ A.filter (fun T => cls X a T = cls X a T0), 0 := sum_congr rfl (fun T hT => by
+            rw [(mem_filter.mp hT).2, he, card_empty])
+        _ ≤ _ := by rw [sum_const_zero]; exact Nat.zero_le _
+    · have hf := fiber_eq (X := X) (a := a) hT03 hne
+      calc _ = ∑ T ∈ A.filter (fun T => cls X a T = cls X a T0), ((cls X a T0).card - 12) :=
+            sum_congr rfl (fun T hT => by rw [(mem_filter.mp hT).2])
+        _ = (cls X a T0).card * ((cls X a T0).card - 12) := by
+            rw [sum_const, smul_eq_mul, hA, hf]
+        _ ≤ 6 * (cls X a T0).card + 9 * ∑ T ∈ cls X a T0, nbr X a T :=
+            arith_k _ _ (cls_card_le_36 X gp a ha hX T0 hT03) (cls_nbr_ge X hX a ha T0 hT03)
+        _ = _ := by rw [hA, hf, sum_add_distrib, sum_const, smul_eq_mul, mul_sum]; ring
+  have hc := card_triples_at_le X hX a ha
+  rw [← hA] at hc
+  rw [sum_add_distrib, sum_const, smul_eq_mul, ← mul_sum, ← S_eq_sum_nbr X a ha] at key
+  change EX X a ≤ _ at key
+  omega
+
+/-- (3') H3 holds at every vertex with S_a ≤ 497, i.e. D_a ≤ 248 degree-2 incidences
+(2·EX_a + 21·S_a ≤ 7560 + 39·S_a ≤ 26943). -/
+theorem H3_at_of_S_le (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (hS : S X a ≤ 497) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  change 2 * EX X a + 21 * S X a ≤ 26963
+  have := EX_le_S X hX gp a ha
+  omega
+
+end OMA.Erdos827P21
