@@ -112,7 +112,38 @@ theorem par_card_le_2830 {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ
   have h2 := quads_card_le_37 gp h37
   omega
 
+/-- A parallelogram 4-set is never orthocentric (its diagonal-complement pair {a,c},{b,d} has
+b - d = c - a, so perpendicularity would force a = c). Hence in prover 22's decomposition
+#RectPairs = #one-pair + 2·#par + 6·#orth the classes are disjoint. -/
+theorem par_not_orth {X Q : Finset ℝ²} (hX : NoAP3 X) (hQ : Q ∈ parSets X) : ¬ IsOrth Q := by
+  intro ho
+  obtain ⟨hQX, hQ4, a, b, c, d, rfl, hs, hac, had⟩ := mem_parSets.mp hQ
+  have ha : a ∈ X := hQX (by simp)
+  have hb : b ∈ X := hQX (by simp)
+  have hc : c ∈ X := hQX (by simp)
+  have hd : d ∈ X := hQX (by simp)
+  obtain ⟨hab, hbc, hbd, hcd⟩ := quad_distinct hX ha hb hc hd hs hac had
+  have hp := isOrth_perp hQ4 ho (p := a) (q := c) (r := b) (s := d) (by simp) (by simp) (by simp)
+    (by simp) hac hab had (Ne.symm hbc) hcd hbd
+  have h0 : a 0 + b 0 = c 0 + d 0 := by
+    have := congrArg (fun v : ℝ² => v 0) hs; simpa using this
+  have h1 : a 1 + b 1 = c 1 + d 1 := by
+    have := congrArg (fun v : ℝ² => v 1) hs; simpa using this
+  apply ne_sq_sum_ne_zero hac
+  unfold Perp at hp
+  have e0 : b 0 - d 0 = -(a 0 - c 0) := by linarith
+  have e1 : b 1 - d 1 = -(a 1 - c 1) := by linarith
+  rw [e0, e1] at hp
+  linarith
+
+theorem par_orth_disjoint {X : Finset ℝ²} (hX : NoAP3 X) : Disjoint (parSets X) (orthSets X) := by
+  rw [Finset.disjoint_left]
+  intro Q hP hO
+  exact par_not_orth hX hP (mem_orthSets.mp hO).2.2
+
 end OMA.Erdos827P32
 
 #print axioms OMA.Erdos827P32.eight_mul_par_le_quads
 #print axioms OMA.Erdos827P32.par_card_le_2830
+#print axioms OMA.Erdos827P32.par_not_orth
+#print axioms OMA.Erdos827P32.par_orth_disjoint
