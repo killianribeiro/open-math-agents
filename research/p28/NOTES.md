@@ -46,12 +46,21 @@ D_a <= 400 is NOT proved (trivial bound: pc <= 34 per pair gives D <= 612). Max 
    (circumradii), min rel. gap between distinct classes 2.3e-5, gp min |sin| 2.9e-5, min |Im cr|/|cr| 9.4e-8.
    Reproduced by 7 runs (seeds 7, 101; D = 298-299). BUT mcf = 13 (P10 t.mcf, p17/poorcheck.py): not poor case.
    H3 holds there with lots of room: 18*62 + 21*299 = 7395 <= 9701 (H3_at_of_N19 applies).
+   Structure: the 24-class is 6 vertex-disjoint 4-cycles (merged by P24); the 19-classes are 3 resp. 4 paths
+   (22 resp. 23 vertices). So the long classes are NOT Hamiltonian/long chains; P25's parallel-chord relations
+   (consecutive chords of one chain) give no handle on such fragmented classes.
 3. Fourth class >= 19 at D >= 250: not reached (grow4.sh/thirdN.py from the 24,19,19 set: 4th class stalls at 5-7).
 4. Poor case: poorN.py (accept only if mcf <= 12) from P17's poor-valid D322 set (mid3409): in 4 runs (seeds 1, drop 0/20,
    singles only or class merges) NO merge into any class was ever accepted -- every extra equality pushed mcf to 13
-   (agrees with P24 item 5). So in the poor case, no D >= 250 vertex with any class > 4 is known.
+   (agrees with P24 item 5). poor2.sh: 10 more runs (seeds 11-15) single-edge growth from BOTH poor-valid D>=250 sets
+   (mid3409 D322, cs3450 D303 = Y_cs3450.npy): again 0 accepted merges. Also P26's grow13 sets (classes 13 / 16+13 at
+   D322) and P17's D334 set all have mcf = 13 (tmcf.py). So in the poor case, NO vertex with D >= 250 and any class > 4
+   is known; P26's refutation of "class >= 13 => D <= 249" (claim 3 in p26/NOTES.md) only holds OUTSIDE the poor case.
+   That dichotomy (with H3_at_of_S_le_498 and EX = 0 when all classes <= 12) would close H3 in the poor case and
+   remains a live target there.
 5. Best values of the new gap quantity G = 18*N19 + 21*D at D >= 250: 7395 (this set), P24's 7178-set 7194, D334 set 7014.
-   Threshold 9701; best is 76% of it. (gmax.sh run, see gmax.out, tries to push G further.)
+   Threshold 9701; best is 76% of it. gmax.sh (grow the top 3 classes towards 36, D >= 250, drops 0/30/50, 57 runs):
+   no merge accepted beyond 24,19,19.
 
 ## Files
 three19.py (naive, does not converge), grow3.py, third.py / thirdN.py / poorN.py / gmax.py (growers), sweep.sh, cont.sh,

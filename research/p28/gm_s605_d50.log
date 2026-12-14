@@ -1,0 +1,9 @@
+start L 6833 EX 554 D 299 sizes [24, 19, 19, 4, 4, 4]
+/workspace/w20-erdos827/research/p28/../p17/lib.py:15: RuntimeWarning: invalid value encountered in divide
+  gp=np.stack([q[:,1],-q[:,0]],1)*(s/d)[:,None]-(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p28/../p17/lib.py:16: RuntimeWarning: invalid value encountered in divide
+  gq=np.stack([-p[:,1],p[:,0]],1)*(s/d)[:,None]+(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p28/../p17/lib.py:8: RuntimeWarning: invalid value encountered in divide
+  return I,J,c/np.abs(p-q)
+stuck [24, 19, 19]
+final top [24, 19, 19, 4] L 6833 EX 554 D 299 gp (np.float64(2.8918771466183243e-05), np.float64(9.395816471858551e-08))
