@@ -1,0 +1,5 @@
+  mp newton it 0 max res 2.9352e-13
+  mp newton it 1 max res 6.1909e-24
+  mp newton it 2 max res 6.5059e-37
+  mp newton it 3 max res 2.9534e-49
+p31_merge4.npy L 6826 EX 64 D 322 class sizes(>=2) [16, 4, 4, 4, 4, 4, 4, 4] ... max class spread 3.23e-48 min rel gap between distinct radii 1.86e-5 GP min|sin| 1.238e-6 min concyc 2.031e-6

@@ -1,0 +1,5 @@
+  mp newton it 0 max res 4.872e-14
+  mp newton it 1 max res 4.9793e-25
+  mp newton it 2 max res 9.1723e-39
+  mp newton it 3 max res 3.1104e-49
+p31_c20.npy L 6397 EX 160 D 297 class sizes(>=2) [20, 4, 4, 4, 4, 4, 4, 4] ... max class spread 9.35e-48 min rel gap between distinct radii 1.55e-5 GP min|sin| 1.184e-6 min concyc 2.082e-6
