@@ -36,6 +36,8 @@ def run(Yfile, seed, T, out, gpthr=1e-8, ntarget=3, goal=19):
     Y = np.load(Yfile); I, J, rho = rho_pairs(Y)
     cl = [list(map(int, c)) for c in classes(rho, 1e-9) if len(c) >= 2]
     merged = [[i] for i in range(len(cl))]
+    global PRS
+    if MIRROR: PRS = MS.mirror_pairs(Y); print('mirror pairs kept:', len(PRS), flush=True)
     v0 = value(Y, 1e-9, ret=True)
     print('start L', v0[0], 'EX', v0[1], 'D', v0[2], 'sizes', sorted([len(c) for c in cl], reverse=True)[:8], 'gp', gp_margin(Y), flush=True)
     t0 = time.time(); fails = set(); best = None
@@ -62,25 +64,29 @@ def run(Yfile, seed, T, out, gpthr=1e-8, ntarget=3, goal=19):
             if time.time()-t0 > T: break
             newm = [g for i, g in enumerate(merged) if i not in (a, b)] + [merged[a]+merged[b]]
             newc = [sum((cl[i] for i in g), []) for g in newm]
-            Z, r = polish(Y, newc, I, J, iters=40)
-            if r >= 1e-12 and USE_CONT:
+            Z, r = (MS.solve(Y, newc, PRS, I, J) if MIRROR else polish(Y, newc, I, J, iters=40))
+            if r >= 1e-12 and USE_CONT and not MIRROR:
                 Z, r = cont_merge(Y, cur, a, b, I, J)
                 if r < 1e-12: Z, r = polish(Z, newc, I, J, iters=10)
             if r >= 1e-12: nres += 1
             if r < 1e-12:
                 gm = gp_margin(Z); bestgm = max(bestgm, min(gm))
                 if min(gm) <= gpthr: ngp += 1
+                if min(gm) > gpthr and MIRROR:
+                    mc = MS.T10.mcf(np.c_[MS.Xof(Z).real, MS.Xof(Z).imag])[0]
+                    if mc > 12: ngp += 1; fails.add(key); continue
                 if min(gm) > gpthr:
                     L = value(Z, 1e-9, ret=True)
                     Y = Z; merged = newm; ok = True
                     sz = sorted([k for k, d in L[3]], reverse=True)[:6]
-                    print('%.0fs merge +%d -> L=%d EX=%d D=%d gp=(%.1e,%.1e) top %s' % (time.time()-t0, len(cl[0]) if False else len(sum((cl[i] for i in merged[-1]), [])), L[0], L[1], L[2], gm[0], gm[1], sz), flush=True)
+                    print(('mcf %d ' % mc if MIRROR else '') + '%.0fs merge +%d -> L=%d EX=%d D=%d gp=(%.1e,%.1e) top %s' % (time.time()-t0, len(cl[0]) if False else len(sum((cl[i] for i in merged[-1]), [])), L[0], L[1], L[2], gm[0], gm[1], sz), flush=True)
                     np.save(out, Y); best = L
                     break
             fails.add(key)
         if not ok: print('stalled: %d candidates, %d no-converge, %d gp-fail (best min margin %.1e)' % (len(cands), nres, ngp, bestgm), flush=True); break
     print('final', best[:3] if best else None, flush=True)
-USE_CONT = True; GAPW = 300.0; MAXC = 60
+USE_CONT = True; GAPW = 300.0; MAXC = 60; MIRROR = False; PRS = None
+import mirror30 as MS
 if __name__ == '__main__':
-    import os; GAPW = float(os.environ.get('GAPW', 300)); USE_CONT = os.environ.get('CONT', '1') == '1'
+    import os; GAPW = float(os.environ.get('GAPW', 300)); USE_CONT = os.environ.get('CONT', '1') == '1'; MIRROR = os.environ.get('MIRROR', '0') == '1'; MAXC = int(os.environ.get('MAXC', 60))
     run(sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), sys.argv[4], float(os.environ.get('GPTHR', 1e-8)), int(os.environ.get('NT', 3)), int(os.environ.get('GOAL', 19)))

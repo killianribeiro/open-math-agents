@@ -1,0 +1,5 @@
+start L 7242 EX 480 D 322 sizes [20, 20, 20, 4, 4, 4, 4, 4] gp (np.float64(2.797497886986444e-06), np.float64(6.86989662575954e-07))
+0s merge +8 -> L=7242 EX=480 D=322 gp=(4.1e-06,6.5e-07) top [20, 20, 20, 8, 4, 4]
+14s merge +12 -> L=7242 EX=480 D=322 gp=(8.9e-06,6.7e-07) top [20, 20, 20, 12, 4, 4]
+stalled: 44 candidates, 44 no-converge, 0 gp-fail (best min margin 0.0e+00)
+final (7242, 480, 322)

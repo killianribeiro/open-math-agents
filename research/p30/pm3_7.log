@@ -1,0 +1,15 @@
+mirror pairs kept: 12
+start L 6762 EX 0 D 322 sizes [4, 4, 4, 4, 4, 4, 4, 4] gp (np.float64(2.499475367204728e-05), np.float64(4.983608651714299e-07))
+mcf 12 3s merge +8 -> L=6762 EX=0 D=322 gp=(2.5e-05,6.4e-07) top [8, 4, 4, 4, 4, 4]
+mcf 12 7s merge +8 -> L=6762 EX=0 D=322 gp=(1.6e-05,2.0e-06) top [8, 8, 4, 4, 4, 4]
+mcf 12 9s merge +8 -> L=6762 EX=0 D=322 gp=(2.5e-05,2.0e-06) top [8, 8, 8, 4, 4, 4]
+mcf 12 13s merge +12 -> L=6762 EX=0 D=322 gp=(1.6e-05,2.4e-06) top [12, 8, 8, 4, 4, 4]
+mcf 12 16s merge +12 -> L=6762 EX=0 D=322 gp=(3.2e-05,2.2e-07) top [12, 12, 8, 4, 4, 4]
+mcf 12 18s merge +12 -> L=6762 EX=0 D=322 gp=(2.9e-05,2.2e-06) top [12, 12, 12, 4, 4, 4]
+mcf 12 21s merge +16 -> L=6826 EX=64 D=322 gp=(2.9e-05,1.3e-06) top [16, 12, 12, 4, 4, 4]
+mcf 12 23s merge +18 -> L=6870 EX=108 D=322 gp=(3.0e-05,1.3e-06) top [18, 12, 12, 4, 4, 4]
+mcf 12 25s merge +16 -> L=6934 EX=172 D=322 gp=(2.7e-05,2.0e-06) top [18, 16, 12, 4, 4, 4]
+mcf 12 28s merge +18 -> L=6978 EX=216 D=322 gp=(3.2e-05,2.9e-06) top [18, 18, 12, 4, 4, 4]
+mcf 12 49s merge +22 -> L=7090 EX=328 D=322 gp=(3.5e-05,1.0e-07) top [22, 18, 12, 4, 4, 4]
+stalled: 17 candidates, 17 no-converge, 0 gp-fail (best min margin 0.0e+00)
+final (7090, 328, 322)
