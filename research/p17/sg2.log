@@ -1,0 +1,9 @@
+k=1 #subsets 17, min #quads forced concyclic at 1st order 0 (of 58905), subsets with 0 forced: 17
+k=2 #subsets 70, min #quads forced concyclic at 1st order 90 (of 58905), subsets with 0 forced: 0
+k=3 #subsets 149, min #quads forced concyclic at 1st order 90 (of 58905), subsets with 0 forced: 0
+k=4 #subsets 201, min #quads forced concyclic at 1st order 504 (of 58905), subsets with 0 forced: 0
+k=5 #subsets 183, min #quads forced concyclic at 1st order 6120 (of 58905), subsets with 0 forced: 0
+k=6 #subsets 112, min #quads forced concyclic at 1st order 6120 (of 58905), subsets with 0 forced: 0
+k=7 #subsets 44, min #quads forced concyclic at 1st order 6120 (of 58905), subsets with 0 forced: 0
+k=8 #subsets 10, min #quads forced concyclic at 1st order 6120 (of 58905), subsets with 0 forced: 0
+k=9 #subsets 1, min #quads forced concyclic at 1st order 6120 (of 58905), subsets with 0 forced: 0

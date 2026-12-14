@@ -1,0 +1,7 @@
+start (6615, 0, 315)
+round 0 after relocate (6615, 0, 315)
+round 0 after build (6699, 0, 319) gp (np.float64(9.557374491282686e-05), np.float64(1.5333798540035768e-07))
+round 1 after relocate (6699, 0, 319)
+round 1 after build (6699, 0, 319) gp (np.float64(9.557374491282686e-05), np.float64(1.5333798540035768e-07))
+round 2 after relocate (6699, 0, 319)
+round 2 after build (6699, 0, 319) gp (np.float64(9.557374491282686e-05), np.float64(1.5333798540035768e-07))

@@ -1,0 +1,8 @@
+tol 1e-06 (L,EX,D)= (2142, 0, 102)
+tol 1e-09 (L,EX,D)= (2142, 0, 102)
+tol 1e-11 (L,EX,D)= (2142, 0, 102)
+tol 1e-12 (L,EX,D)= (2142, 0, 102)
+independent (original frame, circumradii of triples at a): EX 0 D 102 max class 12 L 2142
+within-class relative spread <= 1e-9 enforced; min relative gap between distinct classes: 1.363e-05   #distinct classes 188
+GP margins (min |sin| collinear, min |Im crossratio|/|cr| concyclic) over 37 pts: (np.float64(0.001757270885471566), np.float64(3.578864190120752e-06))
+|x| range 0.7225324121900409 1.3999978588689246
