@@ -1,0 +1,6 @@
+poor_3big_30_30_22 | big classes (k, q, q per conic id): [(22, 5, {0: 3, 1: 2}), (30, 7, {0: 4, 1: 3}), (30, 7, {0: 5, 1: 2})]
+poor_30_28 | big classes (k, q, q per conic id): [(28, 6, {0: 4, 1: 2}), (30, 7, {0: 5, 1: 2})]
+poor_26_20_20 | big classes (k, q, q per conic id): [(20, 4, {0: 2, 1: 2}), (26, 6, {0: 2, 1: 4}), (20, 4, {0: 1, 1: 3})]
+poor_3big_22_22_20 | big classes (k, q, q per conic id): [(20, 4, {0: 2, 1: 2}), (22, 5, {0: 3, 1: 2}), (22, 5, {0: 4, 1: 1})]
+poor_24_D322 | big classes (k, q, q per conic id): [(24, 5, {0: 3, 1: 2})]
+C3 demo: class sizes [3] #classes 210 min concyclic det (excluding a) 1.1e-05

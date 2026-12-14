@@ -1,0 +1,7 @@
+'OMA.Erdos827P39.hyp_centre_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P39.hyp_fourth_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P39.hyp_circumradius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P39.hypR_eq_mergeG' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P39.partner_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P39.same_radius_partner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P39.mergeG_vertex_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
