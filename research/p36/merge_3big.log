@@ -1,0 +1,4 @@
+poor_3big_30_30_22_mp40.txt big class size 30
+  merge 4-class 159 into big: final residual 1.16e-03  max rel move 2.44e-04  GP min sin 3.11e-05  min concyc 8.95e-08  top sizes [26, 25, 19, 4, 4]
+  merge 4-class 157 into big: final residual 1.66e-03  max rel move 7.29e-04  GP min sin 4.01e-05  min concyc 9.03e-08  top sizes [7, 7, 5, 5, 4]
+  merge 4-class 147 into big: final residual 3.72e-02  max rel move 5.13e-03  GP min sin 3.15e-06  min concyc 9.36e-08  top sizes [2, 2, 1, 1, 1]
