@@ -530,3 +530,83 @@ end OMA.Erdos827P27
 #print axioms OMA.Erdos827P27.translate_matching
 #print axioms OMA.Erdos827P27.quads_card_le
 #print axioms OMA.Erdos827P27.quads_card_le_37
+
+
+/- ## Orthocentric 4-sets and rectangular conics -/
+
+namespace OMA.Erdos827P27
+open Finset EuclideanGeometry
+
+/-- Rectangular conic (same normal form as prover 14's rconic and the leaf's statement). -/
+def rc (A B D E F : ℝ) (p : ℝ²) : ℝ :=
+  A * (p 0 ^ 2 - p 1 ^ 2) + 2 * B * (p 0 * p 1) + D * p 0 + E * p 1 + F
+
+/-- Twice the signed area of the triangle pqr. -/
+def cross3 (p q r : ℝ²) : ℝ := (q 0 - p 0) * (r 1 - p 1) - (q 1 - p 1) * (r 0 - p 0)
+
+lemma cross3_ne_zero {X : Finset ℝ²} (hX : NoThreeOnLine X) {x y b : ℝ²} (hx : x ∈ X)
+    (hy : y ∈ X) (hb : b ∈ X) (hxy : x ≠ y) (hxb : x ≠ b) (hyb : y ≠ b) : cross3 x y b ≠ 0 := by
+  intro h0
+  have hnz : (-(y 1 - x 1)) ^ 2 + (y 0 - x 0) ^ 2 ≠ 0 := by
+    have := ne_sq_sum_ne_zero hxy.symm
+    intro h'; apply this; nlinarith
+  have hle := hX (-(y 1 - x 1)) (y 0 - x 0) (-((-(y 1 - x 1)) * x 0 + (y 0 - x 0) * x 1)) hnz
+  have hsub : ({x, y, b} : Finset ℝ²) ⊆ X.filter (fun w : ℝ² => (-(y 1 - x 1)) * w 0 +
+      (y 0 - x 0) * w 1 + -((-(y 1 - x 1)) * x 0 + (y 0 - x 0) * x 1) = 0) := by
+    intro w hw
+    simp only [mem_insert, mem_singleton] at hw
+    unfold cross3 at h0
+    rcases hw with rfl | rfl | rfl
+    · exact mem_filter.mpr ⟨hx, by ring⟩
+    · exact mem_filter.mpr ⟨hy, by ring⟩
+    · exact mem_filter.mpr ⟨hb, by linear_combination h0⟩
+  have h3 : ({x, y, b} : Finset ℝ²).card = 3 := by
+    rw [card_insert_of_notMem, card_pair hyb]; simp [hxy, hxb]
+  have := card_le_card hsub
+  omega
+
+/-- **Orthocentre on every rectangular conic.** If xy ⟂ bc and xc ⟂ yb (c is the orthocentre of
+the non-degenerate triangle xyb), every rectangular conic through x, y, b passes through c.
+(Explicit polynomial certificate.) -/
+theorem orth_rc {x y b c : ℝ²} {A B D E F : ℝ} (h1 : Perp x y b c) (h2 : Perp x c y b)
+    (hnc : cross3 x y b ≠ 0) (hx : rc A B D E F x = 0) (hy : rc A B D E F y = 0)
+    (hb : rc A B D E F b = 0) : rc A B D E F c = 0 := by
+  unfold Perp at h1 h2
+  unfold rc at *
+  unfold cross3 at hnc
+  have key : (A * (c 0 ^ 2 - c 1 ^ 2) + 2 * B * (c 0 * c 1) + D * c 0 + E * c 1 + F) *
+      ((y 0 - x 0) * (b 1 - x 1) - (y 1 - x 1) * (b 0 - x 0)) = 0 := by
+    linear_combination
+      ((y 0 - c 0) * (b 1 - c 1) - (y 1 - c 1) * (b 0 - c 0)) * hx
+      + ((c 0 - x 0) * (b 1 - x 1) - (c 1 - x 1) * (b 0 - x 0)) * hy
+      + ((y 0 - x 0) * (c 1 - x 1) - (y 1 - x 1) * (c 0 - x 0)) * hb
+      + (A * b 0 * c 1 - A * b 0 * x 1 + A * b 1 * c 0 - A * b 1 * x 0 - A * c 0 * y 1
+          - A * c 1 * y 0 + A * x 0 * y 1 + A * x 1 * y 0 - 2 * B * b 0 * c 0 + 2 * B * b 0 * x 0
+          + 2 * B * c 0 * y 0 - 2 * B * x 0 * y 0) * h1
+      + (-A * b 0 * x 1 + A * b 0 * y 1 - A * b 1 * x 0 + A * b 1 * y 0 + A * c 0 * x 1
+          - A * c 0 * y 1 + A * c 1 * x 0 - A * c 1 * y 0 + 2 * B * b 0 * x 0 - 2 * B * b 0 * y 0
+          - 2 * B * c 0 * x 0 + 2 * B * c 0 * y 0) * h2
+  exact (mul_eq_zero.mp key).resolve_right hnc
+
+/-- **Pencil.** In a set with no three collinear points, a rectangular conic through three points
+of an orthocentric 4-subset Q passes through all of Q. -/
+theorem isOrth_rc_of_three {X Q : Finset ℝ²} (hX : NoThreeOnLine X) (hQX : Q ⊆ X)
+    (hQ : Q.card = 4) (ho : IsOrth Q) {A B D E F : ℝ} {p q r : ℝ²} (hp : p ∈ Q) (hq : q ∈ Q)
+    (hr : r ∈ Q) (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r) (e1 : rc A B D E F p = 0)
+    (e2 : rc A B D E F q = 0) (e3 : rc A B D E F r = 0) : ∀ s ∈ Q, rc A B D E F s = 0 := by
+  intro s hs
+  by_cases hsp : s = p
+  · rw [hsp]; exact e1
+  by_cases hsq : s = q
+  · rw [hsq]; exact e2
+  by_cases hsr : s = r
+  · rw [hsr]; exact e3
+  have h1 := isOrth_perp hQ ho hp hq hr hs hpq hpr (Ne.symm hsp) hqr (Ne.symm hsq) (Ne.symm hsr)
+  have h2 := isOrth_perp hQ ho hp hs hq hr (Ne.symm hsp) hpq hpr (hsq) (hsr) hqr
+  exact orth_rc h1 h2 (cross3_ne_zero hX (hQX hp) (hQX hq) (hQX hr) hpq hpr hqr) e1 e2 e3
+
+
+end OMA.Erdos827P27
+
+#print axioms OMA.Erdos827P27.orth_rc
+#print axioms OMA.Erdos827P27.isOrth_rc_of_three
