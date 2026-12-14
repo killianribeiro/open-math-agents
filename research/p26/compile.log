@@ -1,0 +1,6 @@
+'OMA.Erdos827P26.EX_dl_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P26.H3_at_of_S_le_498' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	2m36.476s
+user	0m13.127s
+sys	0m2.819s
