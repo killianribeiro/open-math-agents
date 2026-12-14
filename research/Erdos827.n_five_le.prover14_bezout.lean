@@ -219,6 +219,130 @@ theorem sphere_sphere_card_le_two (S : Finset ℝ²) {s₁ s₂ : Sphere ℝ²} 
   · exact h13 e.symm
   · exact h23 e.symm
 
+/-- Rectangular conic centred at m: A((x-m₀)²-(y-m₁)²) + 2B(x-m₀)(y-m₁) = G. -/
+def cconic (A B G m0 m1 : ℝ) (p : ℝ²) : ℝ :=
+  A * ((p 0 - m0) ^ 2 - (p 1 - m1) ^ 2) + 2 * B * (p 0 - m0) * (p 1 - m1) - G
+
+lemma cconic_complex (A B G m0 m1 : ℝ) (p : ℝ²) :
+    (⟨A, -B⟩ : ℂ) * (toC p - ⟨m0, m1⟩) ^ 2 + (⟨A, B⟩ : ℂ) * (starRingEnd ℂ (toC p) - ⟨m0, -m1⟩) ^ 2
+      - 2 * (G : ℂ) = ((2 * cconic A B G m0 m1 p : ℝ) : ℂ) := by
+  apply Complex.ext <;> simp [toC, cconic, pow_two, Complex.conj_re, Complex.conj_im] <;> ring
+
+/-- **(pencil disjointness)** Two concentric rectangular conics (same centre m) whose quadratic
+parts are not proportional meet in at most 2 points (a centre-symmetric pair). Hence, for a fixed
+centre, the classes of the per-centre pencil are pairwise almost disjoint. -/
+theorem cconic_cconic_card_le_two (S : Finset ℝ²) (A₁ B₁ G₁ A₂ B₂ G₂ m0 m1 : ℝ)
+    (hdet : A₁ * B₂ - A₂ * B₁ ≠ 0)
+    (hS : ∀ p ∈ S, cconic A₁ B₁ G₁ m0 m1 p = 0 ∧ cconic A₂ B₂ G₂ m0 m1 p = 0) :
+    S.card ≤ 2 := by
+  set al1 : ℂ := ⟨A₁, -B₁⟩; set alb1 : ℂ := ⟨A₁, B₁⟩
+  set al2 : ℂ := ⟨A₂, -B₂⟩; set alb2 : ℂ := ⟨A₂, B₂⟩
+  set c : ℂ := ⟨m0, m1⟩
+  set a := alb2 * al1 - alb1 * al2
+  set k := 2 * (alb2 * (G₁ : ℂ) - alb1 * (G₂ : ℂ))
+  have ha : a ≠ 0 := by
+    intro h; have h1 := congrArg Complex.im h
+    simp [a, al1, alb1, al2, alb2] at h1; apply hdet; linarith
+  set P : ℂ[X] := C a * (X - C c) ^ 2 - C k with hPdef
+  have hdeg : P.natDegree = 2 := by rw [hPdef]; compute_degree!
+  have hP0 : P ≠ 0 := by intro h; rw [h] at hdeg; simp at hdeg
+  refine le_trans (card_le_of_poly S P hP0 fun p hp => ?_) hdeg.le
+  obtain ⟨hQ1, hQ2⟩ := hS p hp
+  have h1 := cconic_complex A₁ B₁ G₁ m0 m1 p
+  have h2 := cconic_complex A₂ B₂ G₂ m0 m1 p
+  rw [hQ1] at h1; rw [hQ2] at h2
+  simp only [mul_zero, Complex.ofReal_zero] at h1 h2
+  simp only [hPdef, eval_sub, eval_mul, eval_pow, eval_C, eval_X]
+  linear_combination alb2 * h1 - alb1 * h2
+
+/-- Determinant certificate: if four complex points satisfy a z² + b z + g w + e = 0, then
+a · (U·(2o₁) - V·(2o₃)) = 0 where U = (z₁-z₄)(z₂-z₃), V = (z₁-z₂)(z₃-z₄) and
+2o₁ = (z₁-z₂)(w₃-w₄)+(w₁-w₂)(z₃-z₄), 2o₃ = (z₁-z₄)(w₂-w₃)+(w₁-w₄)(z₂-z₃)
+(the 4×4 determinant det[z_k², z_k, w_k, 1] equals this expression; cofactor expansion). -/
+lemma four_point_det {R : Type*} [CommRing R] (a b g e z1 z2 z3 z4 w1 w2 w3 w4 : R)
+    (k1 : a * z1 ^ 2 + b * z1 + g * w1 + e = 0) (k2 : a * z2 ^ 2 + b * z2 + g * w2 + e = 0)
+    (k3 : a * z3 ^ 2 + b * z3 + g * w3 + e = 0) (k4 : a * z4 ^ 2 + b * z4 + g * w4 + e = 0) :
+    a * ((z1 - z4) * (z2 - z3) * ((z1 - z2) * (w3 - w4) + (w1 - w2) * (z3 - z4))
+      - (z1 - z2) * (z3 - z4) * ((z1 - z4) * (w2 - w3) + (w1 - w4) * (z2 - z3))) = 0 := by
+  linear_combination
+    (-w2*z3 + w2*z4 + w3*z2 - w3*z4 - w4*z2 + w4*z3) * k1
+    + (w1*z3 - w1*z4 - w3*z1 + w3*z4 + w4*z1 - w4*z3) * k2
+    + (-w1*z2 + w1*z4 + w2*z1 - w2*z4 - w4*z1 + w4*z2) * k3
+    + (w1*z2 - w1*z3 - w2*z1 + w2*z3 + w3*z1 - w3*z2) * k4
+
+lemma two_dot_complex (p q r s : ℝ²) :
+    (toC p - toC q) * (starRingEnd ℂ (toC r) - starRingEnd ℂ (toC s))
+      + (starRingEnd ℂ (toC p) - starRingEnd ℂ (toC q)) * (toC r - toC s)
+      = ((2 * ((p 0 - q 0) * (r 0 - s 0) + (p 1 - q 1) * (r 1 - s 1)) : ℝ) : ℂ) := by
+  apply Complex.ext <;> simp [toC, Complex.conj_re, Complex.conj_im] <;> ring
+
+/-- **(2, orthocentric refinement, partial)** If four points lie on two rectangular conics with
+non-proportional quadratic parts, then with z_k = toC p_k, U = (z₁-z₄)(z₂-z₃),
+V = (z₁-z₂)(z₃-z₄), o₁ = (p₁-p₂)·(p₃-p₄), o₃ = (p₁-p₄)·(p₂-p₃):  U·o₁ = V·o₃. -/
+theorem two_rconics_four_points (p1 p2 p3 p4 : ℝ²) (A₁ B₁ D₁ E₁ F₁ A₂ B₂ D₂ E₂ F₂ : ℝ)
+    (hdet : A₁ * B₂ - A₂ * B₁ ≠ 0)
+    (hS : ∀ p ∈ ({p1, p2, p3, p4} : Set ℝ²),
+      rconic A₁ B₁ D₁ E₁ F₁ p = 0 ∧ rconic A₂ B₂ D₂ E₂ F₂ p = 0) :
+    (toC p1 - toC p4) * (toC p2 - toC p3)
+        * (((p1 0 - p2 0) * (p3 0 - p4 0) + (p1 1 - p2 1) * (p3 1 - p4 1) : ℝ) : ℂ)
+      = (toC p1 - toC p2) * (toC p3 - toC p4)
+        * (((p1 0 - p4 0) * (p2 0 - p3 0) + (p1 1 - p4 1) * (p2 1 - p3 1) : ℝ) : ℂ) := by
+  set al1 : ℂ := ⟨A₁, -B₁⟩; set alb1 : ℂ := ⟨A₁, B₁⟩; set be1 : ℂ := ⟨D₁, -E₁⟩
+  set beb1 : ℂ := ⟨D₁, E₁⟩
+  set al2 : ℂ := ⟨A₂, -B₂⟩; set alb2 : ℂ := ⟨A₂, B₂⟩; set be2 : ℂ := ⟨D₂, -E₂⟩
+  set beb2 : ℂ := ⟨D₂, E₂⟩
+  set a := alb2 * al1 - alb1 * al2; set b := alb2 * be1 - alb1 * be2
+  set e := 2 * (alb2 * (F₁ : ℂ) - alb1 * (F₂ : ℂ)); set g := alb2 * beb1 - alb1 * beb2
+  have ha : a ≠ 0 := by
+    intro h; have h1 := congrArg Complex.im h
+    simp [a, al1, alb1, al2, alb2] at h1; apply hdet; linarith
+  have hK : ∀ p ∈ ({p1, p2, p3, p4} : Set ℝ²),
+      a * toC p ^ 2 + b * toC p + g * starRingEnd ℂ (toC p) + e = 0 := by
+    intro p hp
+    obtain ⟨hQ1, hQ2⟩ := hS p hp
+    have h1 := rconic_complex A₁ B₁ D₁ E₁ F₁ p
+    have h2 := rconic_complex A₂ B₂ D₂ E₂ F₂ p
+    rw [hQ1] at h1; rw [hQ2] at h2
+    simp only [mul_zero, Complex.ofReal_zero] at h1 h2
+    linear_combination alb2 * h1 - alb1 * h2
+  have hd := four_point_det a b g e _ _ _ _ _ _ _ _ (hK p1 (by simp)) (hK p2 (by simp))
+    (hK p3 (by simp)) (hK p4 (by simp))
+  have hT := (mul_eq_zero.mp hd).resolve_left ha
+  rw [two_dot_complex p1 p2 p3 p4, two_dot_complex p1 p4 p2 p3] at hT
+  push_cast at hT ⊢
+  linear_combination hT / 2
+
+/-- Corollary: unless o₁ = o₃ = 0 (orthocentric: p₁p₂ ⊥ p₃p₄ and p₁p₄ ⊥ p₂p₃), the complex
+"cross ratio" U · conj V is real, i.e. the four points are concyclic or collinear. -/
+theorem two_rconics_orthocentric_or_concyclic (p1 p2 p3 p4 : ℝ²)
+    (A₁ B₁ D₁ E₁ F₁ A₂ B₂ D₂ E₂ F₂ : ℝ) (hdet : A₁ * B₂ - A₂ * B₁ ≠ 0)
+    (hS : ∀ p ∈ ({p1, p2, p3, p4} : Set ℝ²),
+      rconic A₁ B₁ D₁ E₁ F₁ p = 0 ∧ rconic A₂ B₂ D₂ E₂ F₂ p = 0) :
+    ((p1 0 - p2 0) * (p3 0 - p4 0) + (p1 1 - p2 1) * (p3 1 - p4 1) = 0 ∧
+      (p1 0 - p4 0) * (p2 0 - p3 0) + (p1 1 - p4 1) * (p2 1 - p3 1) = 0) ∨
+    ((toC p1 - toC p4) * (toC p2 - toC p3)
+      * starRingEnd ℂ ((toC p1 - toC p2) * (toC p3 - toC p4))).im = 0 := by
+  have h := two_rconics_four_points p1 p2 p3 p4 _ _ _ _ _ _ _ _ _ _ hdet hS
+  set U := (toC p1 - toC p4) * (toC p2 - toC p3)
+  set V := (toC p1 - toC p2) * (toC p3 - toC p4)
+  set o1 := (p1 0 - p2 0) * (p3 0 - p4 0) + (p1 1 - p2 1) * (p3 1 - p4 1)
+  set o3 := (p1 0 - p4 0) * (p2 0 - p3 0) + (p1 1 - p4 1) * (p2 1 - p3 1)
+  by_cases h1 : o1 = 0
+  · by_cases h3 : o3 = 0
+    · exact Or.inl ⟨h1, h3⟩
+    · right
+      rw [h1] at h
+      have hV : V = 0 := by
+        have : V * (o3 : ℂ) = 0 := by rw [← h]; simp
+        exact (mul_eq_zero.mp this).resolve_right (by exact_mod_cast h3)
+      simp [hV]
+  · right
+    have e1 : U * starRingEnd ℂ V * (o1 : ℂ) = (Complex.normSq V : ℂ) * (o3 : ℂ) := by
+      rw [← Complex.mul_conj V]; linear_combination starRingEnd ℂ V * h
+    have e2 := congrArg Complex.im e1
+    rw [Complex.im_mul_ofReal, ← Complex.ofReal_mul, Complex.ofReal_im] at e2
+    exact (mul_eq_zero.mp e2).resolve_right h1
+
 end OMA.Erdos827Bezout
 
 #print axioms OMA.Erdos827Bezout.rconic_circle_card_le_four
@@ -226,3 +350,6 @@ end OMA.Erdos827Bezout
 #print axioms OMA.Erdos827Bezout.rconic_rconic_card_le_four
 #print axioms OMA.Erdos827Bezout.rconic_rconic_bezout
 #print axioms OMA.Erdos827Bezout.sphere_sphere_card_le_two
+#print axioms OMA.Erdos827Bezout.cconic_cconic_card_le_two
+#print axioms OMA.Erdos827Bezout.two_rconics_four_points
+#print axioms OMA.Erdos827Bezout.two_rconics_orthocentric_or_concyclic
