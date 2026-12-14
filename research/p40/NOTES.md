@@ -31,3 +31,30 @@ poor cap). With two_F4_sum_le_S: Σ_c 4·C(p_c, 2) ≤ D.
 ## False shortcuts: none new beyond those listed in the brief; the "per-class constraints improve counting" idea is
 shown not to work (profiles above).
 
+
+## Round 2 (P40b/P40c)
+### research/Erdos827.n_five_le.prover40_conicuniq.lean (namespace OMA.Erdos827P40b, standalone, import Mathlib)
+exit 0 (p40/compile_conicuniq.log), axioms [propext, Classical.choice, Quot.sound], no sorry.
+- centre_linear_part: A ≠ 0 ∨ B ≠ 0 and the P37 centre equations (A²+B²)s0 + (AD+BE) = 0, (A²+B²)s1 − (AE−BD) = 0
+  ⇒ D = −(A s0 + B s1), E = A s1 − B s0 (centre s/2 fixes the linear part).
+- **rect_conic_unique**: two rectangular conics (P37 cyc4_parallelogram_conic format) with the same centre s/2, both
+  through a and x, with x ≠ a and a ≠ s − x, are proportional (∃ t, A' = tA, B' = tB, D' = tD, E' = tE, F' = tF).
+  So for each midpoint c there is at most one rectangular conic K_c through a centred at c (given any point x ≠ a, 2c−a
+  on it). Every 4-cycle of every class with pair-midpoint c lies on this one K_c; hence Q4 = Σ_c C(p_c, 2).
+### appended to prover40_q4.lean (namespace OMA.Erdos827P40), exit 0, axioms clean, no sorry
+- class_excess_q8 / EX_le_E4_q8: if every class with ≥ 13 triples has F4 ≤ 32 (≤ 8 four-cycles) then 7·EX ≤ 160·E4.
+- H3_at_of_q8: + 320·E4 + 147·S ≤ 188741 ⇒ H3. H3_at_of_q8_E4_le_27: q ≤ 8 and E ≤ 6 ⇒ H3 (any D).
+- class_excess_q7 / EX_le_E4_q7: F4 ≤ 28 per big class ⇒ 3·EX ≤ 56·E4.
+- H3_at_of_q7: + 112·E4 + 63·S ≤ 80889 ⇒ H3. H3_at_of_q7_E4_le_33: q ≤ 7 and E ≤ 8 ⇒ H3 (any D).
+Ratio table (max k(k−12)/E4c under q ≤ Q): Q=9: 27 (k=36); Q=8: 160/7 (k=32); Q=7: 56/3 (k=28); Q=6: 72/5; Q=5: 54/5.
+E-threshold at D = 612 / 500 / 400 / 351: Q=9: 5/27/47/56; Q=8: 6/32/55/66; Q=7: 8/39/68/81; Q=6: 10/51/88/106.
+
+### Status of (a)/(b)
+- (a) "a class cannot contain ≥ 7 disjoint 4-cycles" is FALSE: P39 (p39/NOTES.md, sum39.log) has classes of size 30
+  in poor_3big_30_30_22 with 7 disjoint 4-cycles (4 from K1 + 3 from K2, and 5 + 2), in GP at 40 digits.
+  So the strongest per-class statement still possible is q ≤ 8 (excluding q = 9, which needs all 36 points of X\{a}
+  covered by 9 inscribed quadrilaterals of one circle). NOT proved: with rect_conic_unique the 9 cycles come from
+  conics K_c with ≤ ⌊p_c/2⌋ cycles each (p_c ≤ 11), i.e. from ≥ 2 midpoints; no contradiction found in the time.
+- (b) bounding the number of classes with ≥ 7 four-cycles: not achieved.
+- Even q ≤ 8 only gives E ≤ 6 at D = 612 (vs 5); the gap remains a rigidity statement on merges.
+

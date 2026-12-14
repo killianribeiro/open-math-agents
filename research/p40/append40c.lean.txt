@@ -1,0 +1,122 @@
+
+
+/- # Prover 40c: H3 reductions under a per-class bound on the number of disjoint 4-cycles.
+NB: "q ≤ 6 per class" is FALSE (P39: poor_3big_30_30_22 has k = 30 classes with 7 disjoint 4-cycles, 4+3 and 5+2
+over two conics, GP at 40 digits). q ≤ 8 / q ≤ 7 are open; these lemmas say what they would give. -/
+
+namespace OMA.Erdos827P40
+open Erdos827 EuclideanGeometry Finset
+open scoped Classical
+
+theorem class_excess_q8 (k F : ℕ) (hk : k ≤ 36) (hk13 : 13 ≤ k) (hF : F ≤ k) (hFq : F ≤ 32) :
+    7 * (k * (k - 12)) ≤ 160 * (4 * k - 4 - 3 * F) := by
+  interval_cases k <;> omega
+
+/-- If every class with ≥ 13 triples has at most 8 four-cycles (F4 ≤ 32), then 7·EX ≤ 160·E4. -/
+theorem EX_le_E4_q8 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (hq : ∀ C ∈ classes X a, 13 ≤ C.card → F4 C a ≤ 32) :
+    7 * EX X a ≤ 160 * E4 X a := by
+  have h1 : EX X a = ∑ C ∈ classes X a, C.card * (C.card - 12) := by
+    unfold EX
+    rw [← sum_fiberwise_of_maps_to (s := (X.powersetCard 3).filter (a ∈ ·)) (t := classes X a)
+      (g := fun T => cls X a T) (fun T hT => mem_image_of_mem _ hT)]
+    exact sum_congr rfl (fun C hC => fiber_sum X a C hC)
+  rw [h1, ← sum_filter_add_sum_filter_not (classes X a) (fun C => 13 ≤ C.card)]
+  have h2 : ∑ C ∈ (classes X a).filter (fun C => ¬ 13 ≤ C.card), C.card * (C.card - 12) = 0 :=
+    sum_eq_zero (fun C hC => by
+      have := (mem_filter.mp hC).2
+      rw [Nat.sub_eq_zero_of_le (by omega), mul_zero])
+  rw [h2, add_zero, E4, mul_sum, mul_sum]
+  refine sum_le_sum (fun C hC => ?_)
+  obtain ⟨hCc, h13⟩ := mem_filter.mp hC
+  have hqC := hq C hCc h13
+  obtain ⟨T0, hT0A, rfl⟩ := mem_image.mp hCc
+  have hT03 := (mem_powersetCard.mp (mem_filter.mp hT0A).1).2
+  exact class_excess_q8 _ _ (cls_card_le_36 X gp a ha hX T0 hT03) h13 (F4_le_card _ _) hqC
+
+theorem class_excess_q7 (k F : ℕ) (hk : k ≤ 36) (hk13 : 13 ≤ k) (hF : F ≤ k) (hFq : F ≤ 28) :
+    3 * (k * (k - 12)) ≤ 56 * (4 * k - 4 - 3 * F) := by
+  interval_cases k <;> omega
+
+/-- If every class with ≥ 13 triples has at most 7 four-cycles (F4 ≤ 28), then 3·EX ≤ 56·E4. -/
+theorem EX_le_E4_q7 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (hq : ∀ C ∈ classes X a, 13 ≤ C.card → F4 C a ≤ 28) :
+    3 * EX X a ≤ 56 * E4 X a := by
+  have h1 : EX X a = ∑ C ∈ classes X a, C.card * (C.card - 12) := by
+    unfold EX
+    rw [← sum_fiberwise_of_maps_to (s := (X.powersetCard 3).filter (a ∈ ·)) (t := classes X a)
+      (g := fun T => cls X a T) (fun T hT => mem_image_of_mem _ hT)]
+    exact sum_congr rfl (fun C hC => fiber_sum X a C hC)
+  rw [h1, ← sum_filter_add_sum_filter_not (classes X a) (fun C => 13 ≤ C.card)]
+  have h2 : ∑ C ∈ (classes X a).filter (fun C => ¬ 13 ≤ C.card), C.card * (C.card - 12) = 0 :=
+    sum_eq_zero (fun C hC => by
+      have := (mem_filter.mp hC).2
+      rw [Nat.sub_eq_zero_of_le (by omega), mul_zero])
+  rw [h2, add_zero, E4, mul_sum, mul_sum]
+  refine sum_le_sum (fun C hC => ?_)
+  obtain ⟨hCc, h13⟩ := mem_filter.mp hC
+  have hqC := hq C hCc h13
+  obtain ⟨T0, hT0A, rfl⟩ := mem_image.mp hCc
+  have hT03 := (mem_powersetCard.mp (mem_filter.mp hT0A).1).2
+  exact class_excess_q7 _ _ (cls_card_le_36 X gp a ha hX T0 hT03) h13 (F4_le_card _ _) hqC
+
+/-- q ≤ 8 per big class ⇒ (320·E4 + 147·S ≤ 188741 ⇒ H3). In D/E terms (E = E4/4, D = S/2): 1280·E + 294·D ≤ 188741. -/
+theorem H3_at_of_q8 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (hq : ∀ C ∈ classes X a, 13 ≤ C.card → F4 C a ≤ 32)
+    (h : 320 * E4 X a + 147 * S X a ≤ 188741) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  change 2 * EX X a + 21 * S X a ≤ 26963
+  have := EX_le_E4_q8 X hX gp a ha hq
+  omega
+
+/-- q ≤ 8 per big class and E4 ≤ 27 (E ≤ 6) ⇒ H3, no hypothesis on D. -/
+theorem H3_at_of_q8_E4_le_27 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (hq : ∀ C ∈ classes X a, 13 ≤ C.card → F4 C a ≤ 32) (h : E4 X a ≤ 27) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  have hS := S_le_1224 X hX gp a ha
+  exact H3_at_of_q8 X hX gp a ha hq (by omega)
+
+/-- q ≤ 7 per big class ⇒ (112·E4 + 63·S ≤ 80889 ⇒ H3). -/
+theorem H3_at_of_q7 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (hq : ∀ C ∈ classes X a, 13 ≤ C.card → F4 C a ≤ 28)
+    (h : 112 * E4 X a + 63 * S X a ≤ 80889) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  change 2 * EX X a + 21 * S X a ≤ 26963
+  have := EX_le_E4_q7 X hX gp a ha hq
+  omega
+
+/-- q ≤ 7 per big class and E4 ≤ 33 (E ≤ 8) ⇒ H3, no hypothesis on D. -/
+theorem H3_at_of_q7_E4_le_33 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (hq : ∀ C ∈ classes X a, 13 ≤ C.card → F4 C a ≤ 28) (h : E4 X a ≤ 33) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  have hS := S_le_1224 X hX gp a ha
+  exact H3_at_of_q7 X hX gp a ha hq (by omega)
+
+end OMA.Erdos827P40
+
+#print axioms OMA.Erdos827P40.EX_le_E4_q8
+#print axioms OMA.Erdos827P40.H3_at_of_q8
+#print axioms OMA.Erdos827P40.H3_at_of_q8_E4_le_27
+#print axioms OMA.Erdos827P40.EX_le_E4_q7
+#print axioms OMA.Erdos827P40.H3_at_of_q7
+#print axioms OMA.Erdos827P40.H3_at_of_q7_E4_le_33
