@@ -41,15 +41,16 @@ def float_decomp(pts,tol=1e-9):
             Q=tuple(sorted((x,y,others[i],others[j]))); Qc[Q]=Qc.get(Q,0)+1; cnt+=1
         NZ[(x,y)]=cnt
     return Qc,NZ
-for f in sys.argv[1:]:
-    pts,ex=load(f)
-    Qc,NZ=(exact_decomp if ex else float_decomp)(pts)
-    hist={}
-    for k in Qc.values(): hist[k]=hist.get(k,0)+1
-    M=sum(Qc.values()); one=hist.get(1,0); par=hist.get(2,0); orth=hist.get(6,0)
-    P=np.array([(float(a),float(b)) for a,b in pts])
-    try: brute=T10.bruteM(P)
-    except Exception as e: brute='err'
-    mc,con=T10.mcf(P)
-    nz=sorted(NZ.values(),reverse=True)
-    print("%s n=%d exact=%s RectPairs=%d hist=%s one=%d par=%d orth=%d sumE(brute)=%s mcf=%d topconics=%s maxNZ=%s avgNZ=%.2f #Z(NZ>0)=%d"%(f.split('/')[-1],len(pts),ex,M,dict(sorted(hist.items())),one,par,orth,brute,mc,con[:4],nz[:5],np.mean(nz),sum(1 for v in nz if v>0)),flush=True)
+if __name__=='__main__':
+  for f in sys.argv[1:]:
+      pts,ex=load(f)
+      Qc,NZ=(exact_decomp if ex else float_decomp)(pts)
+      hist={}
+      for k in Qc.values(): hist[k]=hist.get(k,0)+1
+      M=sum(Qc.values()); one=hist.get(1,0); par=hist.get(2,0); orth=hist.get(6,0)
+      P=np.array([(float(a),float(b)) for a,b in pts])
+      try: brute=T10.bruteM(P)
+      except Exception as e: brute='err'
+      mc,con=T10.mcf(P)
+      nz=sorted(NZ.values(),reverse=True)
+      print("%s n=%d exact=%s RectPairs=%d hist=%s one=%d par=%d orth=%d sumE(brute)=%s mcf=%d topconics=%s maxNZ=%s avgNZ=%.2f #Z(NZ>0)=%d"%(f.split('/')[-1],len(pts),ex,M,dict(sorted(hist.items())),one,par,orth,brute,mc,con[:4],nz[:5],np.mean(nz),sum(1 for v in nz if v>0)),flush=True)
