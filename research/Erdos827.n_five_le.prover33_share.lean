@@ -245,7 +245,120 @@ theorem conic_share_le_231 {X : Finset ℝ²} (poor : Poor X) (A B D E F : ℝ) 
   rw [hpe]
   exact share_bound σ hσ S a haS hpoor
 
+
+/- ## Pairing exclusivity (prover 33)
+
+If a rectangular conic through a, x, y has x paired with z (z = σ x), then z lies on a fixed circle
+through a and y (the image of the nine-point circle of a x y under the homothety (x, 2)):
+in complex notation Im[(a-x)(a-z) · conj((y-x)(y-z))] = 0 (partner_arc).
+Hence if x is paired with z₁ on one rectangular conic through a, x, y and with z₂ on another, then
+the cross-ratio of a, y, z₁, z₂ is real (two_partners_concyclic): the four points are concyclic or
+collinear.  In general position (z₁ ≠ z₂, both ≠ a, y) this is impossible, so for fixed x, y at most
+ONE rectangular conic through a, x, y pairs x with a partner other than y. -/
+
+/-- The points of the rectangular conic. -/
+def OnC (A B D E F : ℝ) (p : ℝ²) : Prop :=
+  A * (p 0 ^ 2 - p 1 ^ 2) + 2 * B * (p 0 * p 1) + D * p 0 + E * p 1 + F = 0
+
+/-- Im[(a-x)(a-z) conj((y-x)(y-z))] up to sign, in coordinates. -/
+def arcG (a x y z : ℝ²) : ℝ :=
+  ((a 0 - x 0) * (a 0 - z 0) - (a 1 - x 1) * (a 1 - z 1)) *
+      ((y 0 - x 0) * (y 1 - z 1) + (y 1 - x 1) * (y 0 - z 0)) -
+    ((a 0 - x 0) * (a 1 - z 1) + (a 1 - x 1) * (a 0 - z 0)) *
+      ((y 0 - x 0) * (y 0 - z 0) - (y 1 - x 1) * (y 1 - z 1))
+
+theorem partner_arc {A B D E F : ℝ} (hAB : A ≠ 0 ∨ B ≠ 0) {a x y z : ℝ²}
+    (ha : OnC A B D E F a) (hx : OnC A B D E F x) (hy : OnC A B D E F y) (hz : SymC A B D E x z) :
+    arcG a x y z = 0 := by
+  unfold OnC at ha hx hy
+  obtain ⟨e0, e1⟩ := hz
+  have Kpos : 0 < A ^ 2 + B ^ 2 := by
+    rcases hAB with h | h
+    · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; positivity
+    · have := pow_pos (abs_pos.mpr h) 2; rw [sq_abs] at this; positivity
+  have hU : (A ^ 2 + B ^ 2) * (A * ((a 0 - x 0) * (a 0 - z 0) - (a 1 - x 1) * (a 1 - z 1)) +
+      B * ((a 0 - x 0) * (a 1 - z 1) + (a 1 - x 1) * (a 0 - z 0))) = 0 := by
+    linear_combination (A ^ 2 + B ^ 2) * ha - (A ^ 2 + B ^ 2) * hx
+      - (a 0 - x 0) * (A * e0 + B * e1) - (a 1 - x 1) * (B * e0 - A * e1)
+  have hV : (A ^ 2 + B ^ 2) * (A * ((y 0 - x 0) * (y 0 - z 0) - (y 1 - x 1) * (y 1 - z 1)) +
+      B * ((y 0 - x 0) * (y 1 - z 1) + (y 1 - x 1) * (y 0 - z 0))) = 0 := by
+    linear_combination (A ^ 2 + B ^ 2) * hy - (A ^ 2 + B ^ 2) * hx
+      - (y 0 - x 0) * (A * e0 + B * e1) - (y 1 - x 1) * (B * e0 - A * e1)
+  have hU' := (mul_eq_zero.mp hU).resolve_left Kpos.ne'
+  have hV' := (mul_eq_zero.mp hV).resolve_left Kpos.ne'
+  unfold arcG
+  rcases hAB with hA | hB
+  · apply mul_left_cancel₀ hA
+    linear_combination ((y 0 - x 0) * (y 1 - z 1) + (y 1 - x 1) * (y 0 - z 0)) * hU'
+      - ((a 0 - x 0) * (a 1 - z 1) + (a 1 - x 1) * (a 0 - z 0)) * hV'
+  · apply mul_left_cancel₀ hB
+    linear_combination -((y 0 - x 0) * (y 0 - z 0) - (y 1 - x 1) * (y 1 - z 1)) * hU'
+      + ((a 0 - x 0) * (a 0 - z 0) - (a 1 - x 1) * (a 1 - z 1)) * hV'
+
+/-- Im[(a-z)(y-w) conj((y-z)(a-w))]: zero iff a, y, z, w are concyclic or collinear
+(real cross-ratio). -/
+def cyc4 (a y z w : ℝ²) : ℝ :=
+  ((a 1 - z 1) * (y 0 - z 0) - (a 0 - z 0) * (y 1 - z 1)) *
+      ((a 0 - w 0) * (y 0 - w 0) + (a 1 - w 1) * (y 1 - w 1)) -
+    ((a 0 - z 0) * (y 0 - z 0) + (a 1 - z 1) * (y 1 - z 1)) *
+      ((a 1 - w 1) * (y 0 - w 0) - (a 0 - w 0) * (y 1 - w 1))
+
+lemma im_trick (s0 s1 t0 t1 u0 u1 : ℝ) (h1 : s0 * t1 + s1 * t0 = 0) (h2 : s0 * u1 + s1 * u0 = 0) :
+    (s0 ^ 2 + s1 ^ 2) * (t1 * u0 - t0 * u1) = 0 := by
+  linear_combination (s0 * u0 - s1 * u1) * h1 - (s0 * t0 - s1 * t1) * h2
+
+lemma core_cyc (a0 a1 x0 x1 y0 y1 z0 z1 w0 w1 : ℝ)
+    (h1 : ((a0 - x0) * (a0 - z0) - (a1 - x1) * (a1 - z1)) *
+      ((y0 - x0) * (y1 - z1) + (y1 - x1) * (y0 - z0)) -
+      ((a0 - x0) * (a1 - z1) + (a1 - x1) * (a0 - z0)) *
+      ((y0 - x0) * (y0 - z0) - (y1 - x1) * (y1 - z1)) = 0)
+    (h2 : ((a0 - x0) * (a0 - w0) - (a1 - x1) * (a1 - w1)) *
+      ((y0 - x0) * (y1 - w1) + (y1 - x1) * (y0 - w0)) -
+      ((a0 - x0) * (a1 - w1) + (a1 - x1) * (a0 - w0)) *
+      ((y0 - x0) * (y0 - w0) - (y1 - x1) * (y1 - w1)) = 0)
+    (hP : 0 < (a0 - x0) ^ 2 + (a1 - x1) ^ 2) (hQ : 0 < (y0 - x0) ^ 2 + (y1 - x1) ^ 2) :
+    ((a1 - z1) * (y0 - z0) - (a0 - z0) * (y1 - z1)) *
+      ((a0 - w0) * (y0 - w0) + (a1 - w1) * (y1 - w1)) -
+    ((a0 - z0) * (y0 - z0) + (a1 - z1) * (y1 - z1)) *
+      ((a1 - w1) * (y0 - w0) - (a0 - w0) * (y1 - w1)) = 0 := by
+  have key := im_trick
+    ((a0 - x0) * (y0 - x0) + (a1 - x1) * (y1 - x1))
+    ((a1 - x1) * (y0 - x0) - (a0 - x0) * (y1 - x1))
+    ((a0 - z0) * (y0 - z0) + (a1 - z1) * (y1 - z1))
+    ((a1 - z1) * (y0 - z0) - (a0 - z0) * (y1 - z1))
+    ((a0 - w0) * (y0 - w0) + (a1 - w1) * (y1 - w1))
+    ((a1 - w1) * (y0 - w0) - (a0 - w0) * (y1 - w1))
+    (by linear_combination (-1 : ℝ) * h1) (by linear_combination (-1 : ℝ) * h2)
+  have hS : ((a0 - x0) * (y0 - x0) + (a1 - x1) * (y1 - x1)) ^ 2 +
+      ((a1 - x1) * (y0 - x0) - (a0 - x0) * (y1 - x1)) ^ 2 =
+      ((a0 - x0) ^ 2 + (a1 - x1) ^ 2) * ((y0 - x0) ^ 2 + (y1 - x1) ^ 2) := by ring
+  rw [hS] at key
+  have := (mul_eq_zero.mp key).resolve_left (mul_pos hP hQ).ne'
+  linear_combination this
+
+/-- **Pairing exclusivity.** x paired with z on one rectangular conic through a, x, y and with w on
+another one: then a, y, z, w are concyclic or collinear. -/
+theorem two_partners_concyclic {A B D E F A' B' D' E' F' : ℝ} (hAB : A ≠ 0 ∨ B ≠ 0)
+    (hAB' : A' ≠ 0 ∨ B' ≠ 0) {a x y z w : ℝ²} (hax : a ≠ x) (hyx : y ≠ x)
+    (ha : OnC A B D E F a) (hx : OnC A B D E F x) (hy : OnC A B D E F y) (hz : SymC A B D E x z)
+    (ha' : OnC A' B' D' E' F' a) (hx' : OnC A' B' D' E' F' x) (hy' : OnC A' B' D' E' F' y)
+    (hw : SymC A' B' D' E' x w) :
+    cyc4 a y z w = 0 := by
+  have h1 := partner_arc hAB ha hx hy hz
+  have h2 := partner_arc hAB' ha' hx' hy' hw
+  have hP : 0 < (a 0 - x 0) ^ 2 + (a 1 - x 1) ^ 2 := by
+    by_contra hc
+    apply hax
+    apply ext2 <;> nlinarith [sq_nonneg (a 0 - x 0), sq_nonneg (a 1 - x 1)]
+  have hQ : 0 < (y 0 - x 0) ^ 2 + (y 1 - x 1) ^ 2 := by
+    by_contra hc
+    apply hyx
+    apply ext2 <;> nlinarith [sq_nonneg (y 0 - x 0), sq_nonneg (y 1 - x 1)]
+  exact core_cyc (a 0) (a 1) (x 0) (x 1) (y 0) (y 1) (z 0) (z 1) (w 0) (w 1) h1 h2 hP hQ
+
 end OMA.Erdos827P33
 
 #print axioms OMA.Erdos827P33.share_bound
 #print axioms OMA.Erdos827P33.conic_share_le_231
+#print axioms OMA.Erdos827P33.partner_arc
+#print axioms OMA.Erdos827P33.two_partners_concyclic
