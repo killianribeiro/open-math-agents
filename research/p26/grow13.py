@@ -6,6 +6,7 @@ import sys, numpy as np, time
 sys.path.insert(0,'../p17')
 from lib import *
 from build import polish, gp_margin, class_stats, start_classes
+TARGET=int(sys.argv[5]) if len(sys.argv)>5 else 13
 Y=np.load(sys.argv[1]); seed=int(sys.argv[2]); tmax=float(sys.argv[3]); drop=float(sys.argv[4]) if len(sys.argv)>4 else 0.0
 rng=np.random.default_rng(seed)
 I,J,rho=rho_pairs(Y)
@@ -17,7 +18,7 @@ if drop>0:
 # seed class: random existing class
 g=int(rng.integers(len(cE))); big=cE.pop(g)
 t0=time.time(); fails=set()
-while len(big)<13 and time.time()-t0<tmax:
+while len(big)<TARGET and time.time()-t0<tmax:
     rho=rho_pairs(Y)[2]
     inC={e:ci for ci,c in enumerate(cE) for e in c}
     r0=np.mean(rho[big])
