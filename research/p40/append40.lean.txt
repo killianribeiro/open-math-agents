@@ -1,0 +1,138 @@
+
+
+/- # Prover 40: formal "4·Q4 ≤ D" (every 4-cycle edge of a class has both class-neighbours), and E ≤ 5 ⇒ H3. -/
+
+namespace OMA.Erdos827P40
+open Erdos827 EuclideanGeometry Finset
+open scoped Classical
+
+private lemma card_three_ne {a x y : ℝ²} (h : ({a, x, y} : Finset ℝ²).card = 3) :
+    a ≠ x ∧ a ≠ y ∧ x ≠ y := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro rfl
+    have : ({a, a, y} : Finset ℝ²) = {a, y} := by simp
+    rw [this] at h
+    have := card_le_two (a := a) (b := y); omega
+  · rintro rfl
+    have : ({a, x, a} : Finset ℝ²) = {a, x} := by
+      ext z; simp only [mem_insert, mem_singleton]; tauto
+    rw [this] at h
+    have := card_le_two (a := a) (b := x); omega
+  · rintro rfl
+    have : ({a, x, x} : Finset ℝ²) = {a, x} := by simp
+    rw [this] at h
+    have := card_le_two (a := a) (b := x); omega
+
+/-- A 4-cycle edge T of a class has a class-mate across each of its two edges through a: nbr T ≥ 2
+(hence = 2 by nbr_le_two). -/
+theorem cyc4_nbr_ge_two {X : Finset ℝ²} {a : ℝ²} {T0 T : Finset ℝ²} (hT0 : T0.card = 3)
+    (hT : T ∈ cls X a T0) (hc : Cyc4 (cls X a T0) a T) : 2 ≤ nbr X a T := by
+  obtain ⟨x, y, x', y', rfl, h1, -, h3, hxx, hyy⟩ := hc
+  have hT3 := (mem_powersetCard.mp (mem_filter.mp hT).1).2
+  obtain ⟨hax, hay, hxy⟩ := card_three_ne hT3
+  have hV1 := (mem_powersetCard.mp (mem_filter.mp h1).1).2
+  have hV3 := (mem_powersetCard.mp (mem_filter.mp h3).1).2
+  obtain ⟨hax', -, hx'y⟩ := card_three_ne hV1
+  obtain ⟨-, hay', hxy'⟩ := card_three_ne hV3
+  have herase : ({a, x, y} : Finset ℝ²).erase a = {x, y} := by
+    ext z; simp only [mem_erase, mem_insert, mem_singleton]
+    constructor
+    · rintro ⟨hz, h | h | h⟩
+      · exact absurd h hz
+      · exact Or.inl h
+      · exact Or.inr h
+    · rintro (h | h)
+      · exact ⟨by rw [h]; exact Ne.symm hax, Or.inr (Or.inl h)⟩
+      · exact ⟨by rw [h]; exact Ne.symm hay, Or.inr (Or.inr h)⟩
+  unfold nbr
+  rw [herase, sum_pair hxy]
+  have pos1 : 1 ≤ ((X.powersetCard 3).filter (fun V => ({a, y} : Finset ℝ²) ⊆ V ∧ V ≠ {a, x, y} ∧
+      ∃ r, OnCircleOfRadius ({a, x, y} : Finset ℝ²) r ∧ OnCircleOfRadius V r)).card := by
+    refine card_pos.mpr ⟨{a, x', y}, mem_filter.mpr ⟨(mem_filter.mp h1).1, ?_, ?_,
+      cls_same hT0 hT h1⟩⟩
+    · intro z hz; simp only [mem_insert, mem_singleton] at hz ⊢; tauto
+    · intro hV
+      have hm : x' ∈ ({a, x, y} : Finset ℝ²) := hV ▸ (by simp)
+      simp only [mem_insert, mem_singleton] at hm
+      rcases hm with h | h | h
+      · exact hax' h.symm
+      · exact hxx h.symm
+      · exact hx'y h
+  have pos2 : 1 ≤ ((X.powersetCard 3).filter (fun V => ({a, x} : Finset ℝ²) ⊆ V ∧ V ≠ {a, x, y} ∧
+      ∃ r, OnCircleOfRadius ({a, x, y} : Finset ℝ²) r ∧ OnCircleOfRadius V r)).card := by
+    refine card_pos.mpr ⟨{a, x, y'}, mem_filter.mpr ⟨(mem_filter.mp h3).1, ?_, ?_,
+      cls_same hT0 hT h3⟩⟩
+    · intro z hz; simp only [mem_insert, mem_singleton] at hz ⊢; tauto
+    · intro hV
+      have hm : y' ∈ ({a, x, y} : Finset ℝ²) := hV ▸ (by simp)
+      simp only [mem_insert, mem_singleton] at hm
+      rcases hm with h | h | h
+      · exact hay' h.symm
+      · exact hxy' h.symm
+      · exact hyy h.symm
+  omega
+
+/-- Per class: 2·F4 ≤ Σ_{T ∈ C} nbr T. -/
+theorem two_F4_le_nbr_sum {X : Finset ℝ²} {a : ℝ²} {T0 : Finset ℝ²} (hT0 : T0.card = 3) :
+    2 * F4 (cls X a T0) a ≤ ∑ T ∈ cls X a T0, nbr X a T := by
+  unfold F4
+  calc 2 * ((cls X a T0).filter (Cyc4 (cls X a T0) a)).card
+      = ∑ T ∈ (cls X a T0).filter (Cyc4 (cls X a T0) a), 2 := by rw [sum_const, smul_eq_mul, mul_comm]
+    _ ≤ ∑ T ∈ (cls X a T0).filter (Cyc4 (cls X a T0) a), nbr X a T :=
+        sum_le_sum (fun T hT => cyc4_nbr_ge_two hT0 (mem_filter.mp hT).1 (mem_filter.mp hT).2)
+    _ ≤ ∑ T ∈ cls X a T0, nbr X a T := sum_le_sum_of_subset (filter_subset _ _)
+
+/-- **4·Q4 ≤ D** (formal): 2·Σ_{classes C at a} F4 C ≤ S X a (= 2 D_a). Since 4-cycle components of a class are
+vertex-disjoint with 4 edges each, Σ F4 = 4·Q4, so Q4 ≤ D/4 ≤ 153. -/
+theorem two_F4_sum_le_S (X : Finset ℝ²) (a : ℝ²) (ha : a ∈ X) :
+    2 * ∑ C ∈ classes X a, F4 C a ≤ S X a := by
+  set A := (X.powersetCard 3).filter (a ∈ ·) with hA
+  have hmaps : ∀ T ∈ A, cls X a T ∈ classes X a := fun T hT => mem_image_of_mem _ hT
+  rw [S_eq_sum_nbr X a ha, ← hA, ← sum_fiberwise_of_maps_to hmaps, mul_sum]
+  refine sum_le_sum (fun C hC => ?_)
+  obtain ⟨T0, hT0A, rfl⟩ := mem_image.mp hC
+  have hT03 := (mem_powersetCard.mp (mem_filter.mp hT0A).1).2
+  rcases (cls X a T0).eq_empty_or_nonempty with he | hne
+  · have : F4 (cls X a T0) a = 0 := by unfold F4; rw [he]; rfl
+    rw [this]; exact Nat.zero_le _
+  · rw [hA, fiber_eq hT03 hne]
+    exact two_F4_le_nbr_sum hT03
+
+/-- **E ≤ 5 ⇒ H3** (no hypothesis on D): E4 ≤ 23 gives the verbatim H3 conclusion at a (uses S ≤ 1224). -/
+theorem H3_at_of_E4_le_23 (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (h : E4 X a ≤ 23) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  have hS := S_le_1224 X hX gp a ha
+  exact H3_at_of_E4 X hX gp a ha (by omega)
+
+/-- Threshold table (E = E4/4, D = S/2): (D ≤ 351 ∧ E ≤ 56), (D ≤ 400 ∧ E ≤ 47), (D ≤ 500 ∧ E ≤ 27),
+(D ≤ 612 ∧ E ≤ 5) each give H3 at a; D ≤ 249 gives it unconditionally (H3_at_of_S_le_498). -/
+theorem H3_at_of_table (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X)
+    (h : S X a ≤ 498 ∨ (S X a ≤ 702 ∧ E4 X a ≤ 224) ∨ (S X a ≤ 800 ∧ E4 X a ≤ 188) ∨
+      (S X a ≤ 1000 ∧ E4 X a ≤ 108) ∨ E4 X a ≤ 23) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  rcases h with h | h | h | h | h
+  · exact H3_at_of_S_le_498 X hX gp a ha h
+  · exact H3_at_of_E4 X hX gp a ha (by omega)
+  · exact H3_at_of_E4 X hX gp a ha (by omega)
+  · exact H3_at_of_E4 X hX gp a ha (by omega)
+  · exact H3_at_of_E4_le_23 X hX gp a ha h
+
+end OMA.Erdos827P40
+
+#print axioms OMA.Erdos827P40.cyc4_nbr_ge_two
+#print axioms OMA.Erdos827P40.two_F4_le_nbr_sum
+#print axioms OMA.Erdos827P40.two_F4_sum_le_S
+#print axioms OMA.Erdos827P40.H3_at_of_E4_le_23
+#print axioms OMA.Erdos827P40.H3_at_of_table
