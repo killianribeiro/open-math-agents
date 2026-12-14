@@ -1,0 +1,228 @@
+import FormalConjectures.ErdosProblems.«827»
+import Mathlib
+
+/-! # Erdős 827 leaf H2: low-degree curve intersection bounds (prover 14)
+
+Mathlib has no Bézout theorem. We prove the low-degree cases needed, by elimination in complex
+coordinates z = x + iy, w = conj z = x - iy: every real conic/circle equation becomes a polynomial
+identity in (z, w); eliminating w gives a nonzero one-variable polynomial over ℂ of degree ≤ 4
+(resp. ≤ 2) vanishing at the complex coordinate of every common point, and a nonzero complex
+polynomial has at most natDegree roots.
+
+Rectangular conic: A (x² - y²) + 2 B x y + D x + E y + F = 0 with (A, B) ≠ (0, 0).
+-/
+
+namespace OMA.Erdos827Bezout
+open EuclideanGeometry Polynomial Complex
+
+/-- Complex coordinate of a point of ℝ². -/
+def toC (p : ℝ²) : ℂ := ⟨p 0, p 1⟩
+
+lemma toC_injective : Function.Injective toC := by
+  intro p q h
+  have h0 : p 0 = q 0 := congrArg Complex.re h
+  have h1 : p 1 = q 1 := congrArg Complex.im h
+  ext i; fin_cases i <;> simp [h0, h1]
+
+/-- Root counting: a finite set of points whose complex coordinates are roots of a nonzero
+polynomial has at most natDegree elements. -/
+lemma card_le_of_poly (S : Finset ℝ²) (P : ℂ[X]) (hP : P ≠ 0)
+    (h : ∀ p ∈ S, P.eval (toC p) = 0) : S.card ≤ P.natDegree := by
+  classical
+  have hsub : S.image toC ⊆ P.roots.toFinset := by
+    intro z hz
+    obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hz
+    exact Multiset.mem_toFinset.mpr ((Polynomial.mem_roots hP).mpr (h p hp))
+  calc S.card = (S.image toC).card := (Finset.card_image_of_injective S toC_injective).symm
+    _ ≤ P.roots.toFinset.card := Finset.card_le_card hsub
+    _ ≤ P.roots.card := Multiset.toFinset_card_le _
+    _ ≤ P.natDegree := Polynomial.card_roots' P
+
+/-- The rectangular conic as a real polynomial in the coordinates. -/
+def rconic (A B D E F : ℝ) (p : ℝ²) : ℝ :=
+  A * (p 0 ^ 2 - p 1 ^ 2) + 2 * B * p 0 * p 1 + D * p 0 + E * p 1 + F
+
+/-- Complex form: 2·rconic = α z² + conj α w² + β z + conj β w + 2F with α = A - iB, β = D - iE. -/
+lemma rconic_complex (A B D E F : ℝ) (p : ℝ²) :
+    ((⟨A, -B⟩ : ℂ) * toC p ^ 2 + (⟨A, B⟩ : ℂ) * (starRingEnd ℂ (toC p)) ^ 2
+      + (⟨D, -E⟩ : ℂ) * toC p + (⟨D, E⟩ : ℂ) * (starRingEnd ℂ (toC p)) + 2 * (F : ℂ))
+      = ((2 * rconic A B D E F p : ℝ) : ℂ) := by
+  apply Complex.ext <;> simp [toC, rconic, pow_two, Complex.conj_re, Complex.conj_im] <;> ring
+
+/-- Circle (x - a)² + (y - b)² = s in complex form: (w - conj c)(z - c) = s. -/
+lemma circle_complex (a b s : ℝ) (p : ℝ²) (h : (p 0 - a) ^ 2 + (p 1 - b) ^ 2 = s) :
+    (starRingEnd ℂ (toC p) - ⟨a, -b⟩) * (toC p - ⟨a, b⟩) = (s : ℂ) := by
+  apply Complex.ext <;> simp [toC, Complex.conj_re, Complex.conj_im] <;> nlinarith [h]
+
+
+/-- **(1)** A rectangular conic and a circle meet in at most 4 points. -/
+theorem rconic_circle_card_le_four (S : Finset ℝ²) (A B D E F a b s : ℝ) (hAB : A ≠ 0 ∨ B ≠ 0)
+    (hS : ∀ p ∈ S, rconic A B D E F p = 0 ∧ (p 0 - a) ^ 2 + (p 1 - b) ^ 2 = s) :
+    S.card ≤ 4 := by
+  set al : ℂ := ⟨A, -B⟩; set alb : ℂ := ⟨A, B⟩; set be : ℂ := ⟨D, -E⟩; set beb : ℂ := ⟨D, E⟩
+  set c : ℂ := ⟨a, b⟩; set cb : ℂ := ⟨a, -b⟩
+  have hal : al ≠ 0 := by
+    intro h; have h0 := congrArg Complex.re h; have h1 := congrArg Complex.im h
+    simp [al] at h0 h1; rcases hAB with h | h <;> simp_all
+  set P : ℂ[X] := C al * X ^ 2 * (X - C c) ^ 2 + C alb * (C cb * (X - C c) + C (s : ℂ)) ^ 2
+      + C be * X * (X - C c) ^ 2 + C beb * (C cb * (X - C c) + C (s : ℂ)) * (X - C c)
+      + C (2 * (F : ℂ)) * (X - C c) ^ 2 with hPdef
+  have hdeg : P.natDegree = 4 := by
+    rw [hPdef]; compute_degree!
+  have hP0 : P ≠ 0 := by intro h; rw [h] at hdeg; simp at hdeg
+  rw [← hdeg]
+  refine card_le_of_poly S P hP0 fun p hp => ?_
+  obtain ⟨hQ, hK⟩ := hS p hp
+  have hQ' := rconic_complex A B D E F p
+  rw [hQ] at hQ'; simp only [mul_zero, Complex.ofReal_zero] at hQ'
+  have hK' := circle_complex a b s p hK
+  set z := toC p; set w := starRingEnd ℂ (toC p)
+  simp only [hPdef, eval_add, eval_mul, eval_pow, eval_C, eval_X, eval_sub]
+  linear_combination (z - c) ^ 2 * hQ' - (alb * (cb * (z - c) + s + w * (z - c)) + beb * (z - c)) * hK'
+
+/-- Line u x + v y + t = 0 in complex form: γ z + conj γ w + 2t with γ = u - iv. -/
+lemma line_complex (u v t : ℝ) (p : ℝ²) :
+    (⟨u, -v⟩ : ℂ) * toC p + (⟨u, v⟩ : ℂ) * starRingEnd ℂ (toC p) + 2 * (t : ℂ)
+      = ((2 * (u * p 0 + v * p 1 + t) : ℝ) : ℂ) := by
+  apply Complex.ext <;> simp [toC, Complex.conj_re, Complex.conj_im] <;> ring
+
+/-- **(3)** A conic of the form A(x²-y²)+2Bxy+Dx+Ey+F (any A, B) and a line u x + v y + t = 0,
+(u, v) ≠ (0, 0): either at most 2 common points, or the conic vanishes on the whole line. -/
+theorem rconic_line_card_le_two (S : Finset ℝ²) (A B D E F u v t : ℝ) (huv : u ≠ 0 ∨ v ≠ 0)
+    (hS : ∀ p ∈ S, rconic A B D E F p = 0 ∧ u * p 0 + v * p 1 + t = 0) :
+    S.card ≤ 2 ∨ ∀ p : ℝ², u * p 0 + v * p 1 + t = 0 → rconic A B D E F p = 0 := by
+  set al : ℂ := ⟨A, -B⟩; set alb : ℂ := ⟨A, B⟩; set be : ℂ := ⟨D, -E⟩; set beb : ℂ := ⟨D, E⟩
+  set ga : ℂ := ⟨u, -v⟩; set gab : ℂ := ⟨u, v⟩
+  have hgab : gab ≠ 0 := by
+    intro h; have h0 := congrArg Complex.re h; have h1 := congrArg Complex.im h
+    simp [gab] at h0 h1; rcases huv with h | h <;> simp_all
+  set P : ℂ[X] := C (gab ^ 2) * (C al * X ^ 2 + C be * X + C (2 * (F : ℂ)))
+      + C alb * (C ga * X + C (2 * (t : ℂ))) ^ 2 - C (beb * gab) * (C ga * X + C (2 * (t : ℂ)))
+      with hPdef
+  -- key identity, valid at every point of the line
+  have key : ∀ p : ℝ², u * p 0 + v * p 1 + t = 0 →
+      P.eval (toC p) = gab ^ 2 * ((2 * rconic A B D E F p : ℝ) : ℂ) := by
+    intro p hp
+    have hQ' := rconic_complex A B D E F p
+    have hL' := line_complex u v t p
+    rw [hp] at hL'; simp only [mul_zero, Complex.ofReal_zero] at hL'
+    set z := toC p; set w := starRingEnd ℂ (toC p)
+    simp only [hPdef, eval_add, eval_sub, eval_mul, eval_pow, eval_C, eval_X]
+    linear_combination gab ^ 2 * hQ' + (alb * (ga * z + 2 * t - gab * w) - beb * gab) * hL'
+  by_cases hP0 : P = 0
+  · right
+    intro p hp
+    have := key p hp
+    rw [hP0, eval_zero] at this
+    have h2 : ((2 * rconic A B D E F p : ℝ) : ℂ) = 0 :=
+      (mul_eq_zero.mp this.symm).resolve_left (pow_ne_zero 2 hgab)
+    have : 2 * rconic A B D E F p = 0 := by exact_mod_cast h2
+    linarith
+  · left
+    have hdeg : P.natDegree ≤ 2 := by rw [hPdef]; compute_degree
+    refine le_trans (card_le_of_poly S P hP0 fun p hp => ?_) hdeg
+    obtain ⟨hQ, hL⟩ := hS p hp
+    rw [key p hL, hQ]; simp
+
+/-- **(2)** Two rectangular conics whose quadratic parts are not proportional
+(A₁B₂ - A₂B₁ ≠ 0) meet in at most 4 points. -/
+theorem rconic_rconic_card_le_four (S : Finset ℝ²) (A₁ B₁ D₁ E₁ F₁ A₂ B₂ D₂ E₂ F₂ : ℝ)
+    (hdet : A₁ * B₂ - A₂ * B₁ ≠ 0)
+    (hS : ∀ p ∈ S, rconic A₁ B₁ D₁ E₁ F₁ p = 0 ∧ rconic A₂ B₂ D₂ E₂ F₂ p = 0) :
+    S.card ≤ 4 := by
+  set al1 : ℂ := ⟨A₁, -B₁⟩; set alb1 : ℂ := ⟨A₁, B₁⟩; set be1 : ℂ := ⟨D₁, -E₁⟩
+  set beb1 : ℂ := ⟨D₁, E₁⟩
+  set al2 : ℂ := ⟨A₂, -B₂⟩; set alb2 : ℂ := ⟨A₂, B₂⟩; set be2 : ℂ := ⟨D₂, -E₂⟩
+  set beb2 : ℂ := ⟨D₂, E₂⟩
+  set a := alb2 * al1 - alb1 * al2; set b := alb2 * be1 - alb1 * be2
+  set e := 2 * (alb2 * (F₁ : ℂ) - alb1 * (F₂ : ℂ)); set g := alb2 * beb1 - alb1 * beb2
+  have ha : a ≠ 0 := by
+    intro h; have h1 := congrArg Complex.im h
+    simp [a, al1, alb1, al2, alb2] at h1; apply hdet; linarith
+  have halb1 : alb1 ≠ 0 := by
+    intro h; have h0 := congrArg Complex.re h; have h1 := congrArg Complex.im h
+    simp [alb1] at h0 h1; apply hdet; rw [h0, h1]; ring
+  set P : ℂ[X] := C (g ^ 2) * (C al1 * X ^ 2 + C be1 * X + C (2 * (F₁ : ℂ)))
+      + C alb1 * (C a * X ^ 2 + C b * X + C e) ^ 2 - C (beb1 * g) * (C a * X ^ 2 + C b * X + C e)
+      with hPdef
+  have hdeg : P.natDegree = 4 := by
+    rw [hPdef]; compute_degree!
+  have hP0 : P ≠ 0 := by intro h; rw [h] at hdeg; simp at hdeg
+  rw [← hdeg]
+  refine card_le_of_poly S P hP0 fun p hp => ?_
+  obtain ⟨hQ1, hQ2⟩ := hS p hp
+  have h1 := rconic_complex A₁ B₁ D₁ E₁ F₁ p
+  have h2 := rconic_complex A₂ B₂ D₂ E₂ F₂ p
+  rw [hQ1] at h1; rw [hQ2] at h2
+  simp only [mul_zero, Complex.ofReal_zero] at h1 h2
+  set z := toC p; set w := starRingEnd ℂ (toC p)
+  simp only [hPdef, eval_add, eval_sub, eval_mul, eval_pow, eval_C, eval_X]
+  linear_combination (g ^ 2 + (alb1 * (a * z ^ 2 + b * z + e - g * w) - beb1 * g) * alb2) * h1
+    - (alb1 * (a * z ^ 2 + b * z + e - g * w) - beb1 * g) * alb1 * h2
+
+/-- **(2, full)** Bézout for two rectangular conics: at most 4 common points, unless the two
+conics are proportional or share a whole line. -/
+theorem rconic_rconic_bezout (S : Finset ℝ²) (A₁ B₁ D₁ E₁ F₁ A₂ B₂ D₂ E₂ F₂ : ℝ)
+    (hAB1 : A₁ ≠ 0 ∨ B₁ ≠ 0)
+    (hS : ∀ p ∈ S, rconic A₁ B₁ D₁ E₁ F₁ p = 0 ∧ rconic A₂ B₂ D₂ E₂ F₂ p = 0) :
+    S.card ≤ 4 ∨
+      (∃ k : ℝ, A₂ = k * A₁ ∧ B₂ = k * B₁ ∧ D₂ = k * D₁ ∧ E₂ = k * E₁ ∧ F₂ = k * F₁) ∨
+      (∃ u v t : ℝ, (u ≠ 0 ∨ v ≠ 0) ∧ ∀ p : ℝ², u * p 0 + v * p 1 + t = 0 →
+        rconic A₁ B₁ D₁ E₁ F₁ p = 0 ∧ rconic A₂ B₂ D₂ E₂ F₂ p = 0) := by
+  by_cases hdet : A₁ * B₂ - A₂ * B₁ ≠ 0
+  · exact Or.inl (rconic_rconic_card_le_four S _ _ _ _ _ _ _ _ _ _ hdet hS)
+  push Not at hdet
+  obtain ⟨k, hA, hB⟩ : ∃ k : ℝ, A₂ = k * A₁ ∧ B₂ = k * B₁ := by
+    rcases hAB1 with h | h
+    · refine ⟨A₂ / A₁, by field_simp, ?_⟩
+      field_simp; linear_combination hdet
+    · refine ⟨B₂ / B₁, ?_, by field_simp⟩
+      field_simp; linear_combination -hdet
+  set u := D₂ - k * D₁; set v := E₂ - k * E₁; set t := F₂ - k * F₁
+  have hdecomp : ∀ p : ℝ², rconic A₂ B₂ D₂ E₂ F₂ p
+      = k * rconic A₁ B₁ D₁ E₁ F₁ p + (u * p 0 + v * p 1 + t) := by
+    intro p; simp only [rconic, hA, hB, u, v, t]; ring
+  have hline : ∀ p ∈ S, rconic A₁ B₁ D₁ E₁ F₁ p = 0 ∧ u * p 0 + v * p 1 + t = 0 := by
+    intro p hp
+    obtain ⟨h1, h2⟩ := hS p hp
+    refine ⟨h1, ?_⟩
+    have := hdecomp p; rw [h1, h2] at this; linarith
+  by_cases huv : u ≠ 0 ∨ v ≠ 0
+  · rcases rconic_line_card_le_two S A₁ B₁ D₁ E₁ F₁ u v t huv hline with h | h
+    · exact Or.inl (by omega)
+    · refine Or.inr (Or.inr ⟨u, v, t, huv, fun p hp => ⟨h p hp, ?_⟩⟩)
+      rw [hdecomp p, h p hp, hp]; ring
+  push Not at huv
+  by_cases ht : t = 0
+  · refine Or.inr (Or.inl ⟨k, hA, hB, ?_, ?_, ?_⟩)
+    · linarith [huv.1]
+    · linarith [huv.2]
+    · linarith
+  · left
+    have : S = ∅ := by
+      apply Finset.eq_empty_of_forall_notMem
+      intro p hp
+      have := (hline p hp).2
+      rw [huv.1, huv.2] at this
+      exact ht (by linarith)
+    simp [this]
+
+/-- **(4a)** Two distinct circles in the plane meet in at most 2 points (from Mathlib's
+eq_of_mem_sphere_of_mem_sphere_of_finrank_eq_two). -/
+theorem sphere_sphere_card_le_two (S : Finset ℝ²) {s₁ s₂ : Sphere ℝ²} (hs : s₁ ≠ s₂)
+    (hS : ∀ p ∈ S, p ∈ s₁ ∧ p ∈ s₂) : S.card ≤ 2 := by
+  by_contra h
+  push Not at h
+  obtain ⟨p₁, h₁, p₂, h₂, p, h₃, h12, h13, h23⟩ := Finset.two_lt_card.mp h
+  rcases eq_of_mem_sphere_of_mem_sphere_of_finrank_eq_two (finrank_euclideanSpace_fin) hs h12
+    (hS _ h₁).1 (hS _ h₂).1 (hS _ h₃).1 (hS _ h₁).2 (hS _ h₂).2 (hS _ h₃).2 with e | e
+  · exact h13 e.symm
+  · exact h23 e.symm
+
+end OMA.Erdos827Bezout
+
+#print axioms OMA.Erdos827Bezout.rconic_circle_card_le_four
+#print axioms OMA.Erdos827Bezout.rconic_line_card_le_two
+#print axioms OMA.Erdos827Bezout.rconic_rconic_card_le_four
+#print axioms OMA.Erdos827Bezout.rconic_rconic_bezout
+#print axioms OMA.Erdos827Bezout.sphere_sphere_card_le_two
