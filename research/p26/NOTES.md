@@ -36,7 +36,8 @@ Extremal adversary: about 6-7 Hamiltonian cycle classes together with about 21 p
    keeps all its classes, and Gauss-Newton merges groups into one class. That gave a class of 13 with D = 322 unchanged
    (L = 6775), in general position with margins 2.1e-5 (collinear) and 1.6e-6 (concyclic) (grow13_D322_k13.npy).
    This agrees with prover 24's 24/16/16 classes at D = 322. Big classes and large D CAN coexist.
-   (grow_D322_s2_to36.log: an attempt to grow a further class toward 36 from that set.)
+   A second run (grow_D322_s2_to36.log) grew another class from that set and reached classes 16 + 13 at D = 322 (L = 6839,
+   GP margins 1.3e-5 / 6.2e-7, grow13_D322_k13_k16.npy). It stopped at 16: no further merge kept general position.
 
 ## Cleanest remaining gap
 For X in general position (poor case if needed) and a in X with S X a >= 500 (D_a >= 250):

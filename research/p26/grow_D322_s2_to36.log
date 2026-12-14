@@ -1,0 +1,6 @@
+start L 6775 EX 13 D 322 nclasses>=2 92
+big 8 L 6775 EX 13 D 322 t 4
+big 12 L 6775 EX 13 D 322 t 8
+big 16 L 6839 EX 77 D 322 t 8
+stuck at 16
+final L 6839 EX 77 D 322 maxcls 16 gp (np.float64(1.2784832438776512e-05), np.float64(6.234344463975011e-07))
