@@ -356,9 +356,72 @@ theorem two_partners_concyclic {A B D E F A' B' D' E' F' : ℝ} (hAB : A ≠ 0 �
     apply ext2 <;> nlinarith [sq_nonneg (y 0 - x 0), sq_nonneg (y 1 - x 1)]
   exact core_cyc (a 0) (a 1) (x 0) (x 1) (y 0) (y 1) (z 0) (z 1) (w 0) (w 1) h1 h2 hP hQ
 
+
+/- ## Orthocentric obstruction (prover 33)
+
+A rectangular conic through a, y and through the orthocentre h of a triangle a y r: if h is paired on
+the conic (its centre-symmetric partner z is a point), then a, y, z, r are concyclic or collinear
+(the classical fact that the reflection of the orthocentre in the centre lies on the circumcircle).
+Consequence in general position: on a rectangular conic containing an orthocentric quadruple of X,
+none of the four points is paired (each of them is the orthocentre of the other three). In particular
+two distinct rectangular conics through a share at most 2 further points of X unless the 4 common
+points are orthocentric, and then none of the common points is paired on either conic. -/
+
+lemma core_ortho (a0 a1 h0 h1 y0 y1 r0 r1 z0 z1 : ℝ)
+    (harc : ((a0 - h0) * (a0 - z0) - (a1 - h1) * (a1 - z1)) *
+      ((y0 - h0) * (y1 - z1) + (y1 - h1) * (y0 - z0)) -
+      ((a0 - h0) * (a1 - z1) + (a1 - h1) * (a0 - z0)) *
+      ((y0 - h0) * (y0 - z0) - (y1 - h1) * (y1 - z1)) = 0)
+    (e1 : (h0 - a0) * (r0 - y0) + (h1 - a1) * (r1 - y1) = 0)
+    (e2 : (h0 - y0) * (r0 - a0) + (h1 - y1) * (r1 - a1) = 0)
+    (hP : 0 < (a0 - h0) ^ 2 + (a1 - h1) ^ 2) (hQ : 0 < (y0 - h0) ^ 2 + (y1 - h1) ^ 2) :
+    ((a1 - z1) * (y0 - z0) - (a0 - z0) * (y1 - z1)) *
+      ((a0 - r0) * (y0 - r0) + (a1 - r1) * (y1 - r1)) -
+    ((a0 - z0) * (y0 - z0) + (a1 - z1) * (y1 - z1)) *
+      ((a1 - r1) * (y0 - r0) - (a0 - r0) * (y1 - r1)) = 0 := by
+  have hu : ((a0 - h0) * (y0 - h0) + (a1 - h1) * (y1 - h1)) *
+      ((a1 - r1) * (y0 - r0) - (a0 - r0) * (y1 - r1)) +
+      ((a1 - h1) * (y0 - h0) - (a0 - h0) * (y1 - h1)) *
+      ((a0 - r0) * (y0 - r0) + (a1 - r1) * (y1 - r1)) = 0 := by
+    linear_combination (a0 * h1 - a0 * y1 - a1 * h0 + a1 * y0 + h0 * r1 - h1 * r0 - y0 * r1 + y1 * r0) * e1 + (-a0 * y1 + a0 * r1 + a1 * y0 - a1 * r0 + h0 * y1 - h0 * r1 - h1 * y0 + h1 * r0) * e2
+  have key := im_trick
+    ((a0 - h0) * (y0 - h0) + (a1 - h1) * (y1 - h1))
+    ((a1 - h1) * (y0 - h0) - (a0 - h0) * (y1 - h1))
+    ((a0 - z0) * (y0 - z0) + (a1 - z1) * (y1 - z1))
+    ((a1 - z1) * (y0 - z0) - (a0 - z0) * (y1 - z1))
+    ((a0 - r0) * (y0 - r0) + (a1 - r1) * (y1 - r1))
+    ((a1 - r1) * (y0 - r0) - (a0 - r0) * (y1 - r1))
+    (by linear_combination (-1 : ℝ) * harc) hu
+  have hS : ((a0 - h0) * (y0 - h0) + (a1 - h1) * (y1 - h1)) ^ 2 +
+      ((a1 - h1) * (y0 - h0) - (a0 - h0) * (y1 - h1)) ^ 2 =
+      ((a0 - h0) ^ 2 + (a1 - h1) ^ 2) * ((y0 - h0) ^ 2 + (y1 - h1) ^ 2) := by ring
+  rw [hS] at key
+  have := (mul_eq_zero.mp key).resolve_left (mul_pos hP hQ).ne'
+  linear_combination this
+
+/-- **Orthocentric obstruction.** h = orthocentre of a y r ((h-a)⊥(r-y), (h-y)⊥(r-a)) lies with a, y on a
+rectangular conic and z is h's centre-symmetric partner: then a, y, z, r are concyclic or collinear. -/
+theorem ortho_partner_concyclic {A B D E F : ℝ} (hAB : A ≠ 0 ∨ B ≠ 0) {a h y r z : ℝ²}
+    (ha : OnC A B D E F a) (hh : OnC A B D E F h) (hy : OnC A B D E F y) (hz : SymC A B D E h z)
+    (e1 : (h 0 - a 0) * (r 0 - y 0) + (h 1 - a 1) * (r 1 - y 1) = 0)
+    (e2 : (h 0 - y 0) * (r 0 - a 0) + (h 1 - y 1) * (r 1 - a 1) = 0)
+    (hah : a ≠ h) (hyh : y ≠ h) :
+    cyc4 a y z r = 0 := by
+  have harc := partner_arc hAB ha hh hy hz
+  have hP : 0 < (a 0 - h 0) ^ 2 + (a 1 - h 1) ^ 2 := by
+    by_contra hc
+    apply hah
+    apply ext2 <;> nlinarith [sq_nonneg (a 0 - h 0), sq_nonneg (a 1 - h 1)]
+  have hQ : 0 < (y 0 - h 0) ^ 2 + (y 1 - h 1) ^ 2 := by
+    by_contra hc
+    apply hyh
+    apply ext2 <;> nlinarith [sq_nonneg (y 0 - h 0), sq_nonneg (y 1 - h 1)]
+  exact core_ortho (a 0) (a 1) (h 0) (h 1) (y 0) (y 1) (r 0) (r 1) (z 0) (z 1) harc e1 e2 hP hQ
+
 end OMA.Erdos827P33
 
 #print axioms OMA.Erdos827P33.share_bound
 #print axioms OMA.Erdos827P33.conic_share_le_231
 #print axioms OMA.Erdos827P33.partner_arc
 #print axioms OMA.Erdos827P33.two_partners_concyclic
+#print axioms OMA.Erdos827P33.ortho_partner_concyclic
