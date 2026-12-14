@@ -49,7 +49,13 @@ Prover 24 independently found no GP solutions for {1,3,5}/{1,3,5,7} triples at n
 3. Even n: the pair system is square with isolated solutions (radius varies by solution). No excess family was seen. Triples are overdetermined by n-1
    and none was found (here at n = 8, 12; prover 24 at n = 36).
 Implication for H3: the small cases support "at most 2 near-Hamiltonian classes per vertex in GP", far below the ~9 needed (prover 19/20).
-Prover 20 notes that failure only needs ~5 classes of size ≥ 19, so the open analogue is long PATHS, not cycles. I did not get to that (no path numerics).
+Prover 20 notes that failure only needs ~5 classes of size ≥ 19, so the open analogue is long PATHS, not cycles. I ran a short path test (below), and it is INCONCLUSIVE.
+
+## Path test (paths.py, added late; inconclusive)
+Class 1 is a Hamiltonian cycle. Classes 2 and 3 are paths with n-2 edges on n-1 of the points, given by orders from mkpaths.py, with centres c_0 free and |c_j| = |c_0| for j = 1..n-1.
+Runs used the trf solver with GP penalty (delta 1e-3) for 600 s: n=8 (91 runs), n=9 (2 orders, 76 each), n=10 (61). Every run gave 0 GP solutions, with best residual 3e-3 to 1e-2 at the GP boundary.
+BUT the n=9 control (cycle plus ONE 7-edge path, underdetermined by 2, so solutions should exist) also gave 0 in 44 runs (best 2.8e-3).
+The penalised solver is therefore too weak for paths, and these runs say nothing. A path version should use the exact-centre parametrisation with a better (Newton-on-manifold) solver.
 
 ## Files
 lib.py (gpmeas), fast.py, ham.py/ham2.py (inverted-plane general solver; slow, superseded), odd.py (odd-n exact-centre LM),
