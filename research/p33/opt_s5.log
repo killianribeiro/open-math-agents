@@ -1,0 +1,7 @@
+seed 5 start D 332 L 6972 mcf 12 gp 5.88e-05 3.47e-08
+ step 0 add (19, np.int64(30), np.int64(8)) D 333 L 6993 EX 0 mcf 12 gp 1.38e-04 4.92e-07 cls [4, 4, 4, 4, 4]
+ step 1 add (8, np.int64(27), np.int64(35)) D 334 L 7014 EX 0 mcf 12 gp 8.75e-05 1.47e-06 cls [4, 4, 4, 4, 4]
+ step 2 add (21, np.int64(33), np.int64(24)) D 335 L 7035 EX 0 mcf 12 gp 2.37e-05 3.13e-06 cls [4, 4, 4, 4, 4]
+ step 3 add (12, np.int64(31), np.int64(23)) D 336 L 7056 EX 0 mcf 12 gp 3.73e-05 1.42e-06 cls [4, 4, 4, 4, 4]
+ step 4 add (7, np.int64(26), np.int64(25)) D 337 L 7077 EX 0 mcf 12 gp 3.59e-05 1.44e-06 cls [4, 4, 4, 4, 4]
+ step 5 add (7, np.int64(35), np.int64(27)) D 338 L 7098 EX 0 mcf 12 gp 1.24e-04 3.35e-06 cls [4, 4, 4, 4, 4]

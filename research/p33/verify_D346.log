@@ -1,0 +1,6 @@
+  mp newton it 0 max res 4.8209e-14
+  mp newton it 1 max res 1.9041e-17
+  mp newton it 2 max res 4.3777e-30
+  mp newton it 3 max res 1.6893e-39
+  mp newton it 4 max res 2.4422e-49
+/workspace/p33-erdos827/research/p33/rec33_D346.npy L 7266 EX 0 D 346 class sizes(>=2) [4, 4, 4, 4, 4, 4, 4, 4] ... max class spread 1.51e-46 min rel gap between distinct radii 2.22e-8 GP min|sin| 3.671e-6 min concyc 3.55e-6
