@@ -1,0 +1,24 @@
+/workspace/p36-erdos827/research/Erdos827.n_five_le.prover36_cycles.lean:888:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/workspace/p36-erdos827/research/Erdos827.n_five_le.prover36_cycles.lean:968:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.Erdos827P36.EX_le_N13_N19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P36.S_le_1224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P36.H3_at_of_EX_le_629' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P36.H3_at_of_N13' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/p36-erdos827/research/Erdos827.n_five_le.prover36_cycles.lean:1035:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.Erdos827P36.Br.four_cycle_parallelogram_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P36.Br.alt_sum_of_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P36.Br.even_cycle_alt_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P36.Br.odd_cycle_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P36.class_excess_le_108' depends on axioms: [propext, Quot.sound]
+'OMA.Erdos827P36.H3_at_of_rank_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	0m26.458s
+user	0m29.945s
+sys	0m3.517s
+exit 0

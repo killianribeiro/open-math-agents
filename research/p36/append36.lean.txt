@@ -1,0 +1,113 @@
+
+
+/- ## Prover 36 (appended; everything above is a verbatim copy of prover 34's file with the namespace
+OMA.Erdos827P34 renamed to OMA.Erdos827P36).
+
+(1) Centre identities for chains and cycles of a radius class at a (generalising P34's parallelogram law to
+    cycles of any length): along a chain x_0 x_1 ... of a radius-r class at a with circumcentres o_i of {a, x_i, x_{i+1}},
+    o_i + o_{i+1} = a + x_{i+1}; hence  Σ_{i<n} (-1)^i (x_{i+1} - a) = (o_0 - a) - (-1)^n (o_n - a);
+    an even cycle has alternating vertex sum 0, an odd cycle determines its centres.
+(2) Per-class arithmetic: a class with q four-cycle components and e further edges (k = 4q + e ≤ 36 vertices)
+    has k (k-12) + 108 ≤ 108 (q + e)  (so its excess is ≤ 108 · (merges + non-4-cycle degree-2 vertices)).
+(3) H3_at_of_rank_budget: EX ≤ 108 E, E + c ≤ 90, D ≤ 7 c  ⇒  H3 at a (the "rank law" form of the gap). -/
+
+namespace OMA.Erdos827P36.Br
+open Erdos827 EuclideanGeometry
+
+/-- Telescoping along a chain: if o_i + o_{i+1} = a + x_{i+1} for all i < n, then
+Σ_{i<n} (-1)^i (x_{i+1} - a) = (o_0 - a) - (-1)^n (o_n - a). -/
+theorem alt_sum_of_steps {a : ℝ²} {x o : ℕ → ℝ²} (n : ℕ)
+    (hs : ∀ i < n, o i + o (i+1) = a + x (i+1)) :
+    ∑ i ∈ Finset.range n, ((-1 : ℝ) ^ i) • (x (i+1) - a) = (o 0 - a) - ((-1 : ℝ) ^ n) • (o n - a) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.sum_range_succ, ih (fun i hi => hs i (by omega))]
+    have h := hs n (by omega)
+    have hx : x (n+1) = o n + o (n+1) - a := by rw [h]; abel
+    rw [hx, pow_succ]
+    simp only [mul_neg, mul_one, neg_smul, smul_sub, smul_add]
+    abel
+
+/-- A cycle of a radius-r class at a: vertices x_0, ..., x_{n-1} (x_n = x_0), circumcentre o_i of {a, x_i, x_{i+1}}
+(o_n = o_0), consecutive centres distinct and a ≠ x_i. Then o_i + o_{i+1} = a + x_{i+1} for every i < n. -/
+theorem class_cycle_steps {a : ℝ²} {r : ℝ} {x o : ℕ → ℝ²} {n : ℕ}
+    (hcx : x n = x 0) (hco : o n = o 0)
+    (hA : ∀ i < n, dist a (o i) = r) (hL : ∀ i < n, dist (x i) (o i) = r)
+    (hR : ∀ i < n, dist (x (i+1)) (o i) = r)
+    (hd : ∀ i < n, o i ≠ o (i+1)) (hax : ∀ i < n, a ≠ x (i+1)) :
+    ∀ i < n, o i + o (i+1) = a + x (i+1) := by
+  intro i hi
+  have h0 : 0 < n := by omega
+  have h3 : dist a (o (i+1)) = r := by
+    rcases Nat.lt_or_ge (i+1) n with h | h
+    · exact hA _ h
+    · have e : i + 1 = n := by omega
+      rw [e, hco]; exact hA 0 h0
+  have h4 : dist (x (i+1)) (o (i+1)) = r := by
+    rcases Nat.lt_or_ge (i+1) n with h | h
+    · exact hL _ h
+    · have e : i + 1 = n := by omega
+      rw [e, hco, hcx]; exact hL 0 h0
+  exact centres_add (hax i hi) (hd i hi) (hA i hi) (hR i hi) h3 h4
+
+/-- **even_cycle_alt_sum**: an even cycle of a radius class at a has alternating vertex sum zero:
+Σ_{i<n} (-1)^i (x_{i+1} - a) = 0 (n = 4: P34's parallelogram law x + x' = y + y'). -/
+theorem even_cycle_alt_sum {a : ℝ²} {r : ℝ} {x o : ℕ → ℝ²} {n : ℕ} (hn : Even n)
+    (hcx : x n = x 0) (hco : o n = o 0)
+    (hA : ∀ i < n, dist a (o i) = r) (hL : ∀ i < n, dist (x i) (o i) = r)
+    (hR : ∀ i < n, dist (x (i+1)) (o i) = r)
+    (hd : ∀ i < n, o i ≠ o (i+1)) (hax : ∀ i < n, a ≠ x (i+1)) :
+    ∑ i ∈ Finset.range n, ((-1 : ℝ) ^ i) • (x (i+1) - a) = 0 := by
+  rw [alt_sum_of_steps n (class_cycle_steps hcx hco hA hL hR hd hax), hco, hn.neg_one_pow, one_smul,
+    sub_self]
+
+/-- **odd_cycle_centre**: in an odd cycle of a radius class at a the centres are determined by the vertices:
+2 (o_0 - a) = Σ_{i<n} (-1)^i (x_{i+1} - a). -/
+theorem odd_cycle_centre {a : ℝ²} {r : ℝ} {x o : ℕ → ℝ²} {n : ℕ} (hn : Odd n)
+    (hcx : x n = x 0) (hco : o n = o 0)
+    (hA : ∀ i < n, dist a (o i) = r) (hL : ∀ i < n, dist (x i) (o i) = r)
+    (hR : ∀ i < n, dist (x (i+1)) (o i) = r)
+    (hd : ∀ i < n, o i ≠ o (i+1)) (hax : ∀ i < n, a ≠ x (i+1)) :
+    ∑ i ∈ Finset.range n, ((-1 : ℝ) ^ i) • (x (i+1) - a) = (2 : ℝ) • (o 0 - a) := by
+  rw [alt_sum_of_steps n (class_cycle_steps hcx hco hA hL hR hd hax), hco, hn.neg_one_pow, neg_one_smul,
+    sub_neg_eq_add, two_smul]
+
+end OMA.Erdos827P36.Br
+
+namespace OMA.Erdos827P36
+open Erdos827 EuclideanGeometry Finset
+open scoped Classical
+
+/-- **class_excess_le_108** (per-class arithmetic): k = 4q + e ≤ 36 with q + e ≥ 1 gives
+k (k - 12) + 108 ≤ 108 (q + e). For a class with q four-cycle components, the other components having e edges
+in total, E := (#components - 1) + #(degree-2 vertices outside 4-cycles) ≥ q + e - 1, so k(k-12)^+ ≤ 108 E. -/
+theorem class_excess_le_108 (q e : ℕ) (hv : 4 * q + e ≤ 36) (h1 : 1 ≤ q + e) :
+    (4 * q + e) * (4 * q + e - 12) + 108 ≤ 108 * (q + e) := by
+  have hq : q ≤ 9 := by omega
+  have he : e ≤ 36 := by omega
+  interval_cases q <;> interval_cases e <;> omega
+
+/-- **H3_at_of_rank_budget**: if EX ≤ 108·E, E + c ≤ 90 and D ≤ 7·c (stated with S = 2D: S ≤ 14 c), the H3
+conclusion holds at a. (E = Σ over classes ≥ 13 of merges + non-4-cycle degree-2 vertices, bounded via
+class_excess_le_108; c = rank of the D-incidence equations. Numerically E + c ≤ 73 and D/c ≤ 6.44, see p36/NOTES.md.) -/
+theorem H3_at_of_rank_budget (X : Finset ℝ²) (hX : X.card = 37) (gp : InGeneralPosition (X : Set ℝ²))
+    (a : ℝ²) (ha : a ∈ X) (E c : ℕ) (hEX : EX X a ≤ 108 * E) (hrank : E + c ≤ 90)
+    (hcost : S X a ≤ 14 * c) :
+    2 * (∑ T ∈ (X.powersetCard 3).filter (a ∈ ·),
+    (((X.powersetCard 3).filter (fun U => a ∈ U ∧
+    ∃ r, OnCircleOfRadius T r ∧ OnCircleOfRadius U r)).card - 12)) +
+    21 * (∑ B ∈ (X.powersetCard 2).filter (a ∈ ·), ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
+    ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
+    ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card) ≤ 26963 := by
+  change 2 * EX X a + 21 * S X a ≤ 26963
+  have := S_le_1224 X hX gp a ha
+  omega
+
+end OMA.Erdos827P36
+
+#print axioms OMA.Erdos827P36.Br.alt_sum_of_steps
+#print axioms OMA.Erdos827P36.Br.even_cycle_alt_sum
+#print axioms OMA.Erdos827P36.Br.odd_cycle_centre
+#print axioms OMA.Erdos827P36.class_excess_le_108
+#print axioms OMA.Erdos827P36.H3_at_of_rank_budget
