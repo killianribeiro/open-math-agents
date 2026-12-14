@@ -1,0 +1,30 @@
+'OMA.Erdos827P27.isOrth_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_pair_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_card_le_of_gp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.noAP3_of_noThreeOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.two_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.two_centres_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/p41-erdos827/research/Erdos827.n_five_le.prover41_joint.lean:431:17: warning: This simp argument is unused:
+  add_sub_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.Erdos827P27.translate_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.quads_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.quads_card_le_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_rc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.isOrth_rc_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_card_le_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_card_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P32.eight_mul_par_le_quads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P32.par_card_le_2830' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P32.par_not_orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P32.par_orth_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/p41-erdos827/research/Erdos827.n_five_le.prover41_joint.lean:797:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.Erdos827P41.perp_not_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P41.orth_no_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P41.par_sides_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]

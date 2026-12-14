@@ -1,0 +1,13 @@
+/workspace/p41-erdos827/research/p41/mini.lean:4:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/workspace/p41-erdos827/research/p41/mini.lean:5:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.Erdos827P41.not_both_partners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P41.corner_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P41.corner_count'' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+real	1m39.804s
+user	0m7.767s
+sys	0m14.479s
