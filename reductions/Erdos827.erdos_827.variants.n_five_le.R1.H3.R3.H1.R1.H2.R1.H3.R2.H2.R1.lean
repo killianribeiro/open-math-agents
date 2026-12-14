@@ -11,7 +11,7 @@ distinct triples of `X` containing `B` that lie on circles of one radius, and le
 `deficit X = ∑_B (34 - pairCount X B)` (the quantity `Def'` of the leaf). A 4-set is bad when it
 is not `HasDistinctCircumradii`.
 
-* H1 (edge fibre, geometry): in general position every pair carries at most 34 such ordered pairs.
+* H1 (edge fibre, geometry): for 37 points in general position every pair carries at most 34 such ordered pairs.
   (Through two points pass exactly two circles of a given radius, each holding at most one more
   point of `X`, so each triple has at most one partner: ≤ 35, and the count is even.)
 * H2 (mirror budget, the open geometric core): a 37-point set in general position with no rich
@@ -28,7 +28,7 @@ open Finset EuclideanGeometry Erdos827
 open scoped Classical
 
 /-- Edge fibre: in general position, at most 34 ordered equal-radius pairs of triples through a pair. -/
-def H1 : Prop := ∀ (X : Finset ℝ²), InGeneralPosition (X : Set ℝ²) →
+def H1 : Prop := ∀ (X : Finset ℝ²), X.card = 37 → InGeneralPosition (X : Set ℝ²) →
   ∀ B ∈ X.powersetCard 2, ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
   ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
   ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card ≤ 34
@@ -64,7 +64,7 @@ theorem main : H1 → H2 → H3 → OMA.R_Erdos827_erdos_827_variants_n_five_le_
       ((X.powersetCard 3).filter (B ⊆ ·))).filter (fun x => x.2 ≠ x.1 ∧
       ∃ r, OnCircleOfRadius x.1 r ∧ OnCircleOfRadius x.2 r)).card = 22644 := by
     rw [← Finset.sum_add_distrib,
-      Finset.sum_congr rfl (fun B hB => Nat.sub_add_cancel (edge X gp B hB)),
+      Finset.sum_congr rfl (fun B hB => Nat.sub_add_cancel (edge X size gp B hB)),
       Finset.sum_const, Finset.card_powersetCard, size]
     norm_num [Nat.choose_two_right]
   generalize hd : (∑ B ∈ X.powersetCard 2, (34 - ((((X.powersetCard 3).filter (B ⊆ ·)) ×ˢ
