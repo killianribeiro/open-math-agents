@@ -1,0 +1,14 @@
+/workspace/p34-erdos827/research/Erdos827.n_five_le.prover34_exred.lean:888:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/workspace/p34-erdos827/research/Erdos827.n_five_le.prover34_exred.lean:968:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.Erdos827P34.EX_le_N13_N19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P34.S_le_1224' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P34.H3_at_of_EX_le_629' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P34.H3_at_of_N13' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/p34-erdos827/research/Erdos827.n_five_le.prover34_exred.lean:1035:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.Erdos827P34.Br.four_cycle_parallelogram_conic' depends on axioms: [propext, Classical.choice, Quot.sound]
