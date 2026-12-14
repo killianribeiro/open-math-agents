@@ -610,3 +610,36 @@ end OMA.Erdos827P27
 
 #print axioms OMA.Erdos827P27.orth_rc
 #print axioms OMA.Erdos827P27.isOrth_rc_of_three
+
+
+namespace OMA.Erdos827P27
+open Finset EuclideanGeometry
+
+/-- General form of the orthocentric bound: 6·#orth ≤ C(n,2)·⌊(n-2)/2⌋ for any set with no
+three collinear points (n = 12, e.g. the points of X on one rectangular conic: ≤ 55). -/
+theorem orth_card_le_general {X : Finset ℝ²} (hX : NoThreeOnLine X) :
+    6 * (orthSets X).card ≤ X.card.choose 2 * ((X.card - 2) / 2) := by
+  classical
+  have hfib : ∀ B ∈ X.powersetCard 2, ((orthSets X).filter (fun Q => B ⊆ Q)).card ≤
+      (X.card - 2) / 2 := by
+    intro B hB
+    obtain ⟨hBX, h2⟩ := mem_powersetCard.mp hB
+    obtain ⟨a, a', haa, rfl⟩ := card_eq_two.mp h2
+    have := orth_pair_fibre hX haa (hBX (by simp)) (hBX (by simp))
+    omega
+  have hsum := sum_le_sum hfib
+  rw [← six_mul_orth, sum_const, card_powersetCard, smul_eq_mul] at hsum
+  exact hsum
+
+theorem orth_card_le_12 {X : Finset ℝ²} (hX : NoThreeOnLine X) (h12 : X.card = 12) :
+    (orthSets X).card ≤ 55 := by
+  have := orth_card_le_general hX
+  rw [h12] at this
+  have e : Nat.choose 12 2 = 66 := by decide
+  rw [e] at this
+  omega
+
+end OMA.Erdos827P27
+
+#print axioms OMA.Erdos827P27.orth_card_le_general
+#print axioms OMA.Erdos827P27.orth_card_le_12
