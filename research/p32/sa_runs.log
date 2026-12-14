@@ -1,0 +1,30 @@
+2 2 2 2 2 2 2 seed1: 837
+2 2 2 2 2 2 2 seed2: 837
+2 2 2 2 2 2 2 seed3: 837
+2 2 2 2 2 2 2 2 seed1: 693
+2 2 2 2 2 2 2 2 seed2: 837
+2 2 2 2 2 2 2 2 seed3: 837
+3 3 3 3 seed1: init fail
+3 3 3 3 seed2: init fail
+3 3 3 3 seed3: init fail
+3 3 3 3 3 seed1: 883
+3 3 3 3 3 seed2: 876
+3 3 3 3 3 seed3: 828
+3 2 2 2 2 2 seed1: 837
+3 2 2 2 2 2 seed2: 837
+3 2 2 2 2 2 seed3: 837
+3 3 2 2 2 2 seed1: 837
+3 3 2 2 2 2 seed2: 837
+3 3 2 2 2 2 seed3: 837
+4 4 4 seed1: init fail
+4 4 4 seed2: init fail
+4 4 4 seed3: init fail
+4 2 2 2 2 seed1: init fail
+4 2 2 2 2 seed2: init fail
+4 2 2 2 2 seed3: init fail
+5 5 5 seed1: init fail
+5 5 5 seed2: init fail
+5 5 5 seed3: init fail
+4 4 2 2 seed1: init fail
+4 4 2 2 seed2: init fail
+4 4 2 2 seed3: init fail
