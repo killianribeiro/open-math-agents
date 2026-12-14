@@ -1,0 +1,278 @@
+import FormalConjectures.ErdosProblems.«827»
+import Mathlib
+
+/-! # Erdős 827, R1.H2 of the poor-case leaf: orthocentric 4-sets and parallelograms (prover 27)
+
+Prover 22: #RectPairs = #(non-orth. 4-sets with one admissible pair) + 2·#parallelograms
++ 6·#orthocentric 4-sets. Here we bound the last two counts by elementary means.
+
+* Orthocentric 4-sets (prover 22's clause: some labelling x,y,b,c has xy ⟂ bc and xc ⟂ yb).
+  All three opposite-edge pairs are then perpendicular. For a fixed pair {a,a'} of a set with no
+  three collinear points, the complements Q \ {a,a'} of the orthocentric 4-sets Q ⊇ {a,a'} are
+  pairwise disjoint (two of them sharing a point p would put p and both partners on the line
+  through p perpendicular to aa'). Hence each pair lies in at most ⌊(n-2)/2⌋ of them, and by
+  double counting 6·#orth ≤ C(n,2)·⌊(n-2)/2⌋; for n = 37, #orth ≤ 1887.
+* Parallelograms / point reflections (second file section).
+-/
+
+namespace OMA.Erdos827P27
+open Finset EuclideanGeometry
+
+lemma ext2 {u v : ℝ²} (h0 : u 0 = v 0) (h1 : u 1 = v 1) : u = v := by
+  ext i; fin_cases i
+  · exact h0
+  · exact h1
+
+lemma sq_sum_ne_zero {a b : ℝ} (h : a ≠ 0 ∨ b ≠ 0) : a ^ 2 + b ^ 2 ≠ 0 := by
+  intro h0
+  have ha : a ^ 2 = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+  have hb : b ^ 2 = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+  rcases h with h | h
+  · exact h (sq_eq_zero_iff.mp ha)
+  · exact h (sq_eq_zero_iff.mp hb)
+
+lemma ne_sq_sum_ne_zero {u v : ℝ²} (h : u ≠ v) :
+    (u 0 - v 0) ^ 2 + (u 1 - v 1) ^ 2 ≠ 0 := by
+  apply sq_sum_ne_zero
+  by_contra h0
+  push Not at h0
+  exact h (ext2 (sub_eq_zero.mp h0.1) (sub_eq_zero.mp h0.2))
+
+/-- Coordinate form of "no three points on a line". -/
+def NoThreeOnLine (X : Finset ℝ²) : Prop :=
+  ∀ α β γ : ℝ, α ^ 2 + β ^ 2 ≠ 0 → (X.filter (fun z : ℝ² => α * z 0 + β * z 1 + γ = 0)).card ≤ 2
+
+/-- Prover 12's collinear_le_two (copied): a non-trilinear set has no three points on a line. -/
+theorem noThreeOnLine_of_nonTrilinear {X : Finset ℝ²} (hNT : NonTrilinear (X : Set ℝ²)) :
+    NoThreeOnLine X := by
+  intro α β γ hnz
+  by_contra h3
+  push Not at h3
+  obtain ⟨S, hSX, hS3⟩ := exists_subset_card_eq
+    (by omega : 3 ≤ (X.filter (fun z : ℝ² => α * z 0 + β * z 1 + γ = 0)).card)
+  obtain ⟨z₁, z₂, z₃, h12, h13, h23, hSeq⟩ := card_eq_three.mp hS3
+  have hz₁ := mem_filter.mp (hSX (by rw [hSeq]; simp : z₁ ∈ S))
+  have hz₂ := mem_filter.mp (hSX (by rw [hSeq]; simp : z₂ ∈ S))
+  have hz₃ := mem_filter.mp (hSX (by rw [hSeq]; simp : z₃ ∈ S))
+  apply hNT hz₁.1 hz₂.1 hz₃.1 h12 h23 h13
+  rw [collinear_iff_exists_forall_eq_smul_vadd]
+  have hdet : (z₂ 0 - z₁ 0) * (z₃ 1 - z₁ 1) - (z₂ 1 - z₁ 1) * (z₃ 0 - z₁ 0) = 0 := by
+    have e1 : α * (z₂ 0 - z₁ 0) + β * (z₂ 1 - z₁ 1) = 0 := by linarith [hz₁.2, hz₂.2]
+    have e2 : α * (z₃ 0 - z₁ 0) + β * (z₃ 1 - z₁ 1) = 0 := by linarith [hz₁.2, hz₃.2]
+    have idA : α * ((z₂ 0 - z₁ 0) * (z₃ 1 - z₁ 1) - (z₂ 1 - z₁ 1) * (z₃ 0 - z₁ 0)) = 0 := by
+      linear_combination (z₃ 1 - z₁ 1) * e1 - (z₂ 1 - z₁ 1) * e2
+    have idB : β * ((z₂ 0 - z₁ 0) * (z₃ 1 - z₁ 1) - (z₂ 1 - z₁ 1) * (z₃ 0 - z₁ 0)) = 0 := by
+      linear_combination (z₂ 0 - z₁ 0) * e2 - (z₃ 0 - z₁ 0) * e1
+    rcases eq_or_ne α 0 with rfl | ha
+    · have hb : β ≠ 0 := by intro hb; rw [hb] at hnz; simp at hnz
+      exact (mul_eq_zero.mp idB).resolve_left hb
+    · exact (mul_eq_zero.mp idA).resolve_left ha
+  refine ⟨z₁, z₂ - z₁, fun w hw => ?_⟩
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hw
+  rcases hw with rfl | rfl | hw3
+  · exact ⟨0, by simp⟩
+  · exact ⟨1, by simp⟩
+  · rw [hw3]
+    have nz21 : (z₂ 0 - z₁ 0) ^ 2 + (z₂ 1 - z₁ 1) ^ 2 ≠ 0 := ne_sq_sum_ne_zero h12.symm
+    rcases ne_or_eq (z₂ 0 - z₁ 0) 0 with hdx | hdx
+    · refine ⟨(z₃ 0 - z₁ 0) / (z₂ 0 - z₁ 0), ?_⟩
+      apply ext2
+      · simp [vadd_eq_add]; field_simp; ring
+      · simp [vadd_eq_add]; field_simp; linarith
+    · have hdy : z₂ 1 - z₁ 1 ≠ 0 := by
+        intro hdy; rw [hdx, hdy] at nz21; simp at nz21
+      have hdx3 : z₃ 0 - z₁ 0 = 0 := by
+        rw [hdx] at hdet; simp at hdet
+        exact hdet.resolve_left hdy
+      refine ⟨(z₃ 1 - z₁ 1) / (z₂ 1 - z₁ 1), ?_⟩
+      apply ext2
+      · simp [vadd_eq_add, hdx]; linarith
+      · simp [vadd_eq_add]; field_simp; ring
+
+/- ## Orthocentric 4-sets -/
+
+/-- Segment xy is perpendicular to segment bc. -/
+def Perp (x y b c : ℝ²) : Prop := (x 0 - y 0) * (b 0 - c 0) + (x 1 - y 1) * (b 1 - c 1) = 0
+
+/-- Orthocentric 4-set: exactly the negation of the first clause of prover 22's NonDeg. -/
+def IsOrth (Q : Finset ℝ²) : Prop :=
+  ∃ x ∈ Q, ∃ y ∈ Q, ∃ b ∈ Q, ∃ c ∈ Q, x ≠ y ∧ x ≠ b ∧ x ≠ c ∧ y ≠ b ∧ y ≠ c ∧ b ≠ c ∧
+    Perp x y b c ∧ Perp x c y b
+
+/-- In an orthocentric 4-set every pair is perpendicular to the complementary pair. -/
+theorem isOrth_perp {Q : Finset ℝ²} (hQ : Q.card = 4) (ho : IsOrth Q)
+    {p q r s : ℝ²} (hp : p ∈ Q) (hq : q ∈ Q) (hr : r ∈ Q) (hs : s ∈ Q)
+    (hpq : p ≠ q) (hpr : p ≠ r) (hps : p ≠ s) (hqr : q ≠ r) (hqs : q ≠ s) (hrs : r ≠ s) :
+    Perp p q r s := by
+  obtain ⟨x, hx, y, hy, b, hb, c, hc, hxy, hxb, hxc, hyb, hyc, hbc, h1, h2⟩ := ho
+  have h3 : Perp x b y c := by unfold Perp at *; linear_combination h1 + h2
+  have hsub : ({x, y, b, c} : Finset ℝ²) ⊆ Q := by
+    intro z hz; simp only [mem_insert, mem_singleton] at hz
+    rcases hz with rfl | rfl | rfl | rfl <;> assumption
+  have hcard : ({x, y, b, c} : Finset ℝ²).card = 4 := by
+    rw [card_insert_of_notMem, card_insert_of_notMem, card_pair hbc]
+    · simp [hyb, hyc]
+    · simp [hxy, hxb, hxc]
+  have heq : ({x, y, b, c} : Finset ℝ²) = Q := eq_of_subset_of_card_le hsub (by omega)
+  have hm : ∀ z ∈ Q, z = x ∨ z = y ∨ z = b ∨ z = c := by
+    intro z hz; rw [← heq] at hz; simpa using hz
+  unfold Perp at *
+  rcases hm p hp with rfl | rfl | rfl | rfl <;> rcases hm q hq with rfl | rfl | rfl | rfl <;>
+    rcases hm r hr with rfl | rfl | rfl | rfl <;> rcases hm s hs with rfl | rfl | rfl | rfl <;>
+    first
+    | exact absurd rfl hpq | exact absurd rfl hpr | exact absurd rfl hps
+    | exact absurd rfl hqr | exact absurd rfl hqs | exact absurd rfl hrs
+    | linear_combination h1 | linear_combination -h1 | linear_combination h2
+    | linear_combination -h2 | linear_combination h3 | linear_combination -h3
+
+/-- Three points on a line perpendicular to a nonzero direction are excluded. -/
+lemma perp_partner_unique {X : Finset ℝ²} (hX : NoThreeOnLine X) {a a' p d₁ d₂ : ℝ²}
+    (haa : a ≠ a') (hp : p ∈ X) (h1 : d₁ ∈ X) (h2 : d₂ ∈ X) (hp1 : p ≠ d₁) (hp2 : p ≠ d₂)
+    (h12 : d₁ ≠ d₂) (e1 : Perp a a' p d₁) (e2 : Perp a a' p d₂) : False := by
+  have hnz := ne_sq_sum_ne_zero haa
+  have hle := hX (a 0 - a' 0) (a 1 - a' 1) (-((a 0 - a' 0) * p 0 + (a 1 - a' 1) * p 1)) hnz
+  have hsub : ({p, d₁, d₂} : Finset ℝ²) ⊆
+      X.filter (fun z : ℝ² => (a 0 - a' 0) * z 0 + (a 1 - a' 1) * z 1 +
+        -((a 0 - a' 0) * p 0 + (a 1 - a' 1) * p 1) = 0) := by
+    intro z hz
+    simp only [mem_insert, mem_singleton] at hz
+    unfold Perp at e1 e2
+    rcases hz with rfl | rfl | rfl
+    · exact mem_filter.mpr ⟨hp, by ring⟩
+    · exact mem_filter.mpr ⟨h1, by linear_combination -e1⟩
+    · exact mem_filter.mpr ⟨h2, by linear_combination -e2⟩
+  have h3 : ({p, d₁, d₂} : Finset ℝ²).card = 3 := by
+    rw [card_insert_of_notMem, card_pair h12]; simp [hp1, hp2]
+  have := card_le_card hsub
+  omega
+
+/-- The orthocentric 4-subsets of X. -/
+noncomputable def orthSets (X : Finset ℝ²) : Finset (Finset ℝ²) := by
+  classical exact (X.powersetCard 4).filter IsOrth
+
+lemma mem_orthSets {X Q : Finset ℝ²} : Q ∈ orthSets X ↔ Q ⊆ X ∧ Q.card = 4 ∧ IsOrth Q := by
+  classical
+  unfold orthSets; simp [mem_powersetCard, and_assoc]
+
+/-- **Pair fibre.** In a set with no three collinear points, a pair {a,a'} of X lies in at most
+⌊(|X|-2)/2⌋ orthocentric 4-subsets: their complements are disjoint pairs. -/
+theorem orth_pair_fibre {X : Finset ℝ²} (hX : NoThreeOnLine X) {a a' : ℝ²} (haa : a ≠ a')
+    (ha : a ∈ X) (ha' : a' ∈ X) :
+    2 * ((orthSets X).filter (fun Q => ({a, a'} : Finset ℝ²) ⊆ Q)).card + 2 ≤ X.card := by
+  classical
+  set F := (orthSets X).filter (fun Q => ({a, a'} : Finset ℝ²) ⊆ Q) with hF
+  set B : Finset ℝ² := {a, a'} with hB
+  have hBc : B.card = 2 := card_pair haa
+  have hBX : B ⊆ X := by
+    intro z hz; rw [hB] at hz; simp only [mem_insert, mem_singleton] at hz
+    rcases hz with rfl | rfl <;> assumption
+  have hmemF : ∀ Q ∈ F, Q ⊆ X ∧ Q.card = 4 ∧ IsOrth Q ∧ B ⊆ Q := by
+    intro Q hQ
+    rw [hF, mem_filter, mem_orthSets] at hQ
+    exact ⟨hQ.1.1, hQ.1.2.1, hQ.1.2.2, hQ.2⟩
+  have hcomp : ∀ Q ∈ F, (Q \ B).card = 2 := by
+    intro Q hQ; obtain ⟨-, h4, -, hBQ⟩ := hmemF Q hQ
+    rw [card_sdiff_of_subset hBQ, h4, hBc]
+  have hrecon : ∀ Q ∈ F, B ∪ (Q \ B) = Q := by
+    intro Q hQ; exact union_sdiff_of_subset (hmemF Q hQ).2.2.2
+  have hpd : ∀ (Q : Finset ℝ²) (p d : ℝ²), Q.card = 4 → IsOrth Q → B ⊆ Q → Q \ B = {p, d} →
+      d ≠ p → Q ⊆ X → Perp a a' p d ∧ d ∈ X := by
+    intro Q p d h4 ho hBQ hQd hdp hQX
+    have hpQ : p ∈ Q \ B := by rw [hQd]; simp
+    have hdQ : d ∈ Q \ B := by rw [hQd]; simp
+    rw [mem_sdiff] at hpQ hdQ
+    have haQ : a ∈ Q := hBQ (by simp [hB])
+    have ha'Q : a' ∈ Q := hBQ (by simp [hB])
+    have hpa : p ≠ a := fun h => hpQ.2 (by rw [h, hB]; simp)
+    have hpa' : p ≠ a' := fun h => hpQ.2 (by rw [h, hB]; simp)
+    have hda : d ≠ a := fun h => hdQ.2 (by rw [h, hB]; simp)
+    have hda' : d ≠ a' := fun h => hdQ.2 (by rw [h, hB]; simp)
+    exact ⟨isOrth_perp h4 ho haQ ha'Q hpQ.1 hdQ.1 haa (Ne.symm hpa) (Ne.symm hda)
+      (Ne.symm hpa') (Ne.symm hda') hdp.symm, hQX hdQ.1⟩
+  have hdisj : (F : Set (Finset ℝ²)).PairwiseDisjoint (fun Q => Q \ B) := by
+    intro Q₁ hQ₁ Q₂ hQ₂ hne
+    simp only [Function.onFun]
+    rw [Finset.disjoint_left]
+    intro p hp1 hp2
+    obtain ⟨hX1, h41, ho1, hB1⟩ := hmemF Q₁ hQ₁
+    obtain ⟨hX2, h42, ho2, hB2⟩ := hmemF Q₂ hQ₂
+    obtain ⟨d₁, hd1p, hd1⟩ : ∃ d, d ≠ p ∧ Q₁ \ B = {p, d} := by
+      obtain ⟨u, v, huv, huv'⟩ := card_eq_two.mp (hcomp Q₁ hQ₁)
+      rw [huv'] at hp1; simp only [mem_insert, mem_singleton] at hp1
+      rcases hp1 with rfl | rfl
+      · exact ⟨v, huv.symm, huv'⟩
+      · exact ⟨u, huv, by rw [huv', pair_comm]⟩
+    obtain ⟨d₂, hd2p, hd2⟩ : ∃ d, d ≠ p ∧ Q₂ \ B = {p, d} := by
+      obtain ⟨u, v, huv, huv'⟩ := card_eq_two.mp (hcomp Q₂ hQ₂)
+      rw [huv'] at hp2; simp only [mem_insert, mem_singleton] at hp2
+      rcases hp2 with rfl | rfl
+      · exact ⟨v, huv.symm, huv'⟩
+      · exact ⟨u, huv, by rw [huv', pair_comm]⟩
+    by_cases hdd : d₁ = d₂
+    · apply hne
+      rw [← hrecon Q₁ hQ₁, ← hrecon Q₂ hQ₂, hd1, hd2, hdd]
+    · have hpX : p ∈ X := hX1 (mem_sdiff.mp hp1).1
+      obtain ⟨e1, hd1X⟩ := hpd Q₁ p d₁ h41 ho1 hB1 hd1 hd1p hX1
+      obtain ⟨e2, hd2X⟩ := hpd Q₂ p d₂ h42 ho2 hB2 hd2 hd2p hX2
+      exact perp_partner_unique hX haa hpX hd1X hd2X hd1p.symm hd2p.symm hdd e1 e2
+  have hcard := card_biUnion hdisj
+  have hsub : F.biUnion (fun Q => Q \ B) ⊆ X \ B := by
+    intro z hz
+    obtain ⟨Q, hQ, hzQ⟩ := mem_biUnion.mp hz
+    rw [mem_sdiff] at hzQ ⊢
+    exact ⟨(hmemF Q hQ).1 hzQ.1, hzQ.2⟩
+  have hsum : ∑ u ∈ F, (u \ B).card = 2 * F.card := by
+    rw [sum_congr rfl hcomp, sum_const, smul_eq_mul, mul_comm]
+  have h1 := card_le_card hsub
+  rw [card_sdiff_of_subset hBX, hBc] at h1
+  have hXB : 2 ≤ X.card := by have := card_le_card hBX; omega
+  omega
+
+/-- Double counting: 6·#orth = ∑ over pairs B of #{orthocentric Q ⊇ B}. -/
+theorem six_mul_orth (X : Finset ℝ²) :
+    6 * (orthSets X).card = ∑ B ∈ X.powersetCard 2,
+      ((orthSets X).filter (fun Q => B ⊆ Q)).card := by
+  classical
+  have key : ∀ Q ∈ orthSets X, ((X.powersetCard 2).filter (fun B => B ⊆ Q)).card = 6 := by
+    intro Q hQ
+    obtain ⟨hQX, h4, -⟩ := mem_orthSets.mp hQ
+    have : (X.powersetCard 2).filter (fun B => B ⊆ Q) = Q.powersetCard 2 := by
+      ext B; simp only [mem_filter, mem_powersetCard]
+      constructor
+      · rintro ⟨⟨-, h2⟩, hBQ⟩; exact ⟨hBQ, h2⟩
+      · rintro ⟨hBQ, h2⟩; exact ⟨⟨hBQ.trans hQX, h2⟩, hBQ⟩
+    rw [this, card_powersetCard, h4]; decide
+  calc 6 * (orthSets X).card
+        = ∑ Q ∈ orthSets X, ((X.powersetCard 2).filter (fun B => B ⊆ Q)).card := by
+        rw [sum_congr rfl key, sum_const, smul_eq_mul, mul_comm]
+    _ = ∑ Q ∈ orthSets X, ∑ B ∈ X.powersetCard 2, if B ⊆ Q then 1 else 0 := by
+        simp only [card_filter]
+    _ = ∑ B ∈ X.powersetCard 2, ∑ Q ∈ orthSets X, if B ⊆ Q then 1 else 0 := sum_comm
+    _ = _ := by simp only [card_filter]
+
+/-- **Orthocentric bound.** 37 points with no three collinear span at most 1887 orthocentric
+4-sets (6·#orth ≤ 666·17). -/
+theorem orth_card_le {X : Finset ℝ²} (hX : NoThreeOnLine X) (h37 : X.card = 37) :
+    (orthSets X).card ≤ 1887 := by
+  classical
+  have hfib : ∀ B ∈ X.powersetCard 2, ((orthSets X).filter (fun Q => B ⊆ Q)).card ≤ 17 := by
+    intro B hB
+    obtain ⟨hBX, h2⟩ := mem_powersetCard.mp hB
+    obtain ⟨a, a', haa, rfl⟩ := card_eq_two.mp h2
+    have := orth_pair_fibre hX haa (hBX (by simp)) (hBX (by simp))
+    omega
+  have hsum := sum_le_sum hfib
+  rw [← six_mul_orth, sum_const, card_powersetCard, h37] at hsum
+  have : Nat.choose 37 2 = 666 := by decide
+  rw [this, smul_eq_mul] at hsum
+  omega
+
+theorem orth_card_le_of_gp {X : Finset ℝ²} (gp : InGeneralPosition (X : Set ℝ²))
+    (h37 : X.card = 37) : (orthSets X).card ≤ 1887 :=
+  orth_card_le (noThreeOnLine_of_nonTrilinear gp.1) h37
+
+end OMA.Erdos827P27
+
+#print axioms OMA.Erdos827P27.isOrth_perp
+#print axioms OMA.Erdos827P27.orth_pair_fibre
+#print axioms OMA.Erdos827P27.orth_card_le_of_gp
