@@ -1,0 +1,9 @@
+k 4 T 44 res 6.8e-09 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 11s
+k 4 T 44 res 4.8e-07 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 9s
+k 4 T 44 res 5.0e-09 col 3.1e-05 cyc 1.4e-14 dmin 4.4e-03 13s
+k 6 T 54 res 5.4e-07 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 15s
+k 6 T 55 res 7.3e-07 col 1.1e-17 cyc 2.4e-23 dmin 5.1e-07 10s
+k 6 T 54 res 1.8e-06 col 3.9e-11 cyc 8.1e-19 dmin 1.1e-08 18s
+k 8 T 62 res 8.5e-06 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 14s
+k 8 T 62 res 2.5e-06 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 19s
+k 8 T 62 res 1.0e-06 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 19s

@@ -1,0 +1,6 @@
+k 5 T 57 res 4.8e-14 col 3.8e-06 cyc 1.4e-10 dmin 6.2e-04 2s
+k 5 T 57 res 1.1e-08 col 2.1e-18 cyc 9.3e-33 dmin 3.1e-09 3s
+k 5 T 57 res 5.1e-09 col 1.9e-22 cyc 1.1e-23 dmin 2.1e-09 3s
+k 6 T 65 res 4.4e-08 col 1.1e-19 cyc 0.0e+00 dmin 1.6e-10 2s
+k 6 T 65 res 3.6e-02 col 1.9e-09 cyc 1.1e-15 dmin 1.5e-04 3s
+k 6 T 65 res 2.2e-08 col 6.2e-18 cyc 0.0e+00 dmin 8.1e-10 3s

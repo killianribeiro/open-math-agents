@@ -1,0 +1,4 @@
+d 6 lam 1 T 63 res 1.6e-02 col 1.8e-09 cyc 9.1e-14 dmin 1.3e-04 3s
+d 6 lam 1 T 63 res 1.2e-08 col 4.0e-15 cyc 1.0e-20 dmin 2.9e-09 3s
+d 6 lam 1 T 63 res 4.2e-09 col 2.7e-23 cyc 0.0e+00 dmin 5.4e-10 3s
+d 6 lam 1 T 63 res 3.1e-08 col 6.5e-18 cyc 0.0e+00 dmin 3.9e-09 3s

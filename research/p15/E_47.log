@@ -1,0 +1,6 @@
+d 9 lam 2 T 61 res 1.1e-08 col 4.2e-22 cyc 0.0e+00 dmin 7.2e-09 2s
+d 9 lam 2 T 60 res 8.1e-09 col 1.0e-16 cyc 1.5e-19 dmin 7.3e-10 2s
+/workspace/p15-erdos827/research/p15/lib15.py:13: RuntimeWarning: divide by zero encountered in log
+  return 0.5*(np.log(A)+np.log(B)+np.log(C))-np.log(2*np.abs(cr)+1e-300)
+d 9 lam 2 T 59 res 5.1e-09 col 6.1e-22 cyc 0.0e+00 dmin 3.9e-09 2s
+d 9 lam 2 T 59 res 6.5e-09 col 2.3e-11 cyc 9.2e-20 dmin 1.4e-09 3s

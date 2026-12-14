@@ -1,0 +1,6 @@
+k 10 T 66 res 6.5e-03 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 14s
+k 10 T 67 res 5.0e-06 col 0.0e+00 cyc 0.0e+00 dmin 5.0e-17 12s
+k 10 T 67 res 8.6e-06 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 12s
+k 12 T 67 res 1.0e-04 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 10s
+k 12 T 67 res 6.7e-05 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 11s
+k 12 T 67 res 5.0e-06 col 0.0e+00 cyc 0.0e+00 dmin 0.0e+00 22s
