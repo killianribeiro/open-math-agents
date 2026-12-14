@@ -1,0 +1,12 @@
+start (7114, 352, 322) nullity 14
+16s merge -> L=7114 EX=352 D=322  gp=(2.4e-05,3.2e-06) top sizes [24, 16, 8, 4, 4, 4] nullity 13
+18s merge -> L=7114 EX=352 D=322  gp=(1.3e-05,2.8e-06) top sizes [24, 16, 12, 4, 4, 4] nullity 12
+19s merge -> L=7142 EX=380 D=322  gp=(1.8e-05,2.8e-06) top sizes [24, 16, 14, 4, 4, 4] nullity 11
+19s merge -> L=7178 EX=416 D=322  gp=(3.5e-05,1.7e-06) top sizes [24, 16, 16, 4, 4, 4] nullity 10
+34s merge -> L=7178 EX=416 D=322  gp=(3.5e-05,2.1e-06) top sizes [24, 16, 16, 8, 4, 4] nullity 9
+46s merge -> L=7178 EX=416 D=322  gp=(3.3e-05,3.1e-06) top sizes [24, 16, 16, 8, 8, 4] nullity 8
+48s merge -> L=7178 EX=416 D=322  gp=(3.2e-05,1.7e-06) top sizes [24, 16, 16, 12, 8, 4] nullity 7
+54s merge -> L=7178 EX=416 D=322  gp=(3.3e-05,7.8e-07) top sizes [24, 16, 16, 12, 8, 8] nullity 6
+74s merge -> L=7178 EX=416 D=322  gp=(4.2e-05,2.5e-06) top sizes [24, 16, 16, 12, 8, 8] nullity 5
+135s merge -> L=7178 EX=416 D=322  gp=(4.2e-05,1.7e-06) top sizes [24, 16, 16, 12, 8, 8] nullity 4
+final best L 7178

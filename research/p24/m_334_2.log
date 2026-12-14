@@ -1,0 +1,8 @@
+start (7014, 0, 334) nullity 10
+4s merge -> L=7014 EX=0 D=334  gp=(2.1e-05,5.7e-08) top sizes [8, 4, 4, 4, 4, 4] nullity 9
+74s merge -> L=7014 EX=0 D=334  gp=(2.1e-05,5.5e-07) top sizes [8, 8, 4, 4, 4, 4] nullity 8
+99s merge -> L=7014 EX=0 D=334  gp=(2.2e-05,9.0e-07) top sizes [10, 8, 4, 4, 4, 4] nullity 7
+108s merge -> L=7027 EX=13 D=334  gp=(2.2e-05,5.5e-07) top sizes [13, 8, 4, 4, 4, 4] nullity 6
+160s merge -> L=7027 EX=13 D=334  gp=(2.4e-05,2.0e-06) top sizes [13, 8, 8, 4, 4, 4] nullity 5
+176s merge -> L=7027 EX=13 D=334  gp=(6.3e-06,2.1e-06) top sizes [13, 8, 8, 8, 4, 4] nullity 4
+final best L 7027

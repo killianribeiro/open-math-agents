@@ -1,0 +1,12 @@
+m_mid_1.npy double value (7114, 352, 322)  #nontrivial classes 86
+  independent equalities 58 of 254
+  mp newton it 0 max res 1.92e-13
+  mp newton it 1 max res 3.42e-26
+  mp(40): classes equal to 1e-30 in original frame: L=7114 EX=352 D=322  sizes>=13: [24, 16]  min rel gap between distinct classes 3.17e-5
+  mp(40) general position: min normalised |sin| over triples 1.235e-5, min |Im cr|/|cr| over quadruples 1.67e-6
+ex_13_0.npy double value (3240, 1728, 72)  #nontrivial classes 2
+  independent equalities 67 of 70
+  mp newton it 0 max res 1.98e-14
+  mp newton it 1 max res 1.26e-26
+  mp(40): classes equal to 1e-30 in original frame: L=3240 EX=1728 D=72  sizes>=13: [36, 36]  min rel gap between distinct classes 2.91e-6
+  mp(40) general position: min normalised |sin| over triples 0.001123, min |Im cr|/|cr| over quadruples 6.269e-7

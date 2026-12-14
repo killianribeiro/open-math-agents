@@ -1,0 +1,16 @@
+start (6762, 0, 322) nullity 22
+4s merge -> L=6762 EX=0 D=322  gp=(2.4e-05,1.9e-06) top sizes [8, 4, 4, 4, 4, 4] nullity 21
+9s merge -> L=6762 EX=0 D=322  gp=(2.1e-05,1.7e-06) top sizes [12, 4, 4, 4, 4, 4] nullity 20
+12s merge -> L=6826 EX=64 D=322  gp=(2.0e-05,1.5e-06) top sizes [16, 4, 4, 4, 4, 4] nullity 19
+32s merge -> L=6870 EX=108 D=322  gp=(2.0e-05,1.5e-06) top sizes [18, 4, 4, 4, 4, 4] nullity 18
+36s merge -> L=6922 EX=160 D=322  gp=(2.3e-05,1.9e-06) top sizes [20, 4, 4, 4, 4, 4] nullity 17
+88s merge -> L=6922 EX=160 D=322  gp=(2.2e-05,1.7e-06) top sizes [20, 8, 4, 4, 4, 4] nullity 16
+166s merge -> L=6922 EX=160 D=322  gp=(2.2e-05,1.7e-06) top sizes [20, 8, 8, 4, 4, 4] nullity 15
+171s merge -> L=6922 EX=160 D=322  gp=(2.1e-05,2.5e-07) top sizes [20, 12, 8, 4, 4, 4] nullity 14
+216s merge -> L=6950 EX=188 D=322  gp=(6.9e-06,4.3e-07) top sizes [20, 14, 8, 4, 4, 4] nullity 13
+264s merge -> L=6950 EX=188 D=322  gp=(7.1e-06,4.4e-07) top sizes [20, 14, 8, 8, 4, 4] nullity 12
+269s merge -> L=6950 EX=188 D=322  gp=(7.6e-06,4.8e-07) top sizes [20, 14, 12, 8, 4, 4] nullity 11
+397s merge -> L=6950 EX=188 D=322  gp=(7.6e-06,4.8e-07) top sizes [20, 14, 12, 8, 8, 4] nullity 10
+546s merge -> L=6950 EX=188 D=322  gp=(7.7e-06,4.8e-07) top sizes [20, 14, 12, 8, 8, 8] nullity 9
+624s merge -> L=6950 EX=188 D=322  gp=(1.0e-05,6.6e-07) top sizes [20, 14, 12, 10, 8, 8] nullity 8
+1021s merge -> L=6950 EX=188 D=322  gp=(9.9e-06,6.5e-07) top sizes [20, 14, 12, 10, 8, 8] nullity 7

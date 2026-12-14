@@ -1,0 +1,76 @@
+/workspace/w20-erdos827/research/p24/../p17/lib.py:15: RuntimeWarning: invalid value encountered in divide
+  gp=np.stack([q[:,1],-q[:,0]],1)*(s/d)[:,None]-(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:16: RuntimeWarning: invalid value encountered in divide
+  gq=np.stack([-p[:,1],p[:,0]],1)*(s/d)[:,None]+(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: invalid value encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/lib.py:15: RuntimeWarning: invalid value encountered in divide
+  gp=np.stack([q[:,1],-q[:,0]],1)*(s/d)[:,None]-(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:16: RuntimeWarning: invalid value encountered in divide
+  gq=np.stack([-p[:,1],p[:,0]],1)*(s/d)[:,None]+(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: invalid value encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/lib.py:15: RuntimeWarning: invalid value encountered in divide
+  gp=np.stack([q[:,1],-q[:,0]],1)*(s/d)[:,None]-(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:16: RuntimeWarning: invalid value encountered in divide
+  gq=np.stack([-p[:,1],p[:,0]],1)*(s/d)[:,None]+(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: invalid value encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/lib.py:15: RuntimeWarning: invalid value encountered in divide
+  gp=np.stack([q[:,1],-q[:,0]],1)*(s/d)[:,None]-(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:16: RuntimeWarning: invalid value encountered in divide
+  gq=np.stack([-p[:,1],p[:,0]],1)*(s/d)[:,None]+(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: invalid value encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+('rand_rand', 0, [1850, 1424, 0, 3.348962130549998e-16], None)
+('rand', 0, [2637, 2304, 0, 2.2869996599606524e-16], None)
+('s5_s13', 0, [778, 0, 0, 0.09957613526123837], None)
+('s11_s13', 0, [849, 0, 0, 0.09957613526123836], None)
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: divide by zero encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: divide by zero encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:13: RuntimeWarning: invalid value encountered in divide
+  col=np.abs(((b-a).conjugate()*(c-a)).imag)/(np.abs(b-a)*np.abs(c-a))
+/workspace/w20-erdos827/research/p24/../p17/build.py:16: RuntimeWarning: divide by zero encountered in divide
+  cr=(a-c)*(b-d)/((a-d)*(b-c))
+/workspace/w20-erdos827/research/p24/../p17/build.py:17: RuntimeWarning: invalid value encountered in divide
+  cc=np.abs(cr.imag)/np.abs(cr)
+/workspace/w20-erdos827/research/p24/../p17/build.py:19: RuntimeWarning: divide by zero encountered in divide
+  cr2=(a-b)*(c-d)/((a-d)*(c-b)); cc2=np.abs(cr2.imag)/np.abs(cr2)
+/workspace/w20-erdos827/research/p24/../p17/build.py:19: RuntimeWarning: invalid value encountered in divide
+  cr2=(a-b)*(c-d)/((a-d)*(c-b)); cc2=np.abs(cr2.imag)/np.abs(cr2)
+('rand_p20', 0, [943, 587, 0, 3.3574160888060107e-16], None)
+('rand_p10', 0, [951, 574, 5, 3.3574160888060107e-16], (17248, 15589, 79, nan, nan))

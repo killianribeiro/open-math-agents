@@ -1,0 +1,6 @@
+mb_cont_7.npy double value (7178, 416, 322)  #nontrivial classes 82
+  independent equalities 62 of 258
+  mp newton it 0 max res 3.29e-13
+  mp newton it 1 max res 1.51e-27
+  mp(40): classes equal to 1e-30 in original frame: L=7178 EX=416 D=322  sizes>=13: [24, 16, 16]  min rel gap between distinct classes 2.72e-5
+  mp(40) general position: min normalised |sin| over triples 3.49e-5, min |Im cr|/|cr| over quadruples 3.865e-6

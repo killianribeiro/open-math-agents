@@ -1,0 +1,39 @@
+/workspace/w20-erdos827/research/p24/../p17/lib.py:15: RuntimeWarning: invalid value encountered in divide
+  gp=np.stack([q[:,1],-q[:,0]],1)*(s/d)[:,None]-(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:16: RuntimeWarning: invalid value encountered in divide
+  gq=np.stack([-p[:,1],p[:,0]],1)*(s/d)[:,None]+(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: invalid value encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/lib.py:15: RuntimeWarning: invalid value encountered in divide
+  gp=np.stack([q[:,1],-q[:,0]],1)*(s/d)[:,None]-(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:16: RuntimeWarning: invalid value encountered in divide
+  gq=np.stack([-p[:,1],p[:,0]],1)*(s/d)[:,None]+(c/d**3)[:,None]*dv
+/workspace/w20-erdos827/research/p24/../p17/lib.py:8: RuntimeWarning: invalid value encountered in divide
+  return I,J,c/np.abs(p-q)
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: divide by zero encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+/workspace/w20-erdos827/research/p24/../p17/build.py:28: RuntimeWarning: invalid value encountered in scalar divide
+  res.append((rho[e]-rho[e0])/rho[e0]); rows.append((Jm[e]-Jm[e0])/rho[e0])
+('13', 0, (3240, 6.2693963678077e-07, 0.012340208932853806), 92, [(0.012340208932853806, 3240, 1728, 72, 0.0011233706803957155, 6.2693963678077e-07), (0.01696307959288294, 3240, 1728, 72, 0.00042678571654654183, 5.329785733756226e-07), (0.004481487978180161, 3240, 1728, 72, 8.897464383015987e-05, 4.6584700473075887e-07)])
+('135', 0, None, 0, [])
+('12', 0, None, 78, [(0.009223461093094281, 27540, 14688, 612, 2.3831407897425095e-17, 0.0), (0.0033475582709142256, 27540, 14688, 612, 4.809151951135544e-16, 0.0), (0.0032442797202140105, 27540, 14688, 612, 5.76242514006811e-16, 0.0)])
+('15', 0, (3240, 1.2529994196653613e-06, 0.03127500968503089), 167, [(0.03127500968503089, 3240, 1728, 72, 8.377400698032508e-05, 1.2529994196653613e-06), (0.016847087984883352, 3240, 1728, 72, 0.0029377358253204113, 1.04182203109748e-06), (0.02754499381794362, 3240, 1728, 72, 0.001420169171903072, 6.547105022007449e-07)])
+('1357', 0, None, 0, [])
+('14', 0, None, 167, [(0.01924697056919933, 4189, 2677, 72, 0.00034341721356699606, 5.355303856262877e-15), (0.04166642248654248, 4840, 3328, 72, 0.00042516299158802445, 2.1598352040505464e-15), (0.029925481147072372, 5149, 3637, 72, 8.901582036713788e-05, 1.6761410269390371e-15)])
+('19', 0, (3240, 2.175638288537697e-06, 0.020107066362211302), 203, [(0.020107066362211302, 3240, 1728, 72, 0.0003744113347891683, 2.175638288537697e-06), (0.039922012361060424, 3240, 1728, 72, 0.0003937501889077463, 2.090273913868962e-06), (0.03800816065487291, 3240, 1728, 72, 0.0001052446736968751, 1.962413716916209e-06)])
+('59', 0, (3261, 5.311434912955404e-08, 0.003619347059718352), 1013, [(0.1872050456909321, 3240, 1728, 72, 9.337357218785393e-05, 7.207276551586212e-06), (0.09775528160930941, 3240, 1728, 72, 2.1529298433783697e-05, 7.1803333269753174e-06), (0.12422878053272982, 3240, 1728, 72, 5.038918054045698e-05, 6.875084591425995e-06)])
+('1_7', 0, (3240, 4.012748784924898e-06, 0.027898654501648613), 272, [(0.027898654501648613, 3240, 1728, 72, 0.00046880667440136553, 4.012748784924898e-06), (0.025466767725401903, 3240, 1728, 72, 0.0002908087477031089, 1.5804435597231888e-06), (0.02754499381794362, 3240, 1728, 72, 0.0011743536720846095, 1.4850937669844276e-06)])
+('1_13', 0, (3240, 4.631207569733809e-06, 0.09399044264179926), 342, [(0.09399044264179926, 3240, 1728, 72, 0.0004884730711656027, 4.631207569733809e-06), (0.04269655567746622, 3240, 1728, 72, 0.0011149482703776063, 2.8667826641972804e-06), (0.04601305219896979, 3240, 1728, 72, 0.0005151618378412229, 2.4801210013757464e-06)])
+('17_3', 0, (3261, 7.465588714333644e-07, 0.01399086137187855), 2218, [(0.19735874219061283, 3240, 1728, 72, 0.0003530864120687317, 1.1043046626466433e-05), (0.1674275258263305, 3240, 1728, 72, 0.00010705495374940189, 1.093379350302206e-05), (0.10863926070390029, 3240, 1728, 72, 6.803122011585912e-05, 1.0683037472632882e-05)])
