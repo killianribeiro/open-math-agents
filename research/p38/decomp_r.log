@@ -1,0 +1,16 @@
+cs3450.npy M= 3450 #Z(N>0)= 18 
+  M by r_mid: {1: 0, 18: 3450} 
+  M by class size k: {2: 132, 13: 546, 22: 2772} 
+  centres with r>=2: {18: 1}
+best_mid.npy M= 3409 #Z(N>0)= 19 
+  M by r_mid: {1: 0, 7: 637, 12: 2772} 
+  M by class size k: {14: 637, 22: 2772} 
+  centres with r>=2: {7: 1, 12: 1}
+cs_t_best_1.npy M= 3462 #Z(N>0)= 30 
+  M by r_mid: {1: 0, 2: 12, 18: 3450} 
+  M by class size k: {2: 144, 13: 546, 22: 2772} 
+  centres with r>=2: {2: 6, 18: 1}
+best_cube.npy M= 1674 #Z(N>0)= 534 
+  M by r_mid: {1: 0, 2: 218, 3: 48, 4: 528, 5: 80, 8: 560, 16: 240} 
+  M by class size k: {2: 1674} 
+  centres with r>=2: {2: 109, 3: 8, 4: 44, 5: 4, 8: 10, 16: 1}
