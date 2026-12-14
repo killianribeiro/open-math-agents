@@ -1,0 +1,10 @@
+tol 1e-07 RectPairs 3462 {2: 159, 1: 3144} maxNZ 309
+tol 1e-09 RectPairs 3462 {2: 159, 1: 3144} maxNZ 309
+tol 1e-11 RectPairs 3462 {2: 159, 1: 3144} maxNZ 309
+bruteM tol 1e-07 3462
+bruteM tol 1e-09 3462
+bruteM tol 1e-11 3462
+fastM 3462
+gp (np.float64(0.00019106508897263978), np.float64(3.2054330377095325e-05))
+mcf 12 [(2772, 24, 12), (546, 15, 7), (2, 4, 2), (2, 4, 2)]
+midpoint multiplicities [18, 2, 2, 2, 2, 2, 2]

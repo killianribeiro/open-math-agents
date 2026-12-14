@@ -1,0 +1,11 @@
+cs3450.npy n=37 exact=False RectPairs=3450 hist={1: 3144, 2: 153} one=3144 par=153 orth=0 sumE(brute)=3450 mcf=12 topconics=[(2772, 24, 12), (546, 15, 7), (2, 4, 2), (2, 4, 2)] maxNZ=[309, 237, 237, 237, 237] avgNZ=5.18 #Z(NZ>0)=18
+best_mid.npy n=37 exact=False RectPairs=3409 hist={1: 3235, 2: 87} one=3235 par=87 orth=0 sumE(brute)=3409 mcf=12 topconics=[(2772, 24, 12), (637, 16, 7)] maxNZ=[231, 231, 231, 231, 231] avgNZ=5.12 #Z(NZ>0)=19
+best_cube.npy n=37 exact=False RectPairs=1674 hist={2: 837} one=0 par=837 orth=0 sumE(brute)=1674 mcf=4 topconics=[(2, 4, 2), (2, 4, 2), (2, 4, 2), (2, 4, 2)] maxNZ=[15, 15, 15, 15, 15] avgNZ=2.51 #Z(NZ>0)=534
+best883_xy.json n=37 exact=True RectPairs=1766 hist={2: 883} one=0 par=883 orth=0 sumE(brute)=1766 mcf=0 topconics=[] maxNZ=[14, 14, 14, 14, 14] avgNZ=2.65 #Z(NZ>0)=506
+pencil_1_4_12.json n=36 exact=True RectPairs=456 hist={6: 76} one=0 par=0 orth=76 sumE(brute)=456 mcf=12 topconics=[] maxNZ=[13, 13, 9, 8, 4] avgNZ=0.72 #Z(NZ>0)=221
+pencil_4_4_12.json n=36 exact=True RectPairs=402 hist={6: 67} one=0 par=0 orth=67 sumE(brute)=402 mcf=12 topconics=[] maxNZ=[12, 12, 9, 9, 3] avgNZ=0.64 #Z(NZ>0)=218
+pencil_2_6_10.json n=37 exact=True RectPairs=300 hist={6: 50} one=0 par=0 orth=50 sumE(brute)=300 mcf=10 topconics=[(1, 4, 1)] maxNZ=[12, 11, 9, 6, 3] avgNZ=0.45 #Z(NZ>0)=172
+pencil_3_3_13.json n=31 exact=True RectPairs=372 hist={6: 62} one=0 par=0 orth=62 sumE(brute)=372 mcf=13 topconics=[] maxNZ=[10, 9, 7, 7, 4] avgNZ=0.80 #Z(NZ>0)=191
+capset_3_2_4_12.json n=37 exact=True RectPairs=180 hist={6: 30} one=0 par=0 orth=30 sumE(brute)=180 mcf=12 topconics=[] maxNZ=[5, 4, 4, 4, 4] avgNZ=0.27 #Z(NZ>0)=80
+poor_3big_30_30_22.npy n=36 exact=False RectPairs=0 hist={} one=0 par=0 orth=0 sumE(brute)=0 mcf=5 topconics=[] maxNZ=[0, 0, 0, 0, 0] avgNZ=0.00 #Z(NZ>0)=0
+poor_24_D322.npy n=36 exact=False RectPairs=0 hist={} one=0 par=0 orth=0 sumE(brute)=0 mcf=5 topconics=[] maxNZ=[0, 0, 0, 0, 0] avgNZ=0.00 #Z(NZ>0)=0

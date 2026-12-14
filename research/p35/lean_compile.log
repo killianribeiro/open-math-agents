@@ -1,0 +1,51 @@
+'OMA.Erdos827P27.isOrth_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_pair_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_card_le_of_gp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.noAP3_of_noThreeOnLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.two_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.two_centres_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/p35-erdos827/research/Erdos827.n_five_le.prover35_pairfibre.lean:431:17: warning: This simp argument is unused:
+  add_sub_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_self] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'OMA.Erdos827P27.translate_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.quads_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.quads_card_le_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_rc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.isOrth_rc_of_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_card_le_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P27.orth_card_le_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/p35-erdos827/research/Erdos827.n_five_le.prover35_pairfibre.lean:648:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+/workspace/p35-erdos827/research/Erdos827.n_five_le.prover35_pairfibre.lean:677:20: warning: Variable name `F` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _F
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'OMA.Erdos827P29.cospherical_of_cdet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P29.orth_reflect_cdet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P29.refl_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P29.rc_exists_through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P29.orth_pair_common_rc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P29.orth_pair_conic_le_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P29.orth_on_conic_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+/workspace/p35-erdos827/research/Erdos827.n_five_le.prover35_pairfibre.lean:1390:42: warning: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/p35-erdos827/research/Erdos827.n_five_le.prover35_pairfibre.lean:1657:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+'OMA.Erdos827P35.partners_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P35.fibre_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P35.fibre_card_le_37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P35.conic_card_le_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P35.symQuads_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.Erdos827P35.fibre_card_le_309' depends on axioms: [propext, Classical.choice, Quot.sound]
