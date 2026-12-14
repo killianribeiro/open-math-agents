@@ -1,0 +1,29 @@
+classes mod 12288: 452
+record m=30 n=32799
+record m=58 n=32815
+record m=125 n=33019
+record m=149 n=34239
+record m=218 n=35655
+record m=247 n=60975
+record m=265 n=270271
+record m=268 n=362343
+record m=281 n=381727
+record m=288 n=626331
+record m=296 n=919791
+record m=363 n=1126015
+record m=369 n=5699743
+record m=493 n=6649279
+record m=508 n=56924955
+record m=614 n=63728127
+record m=648 n=217740015
+record m=651 n=1200991791
+record m=705 n=1827397567
+record m=762 n=2788008987
+record m=899 n=12235060455
+DONE lo=32768 hi=12500000000 count=459796974 maxm=899 worst=12235060455
+hist m<2^5: 242614082
+hist m<2^6: 168654584
+hist m<2^7: 42415392
+hist m<2^8: 5941181
+hist m<2^9: 171397
+hist m<2^10: 338
